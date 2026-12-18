@@ -3,8 +3,8 @@
    A1 accueil (synchro, modèle d'IA, sauvegardes, paramètres)
    A2 comptes, A3 packs de matière, R1 résultats, R2 équité.
    BRANCHÉ SUR L'API (Emmanuelcodeur) : A2 en entier ; dans A1 les compteurs,
-   les sauvegardes, l'export et les paramètres. Synchronisation (Sarah) et
-   modèle d'IA (JD) restent simulés, avec l'étiquette « Simulé ».
+   les sauvegardes, l'export et les paramètres. Le modèle d'IA est branché sur
+   /api/admin/ia/ (JD). La synchronisation (Sarah) reste simulée (« Simulé »).
    Même style que l'espace professeur (staff.css + Tailwind).
    R2 est aussi ouvert en LECTURE SEULE aux professeurs (?lecture=1).
    ===================================================================== */
@@ -76,20 +76,37 @@ ADMIN_PAGES.accueil = function () {
   $('#btnSyncInterrompue').addEventListener('click', () => { window.SarahNet.synchroniser(true); });
   renderSync();
 
-  // Modèle d'IA (interface FournisseurIA : externe / local / aucun)
-  function renderIA() {
-    $('#iaChoix').innerHTML = SIM.modelesIA.map((m) => '<label class="radio-row' + (m.etat !== 'ok' ? ' opacity-60' : '') + '"><input type="radio" name="ia" value="' + m.id + '"' + (iaMode() === m.id ? ' checked' : '') + (m.etat !== 'ok' ? ' disabled' : '') + '> ' +
-      '<span class="flex-1">' + esc(m.nom) + '</span><span class="text-[11px] ' + (m.etat === 'ok' ? 'text-emerald-300' : 'text-amber-300') + '">' + esc(m.etat) + '</span></label>').join('');
-    $$('input[name="ia"]').forEach((r) => r.addEventListener('change', () => {
-      localStorage.setItem(IA_MODE_KEY, r.value); refreshIABanner();
-      showToast(r.value === 'aucun' ? 'Mode sans IA : le bandeau s\'affiche sur E5, T4, T6, T8.' : 'Modèle d\'IA changé.');
+  // Modèle d'IA (interface FournisseurIA : externe / local / aucun), branché sur
+  // GET/PUT /api/admin/ia/ et POST /api/admin/ia/tester/ (partie de JD).
+  const ETAT_IA = { ok: 'OK', degrade: 'dégradé', hors_service: 'hors service' };
+  function appliquerIA(d) {
+    localStorage.setItem(IA_MODE_KEY, d.actif); refreshIABanner();
+    $('#iaChoix').innerHTML = d.fournisseurs.map((f) => '<label class="radio-row"><input type="radio" name="ia" value="' + f.type + '"' + (f.actif ? ' checked' : '') + '> ' +
+      '<span class="flex-1">' + esc(f.nom) + (f.modele ? ' : ' + esc(f.modele) : '') + '</span><span class="text-[11px] ' + (f.etat === 'ok' ? 'text-emerald-300' : 'text-amber-300') + '">' +
+      esc(f.type === 'externe' && !f.derniere_verif ? 'non configuré' : ETAT_IA[f.etat] || f.etat) + '</span></label>').join('');
+    document.querySelectorAll('input[name="ia"]').forEach((r) => r.addEventListener('change', () => {
+      Serveur.put('/api/admin/ia/', { type: r.value }).then((rep) => {
+        if (!rep.ok) { showToast(Serveur.erreur(rep, 'Changement refusé.'), 6000); chargerIA(); return; }
+        appliquerIA(rep.data);
+        showToast(r.value === 'aucun' ? 'Mode sans IA : Sarah n\'utilise que la banque validée.' : 'Modèle d\'IA changé (journalisé).');
+      });
     }));
+  }
+  function chargerIA() {
+    Serveur.get('/api/admin/ia/').then((r) => { if (r.ok) appliquerIA(r.data); else $('#iaChoix').innerHTML = '<p class="text-xs text-rose-300">' + esc(Serveur.erreur(r, 'IA indisponible.')) + '</p>'; });
   }
   $('#btnTesterIA').addEventListener('click', () => {
     $('#iaTest').textContent = 'Test en cours…';
-    setTimeout(() => { $('#iaTest').textContent = iaMode() === 'aucun' ? 'Mode sans IA : aucune génération, banque validée uniquement.' : 'Réponse reçue en 18 s (exemple : le modèle local tourne sur le processeur, c\'est lent mais hors ligne).'; }, 1200);
+    Serveur.post('/api/admin/ia/tester/', {}).then((r) => {
+      if (!r.ok) { $('#iaTest').textContent = Serveur.erreur(r, 'Test impossible.'); return; }
+      const d = r.data;
+      $('#iaTest').textContent = d.type === 'aucun' ? 'Mode sans IA : aucune génération, banque validée uniquement.' :
+        d.ok ? '✓ ' + d.nom + (d.modele ? ' (' + d.modele + ')' : '') + ' répond (' + d.duree_ms + ' ms). Une génération prend 1 à 2 min sur ce processeur.' :
+          '⚠ ' + d.nom + ' ne répond pas : état « hors service », l\'application continue sans IA.';
+      chargerIA();
+    });
   });
-  renderIA();
+  chargerIA();
 
   // Sauvegardes (serveur : JSON vérifié) et export
   async function renderSauvegardes() {

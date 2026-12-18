@@ -317,7 +317,33 @@ PROF_PAGES['contenus-a-verifier'] = function () {
   let liste = [], actif = null;
   const decisions = {}; // décisions prises pendant cette visite (id -> fiche renvoyée par le serveur)
   const sansSource = (c) => affirmationsDe(c).some((a) => !a.source && !a.neutre && !a.terme);
+  /* L'IA propose un exercice (POST /api/contenus/generer/, partie de JD). Il arrive en
+     brouillon, vérifié par calcul quand c'est possible ; le prof décide ensuite. */
+  function barreIA() {
+    if ($('#cavIA')) return;
+    const bloc = document.createElement('div');
+    bloc.id = 'cavIA'; bloc.className = 'card-in p-3 space-y-2';
+    bloc.innerHTML = '<div class="text-sm font-bold">Demander un exercice à l\'IA</div>' +
+      '<div class="flex gap-2"><select id="cavComp" class="inp" style="flex:1">' + SIM.competences.map((c) => '<option value="' + c.code + '"' + (c.code === 'VE4' ? ' selected' : '') + '>' + c.code + ' • ' + esc(c.titre) + '</option>').join('') + '</select>' +
+      '<button type="button" id="cavGenerer" class="btn-grad sm">Générer</button></div>' +
+      '<p id="cavIAEtat" class="text-[11px] text-slate-400">Le modèle local tourne sur le processeur : 1 à 2 minutes. Seuls des exercices validés du pack lui sont envoyés, jamais de données d\'élève.</p>';
+    $('#cavListe').parentElement.before(bloc); // au-dessus de la grille liste + détail, pleine largeur
+    $('#cavGenerer').addEventListener('click', () => {
+      const btn = $('#cavGenerer'), etat = $('#cavIAEtat'), debut = Date.now();
+      btn.disabled = true; btn.textContent = 'En cours…';
+      const chrono = setInterval(() => { etat.textContent = 'L\'IA rédige un exercice… ' + Math.round((Date.now() - debut) / 1000) + ' s'; }, 1000);
+      Serveur.post('/api/contenus/generer/', { competence: $('#cavComp').value }).then((r) => {
+        clearInterval(chrono); btn.disabled = false; btn.textContent = 'Générer';
+        if (r.status === 503) { etat.textContent = '⚠ ' + r.data.message; showToast('IA indisponible : la banque validée reste utilisée.', 6000); return; }
+        if (!r.ok) { etat.textContent = Serveur.erreur(r, 'Génération impossible.'); return; }
+        const v = r.data.contenu.verification;
+        etat.textContent = 'Exercice reçu en ' + Math.round(r.data.contenu.duree_s) + ' s. ' + (v === 'faux' ? '⚠ Le calcul automatique a trouvé une erreur.' : v === 'verifie' ? '✓ Calcul vérifié automatiquement.' : 'À vérifier par vous.');
+        actif = r.data.id; charger();
+      });
+    });
+  }
   function charger() {
+    barreIA();
     Serveur.get('/api/contenus/').then((r) => {
       if (!r.ok) { $('#cavListe').innerHTML = '<p class="text-sm text-rose-300">' + esc(Serveur.erreur(r, 'Contenus indisponibles.')) + '</p>'; $('#cavDetail').innerHTML = ''; return; }
       liste = r.data.concat(liste.filter((c) => decisions[c.id] && !r.data.some((x) => x.id === c.id)));
@@ -368,19 +394,21 @@ PROF_PAGES['contenus-a-verifier'] = function () {
     const c = liste.find((x) => x.id === actif), d = decisions[c.id];
     $('#cavDetail').innerHTML =
       '<div class="flex flex-wrap justify-between gap-2"><div><div class="text-xs text-tealbrand-400 font-semibold uppercase">' + esc(c.type) + ' • ' + esc(c.titre_competence || '') + '</div>' +
-      '<div class="text-xs text-slate-300">' + (c.source === 'ia' ? 'Modèle : ' + esc(c.modele || '?') + ' ' + ORIGINE_TAG.ia : 'Rédigé par un enseignant') + ' • version ' + c.version + '</div></div>' + (c.simule ? '<span class="tag tag-simule" title="Exemple de démonstration : la génération par l\'IA n\'est pas encore branchée">Simulé</span>' : '') + '</div>' +
+      '<div class="text-xs text-slate-300">' + (c.source === 'ia' ? 'Modèle : ' + esc(c.modele || '?') + ' ' + ORIGINE_TAG.ia + (c.contenu.duree_s ? ' • généré en ' + Math.round(c.contenu.duree_s) + ' s' : '') : 'Rédigé par un enseignant') + ' • version ' + c.version + '</div></div>' + (c.simule ? '<span class="tag tag-simule" title="Exemple de démonstration : la génération par l\'IA n\'est pas encore branchée">Simulé</span>' : '') + '</div>' +
       (c.contenu.titre ? '<div class="text-sm font-bold">' + esc(c.contenu.titre) + '</div>' : '') +
       '<p class="text-xs text-slate-300">Chaque affirmation est reliée à sa source dans la banque validée. Une affirmation sans source est signalée : à vérifier en priorité.</p>' +
       affirmationsDe(c).map((a) => '<div class="card-in p-3 text-sm ' + (!a.source && !a.neutre && !a.terme ? 'border-rose-400/60' : '') + '"><div>' + esc(a.texte) + '</div>' +
-        '<div class="text-[11px] mt-1 ' + (a.source ? 'text-emerald-300' : 'text-rose-300') + '">' + (a.source ? 'Source : ' + esc(a.source) : a.neutre ? 'Phrase d\'encouragement (pas de source nécessaire)' : a.terme ? 'Terme à faire relire par un locuteur' : '⚠ Aucune source dans la banque validée') + '</div></div>').join('') +
+        '<div class="text-[11px] mt-1 ' + (a.source ? 'text-emerald-300' : a.erreur ? 'text-rose-300 font-semibold' : 'text-rose-300') + '">' + (a.source ? (a.source.indexOf('Vérifié par calcul') === 0 ? '✓ ' : 'Source : ') + esc(a.source) : a.verification ? esc(a.verification) : a.neutre ? 'Phrase d\'encouragement (pas de source nécessaire)' : a.terme ? 'Terme à faire relire par un locuteur' : '⚠ Aucune source dans la banque validée') + '</div></div>').join('') +
       (d ? '<div class="card-in p-3 text-xs">Décision enregistrée sur le serveur : <strong>' + (d.statut === 'valide' ? 'validé par ' + esc(d.valide_par) : 'rejeté') + '</strong> (version ' + d.version + ')</div>' :
         '<div class="grid grid-cols-2 gap-2"><button type="button" class="btn-grad sm" id="cavValider">Valider</button><button type="button" class="btn-outline sm" id="cavRejeter">Rejeter</button></div>');
     if (d) return;
     $('#cavValider').addEventListener('click', () => {
       if (!sansSource(c)) { decider(c, 'valider'); return; }
       openModal({
-        title: 'Valider un contenu sans source ?',
-        body: '<p class="text-sm">Au moins une affirmation n\'a aucune source dans la banque validée. Vérifiez-la vous-même : une fois validé, ce contenu pourra être montré aux élèves.</p>',
+        title: affirmationsDe(c).some((a) => a.erreur) ? 'Valider un contenu où le calcul est faux ?' : 'Valider un contenu sans source ?',
+        body: affirmationsDe(c).some((a) => a.erreur)
+          ? '<p class="text-sm">⚠ Le calcul automatique a trouvé une <strong>erreur</strong> dans ce contenu. Si vous le validez, des élèves recevront une réponse fausse. Nous vous conseillons de le rejeter.</p>'
+          : '<p class="text-sm">Au moins une affirmation n\'a aucune source dans la banque validée. Vérifiez-la vous-même : une fois validé, ce contenu pourra être montré aux élèves.</p>',
         confirmLabel: 'Je l\'ai vérifié : valider', onConfirm: () => { decider(c, 'valider'); return false; }
       });
     });

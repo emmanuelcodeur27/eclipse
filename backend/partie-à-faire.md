@@ -184,10 +184,10 @@ avec une fausse fonction (mock) de même signature.
 08 (simulation 1 000 / 100 000 / 1 000 000, coûts), scénarios 4, 5 et 7.
 
 ### P1
-- [ ] `apps/ia/fournisseurs/local_ollama.py` : `reformuler()`, `classer_message()`,
+- [x] `apps/ia/fournisseurs/local_ollama.py` : `reformuler()`, `classer_message()`,
       `tester()` avec délai (`IA_DELAI_SECONDES`). Erreur ou délai dépassé →
       `IAIndisponible`. Modèle : voir `docs/Choix_modele_IA_local.md`.
-- [ ] Choix du fournisseur actif (`FournisseurIA`, `PUT /api/admin/ia/`) et
+- [x] Choix du fournisseur actif (`FournisseurIA`, `PUT /api/admin/ia/`) et
       bascule automatique en mode sans IA en cas de panne : état `hors_service`
       + `journaliser()` (séquence 2, scénario 4).
 - [ ] **Messagerie** (`apps/messagerie/`) :
@@ -199,6 +199,18 @@ avec une fausse fonction (mock) de même signature.
   - une demande d'aide de l'élève n'est jamais bloquée (drapeau `aide`) ;
   - `GET /api/messages/?eleve=` avec le même contrôle d'accès.
 - [ ] Tests : mêmes résultats que `moderation.js` sur les mêmes messages (menace, insulte, coordonnées, argent, hors sujet, demande d'aide…).
+
+**Fait le 18/12 par Emmanuelcodeur pour JD** (branche `back-jd`) :
+- `local_ollama.py` : `tester()`, `reformuler()`, `classer_message()` et
+  `generer_exercice()` (ajouté à l'interface) ; délai `IA_DELAI_SECONDES=180`
+  (qwen2.5:3b met 1 à 2 min sur le processeur, mesuré) ; toute erreur → `IAIndisponible`.
+- `apps/ia/service.py` : fournisseur actif, bascule « hors service » journalisée,
+  retour « ok » journalisé (scénario 4) ; `GET/PUT /api/admin/ia/`, `POST /api/admin/ia/tester/`, A1 branché.
+- `POST /api/contenus/generer/` (T8, bouton « Demander un exercice à l'IA ») :
+  exercice en brouillon, **vérifié par calcul** (`apps/ia/verification.py`, VE4) ;
+  les 2 premiers essais réels de qwen2.5 étaient FAUX et sont détectés (scénario 5).
+- `POST /api/explication/<code>/reformuler/` (E5, « Je n'ai pas compris », règle 3b).
+- Reste : messagerie modérée, `externe.py` réel, test de santé horaire, recherche et équité.
 
 ### P2
 - [ ] `apps/ia/fournisseurs/externe.py` (clé dans `.env`) et

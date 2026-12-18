@@ -388,7 +388,28 @@ PAGES.explication = function () {
     // POST /api/signal (type « pas compris ») : visible en T5
     mutate((d) => { d.signaux.push({ id: uid('sg_'), eleveId: student.id, eleve: student.name, type: 'pas_compris', comp: code, date: Date.now() }); });
     simple = true; render(); showToast('Ton professeur sera prévenu. Voici une explication plus simple.');
+    demanderIA();
   });
+  /* Règle 3b : l'IA reformule l'explication VALIDÉE (POST /api/explication/<code>/reformuler/).
+     Montrée à cet élève seulement, avec l'étiquette « pas encore vérifiée » ; elle part
+     aussi en relecture chez le prof (T8). IA indisponible : on garde la version simple. */
+  function demanderIA() {
+    let box = $('#expIA');
+    if (!box) { box = document.createElement('div'); box.id = 'expIA'; box.className = 'card'; box.style.marginTop = '10px'; $('#expTexte').closest('.card, section, div').after(box); }
+    if (box.dataset.encours) return;
+    box.dataset.encours = '1';
+    box.innerHTML = '<p class="muted" style="font-size:.85rem">L\'IA prépare une autre façon de te l\'expliquer… (cela peut prendre une ou deux minutes)</p>';
+    Serveur.post('/api/explication/' + encodeURIComponent(code) + '/reformuler/', { langue: 'fr' }).then((r) => {
+      delete box.dataset.encours;
+      if (!r.ok) {
+        box.innerHTML = '<p class="muted" style="font-size:.85rem">' + (r.status === 503 ? 'L\'IA n\'est pas disponible pour le moment : garde l\'explication simple ci-dessus.' : esc(Serveur.erreur(r, 'Reformulation impossible.'))) + '</p>';
+        return;
+      }
+      box.innerHTML = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span class="tag tag-ia">Généré par IA</span><span class="tag tag-retard">Pas encore vérifié par ton professeur</span></div>' +
+        '<p class="explain-text">' + esc(r.data.texte) + '</p>' +
+        '<p class="muted" style="font-size:.75rem;margin-top:6px">Modèle : ' + esc(r.data.modele) + '. Si cette version te semble différente de l\'explication validée, fie-toi à celle de ton professeur.</p>';
+    });
+  }
   window.addEventListener('sarah:langue', () => { render(); chargerServeur(); });
   render();
   chargerServeur();
