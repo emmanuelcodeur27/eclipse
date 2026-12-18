@@ -568,14 +568,19 @@ PAGES.profil = function () {
 
 /* Messages (axe 1) : conversation avec le professeur référent, vérifiée avant envoi */
 PAGES.messages = function () {
+  /* Branché sur le serveur (partie de JD) : le professeur vient de GET /api/messages/conversations/
+     (celui qui enseigne dans ta classe), les messages de GET/POST /api/messages/. */
   db = loadDB();
   const moi = db.students.find((x) => x.id === student.id) || student;
-  const t = moi.teacherId ? db.teachers.find((x) => x.id === moi.teacherId) : null;
-  if (!t) {
-    $('#msgFil').innerHTML = '<p class="msg-vide">Tu n\'es pas encore rattaché(e) à un professeur. Donne ton matricule (' + esc(moi.matricule) + ') à ton professeur : la messagerie s\'ouvrira ensuite.</p>';
-    return;
-  }
-  window.SarahMessagerie.monter($('#msgFil'), { role: 'student', teacherId: t.id, studentId: moi.id, interlocuteur: t.name + (t.subject ? ' • ' + t.subject : ''), onEnvoi: renderUI });
+  Serveur.get('/api/messages/conversations/').then((r) => {
+    const t = r.ok ? r.data[0] : null;
+    if (!t) {
+      $('#msgFil').innerHTML = '<p class="msg-vide">' + (r.status === 0 ? 'Serveur injoignable : la messagerie n\'est pas disponible hors connexion.'
+        : 'Tu n\'es pas encore rattaché(e) à un professeur. Donne ton matricule (' + esc(moi.matricule) + ') à ton professeur : la messagerie s\'ouvrira ensuite.') + '</p>';
+      return;
+    }
+    window.SarahMessagerie.monterServeur($('#msgFil'), { role: 'student', avec: t.identifiant, interlocuteur: t.nom + ' • ' + t.classe, onEnvoi: renderUI });
+  });
   renderUI();
 };
 

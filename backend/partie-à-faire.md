@@ -190,7 +190,7 @@ avec une fausse fonction (mock) de même signature.
 - [x] Choix du fournisseur actif (`FournisseurIA`, `PUT /api/admin/ia/`) et
       bascule automatique en mode sans IA en cas de panne : état `hors_service`
       + `journaliser()` (séquence 2, scénario 4).
-- [ ] **Messagerie** (`apps/messagerie/`) :
+- [x] **Messagerie** (`apps/messagerie/`) :
   - `POST /api/messages/` : contrôle d'accès (le prof enseigne dans la classe de
     l'élève), puis règles de `design/pages/assets/js/moderation.js` portées en
     Python, puis classification par Ollama (JSON : catégorie, confiance) ;
@@ -198,7 +198,7 @@ avec une fausse fonction (mock) de même signature.
     dans `Message` ; IA indisponible → règles seules, drapeau `a_relire` ;
   - une demande d'aide de l'élève n'est jamais bloquée (drapeau `aide`) ;
   - `GET /api/messages/?eleve=` avec le même contrôle d'accès.
-- [ ] Tests : mêmes résultats que `moderation.js` sur les mêmes messages (menace, insulte, coordonnées, argent, hors sujet, demande d'aide…).
+- [x] Tests : mêmes résultats que `moderation.js` sur les mêmes messages (menace, insulte, coordonnées, argent, hors sujet, demande d'aide…).
 
 **Fait le 18/12 par Emmanuelcodeur pour JD** (branche `back-jd`) :
 - `local_ollama.py` : `tester()`, `reformuler()`, `classer_message()` et
@@ -210,7 +210,14 @@ avec une fausse fonction (mock) de même signature.
   exercice en brouillon, **vérifié par calcul** (`apps/ia/verification.py`, VE4) ;
   les 2 premiers essais réels de qwen2.5 étaient FAUX et sont détectés (scénario 5).
 - `POST /api/explication/<code>/reformuler/` (E5, « Je n'ai pas compris », règle 3b).
-- Reste : messagerie modérée, `externe.py` réel, test de santé horaire, recherche et équité.
+- Messagerie modérée (`apps/messagerie/`) : règles de `moderation.js` portées en Python
+  (parité vérifiée en exécutant le vrai fichier JS avec Node), puis classement par l'IA
+  (délai `IA_DELAI_MODERATION=60`) ; refus 422 + `MessageRefuse` ; IA en panne → « à relire » ;
+  pages élève et prof branchées. Cas réel corrigé : qwen2.5 classait « les coordonnées
+  du vecteur AB » en « coordonnees » ; l'IA seule ne bloque plus un message scolaire pour
+  coordonnees / horssujet / rendezvous. Trou corrigé dans `moderation.js` : « Tu es très belle. »
+  (le point final faisait passer le message).
+- Reste : `externe.py` réel, test de santé horaire, recherche (scénario 7) et équité.
 
 ### P2
 - [ ] `apps/ia/fournisseurs/externe.py` (clé dans `.env`) et

@@ -65,7 +65,7 @@
     { categorie: 'argent', test: (n) => /(prete[- ]?moi|envoie[- ]?moi|donne[- ]?moi|envoyez[- ]?moi|pretez[- ]?moi) (de l'argent|des sous|\d+|un transfert|du credit)/.test(n)
         || mot(['orange money', 'mtn money', 'moov money', 'mobile money', 'wave', 'western union', 'transfert d\'argent']).test(n)
         || /(je (te|vous) (donne|paie|paye)|contre (de l'argent|\d+)).{0,40}(notes?|moyenne|points?)/.test(n) || /(notes?|moyenne|points?).{0,40}contre (de l'argent|\d+|un cadeau)/.test(n) },
-    { categorie: 'personnel', test: (n) => /(tu es|t'es|vous etes|tu es tres|vous etes tres) (tres )?(belle|beau|mignonn?e?|sexy|charmante?|jolie|bonne)( |$)/.test(n)
+    { categorie: 'personnel', test: (n) => /(tu es|t'es|vous etes|tu es tres|vous etes tres) (tres )?(belle|beau|mignonn?e?|sexy|charmante?|jolie|bonne)(?=[^a-z]|$)/.test(n)
         || mot(['je t\'aime', 'je vous aime', 'bisous?', 'mon coeur', 'ma cherie', 'mon cheri', 'mon amour', 'bebe', 'chouchou']).test(n)
         || /(envoie|envoyez)[- ]?(moi )?(une |ta |votre )?photos? (de (toi|vous)|perso)/.test(n) || mot(['nude', 'nudes', 'sexe', 'sexy']).test(n), signalable: true },
     { categorie: 'rendezvous', test: (n) => {

@@ -18,6 +18,7 @@ env = environ.Env(
     DJANGO_ALLOWED_HOSTS=(list, ["127.0.0.1", "localhost"]),
     IA_FOURNISSEUR_PAR_DEFAUT=(str, "aucun"),
     IA_DELAI_SECONDES=(int, 20),
+    IA_DELAI_MODERATION=(int, 60),
     OLLAMA_URL=(str, "http://127.0.0.1:11434"),
     OLLAMA_MODELE=(str, ""),
     IA_EXTERNE_URL=(str, ""),
@@ -156,6 +157,8 @@ REST_FRAMEWORK = {
 IA = {
     "FOURNISSEUR_PAR_DEFAUT": env("IA_FOURNISSEUR_PAR_DEFAUT"),  # externe | local | aucun
     "DELAI_SECONDES": env("IA_DELAI_SECONDES"),
+    # Messagerie : on n'attend pas 3 minutes pour envoyer un message ; au-delà, règles seules + « à relire ».
+    "DELAI_MODERATION": env("IA_DELAI_MODERATION"),
     "OLLAMA_URL": env("OLLAMA_URL"),
     "OLLAMA_MODELE": env("OLLAMA_MODELE"),
     "EXTERNE_URL": env("IA_EXTERNE_URL"),

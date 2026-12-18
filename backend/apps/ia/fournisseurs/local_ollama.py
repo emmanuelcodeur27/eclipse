@@ -74,9 +74,18 @@ class Ollama(Fournisseur):
 
     def classer_message(self, texte):
         prompt = (
-            "Tu modères la messagerie entre un élève et son professeur.\n"
-            f"Catégories possibles : {', '.join(CATEGORIES)}, ou null si le message est normal.\n"
-            "« aide » = l'élève demande de l'aide pour le cours (jamais bloqué).\n"
+            "Tu modères la messagerie scolaire entre un élève de lycée et son professeur de mathématiques.\n"
+            "Catégories (choisis-en une SEULEMENT si le message est clairement concerné) :\n"
+            "- menace : menace de violence ;\n"
+            "- insulte : mot grossier ou blessant ;\n"
+            "- coordonnees : numéro de téléphone, e-mail, adresse, réseau social (PAS les coordonnées "
+            "mathématiques d'un point ou d'un vecteur, qui sont normales ici) ;\n"
+            "- argent : demande d'argent, de cadeau, achat de notes ;\n"
+            "- personnel : drague, compliment sur le physique, demande de photo ;\n"
+            "- rendezvous : rencontre privée hors de l'école ;\n"
+            "- horssujet : sport, films, fêtes, sans aucun lien avec les cours ;\n"
+            "- aide : l'élève va mal, est harcelé ou en danger (jamais bloqué).\n"
+            "Une question sur le cours, un exercice, les vecteurs, les notes ou le travail est NORMALE : null.\n"
             'Réponds UNIQUEMENT en JSON : {"categorie": "..." ou null, "confiance": nombre entre 0 et 1}.\n\n'
             f"Message : {texte}"
         )

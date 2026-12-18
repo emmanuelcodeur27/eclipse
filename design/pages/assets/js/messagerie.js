@@ -121,5 +121,86 @@
     window.addEventListener('storage', (e) => { if (e.key === DB_KEY && container.isConnected) dessiner(); });
   }
 
-  window.SarahMessagerie = { fil: fil, nonLus: nonLus, autorise: autorise, monter: monter };
+  /* ===== Version branchée sur le serveur (partie de JD) =====
+     GET /api/messages/?eleve=|?prof=  et  POST /api/messages/ : le SERVEUR vérifie
+     l'accès (règle 4), applique les règles puis le modèle d'IA local. Refus = 422 :
+     rien n'est enregistré ni transmis. Serveur injoignable : rien n'est envoyé.
+     o = { role: 'teacher'|'student', avec: matricule ou e-mail, interlocuteur, onEnvoi() } */
+  function monterServeur(container, o) {
+    const eleve = o.role === 'student';
+    const cle = eleve ? 'prof' : 'eleve';
+    const MAX = window.SarahModeration.LONGUEUR_MAX;
+    container.innerHTML =
+      '<div class="msg-box">' +
+      '<div class="msg-head"><div class="msg-avatar">' + esc(initials(o.interlocuteur)) + '</div><div class="msg-head-txt"><strong>' + esc(o.interlocuteur) + '</strong>' +
+      '<span>' + esc(tr('msg.cadre', eleve ? 'Cette messagerie sert uniquement à parler de tes cours et de tes apprentissages.' : 'Cette messagerie sert uniquement aux échanges pédagogiques.')) + '</span></div></div>' +
+      '<div class="msg-thread" role="log" aria-live="polite" aria-label="' + esc(tr('msg.titre', 'Messages')) + '"><p class="msg-vide">Chargement…</p></div>' +
+      '<form class="msg-compose" novalidate>' +
+      '<label class="sr-only" for="msgTexte">' + esc(tr('msg.placeholder', 'Votre message')) + '</label>' +
+      '<textarea id="msgTexte" rows="3" maxlength="' + MAX + '" placeholder="' + esc(tr('msg.placeholder', eleve ? 'Écris ta question sur tes cours...' : 'Écrivez votre message pédagogique...')) + '"></textarea>' +
+      '<div class="msg-erreur" role="alert" hidden></div>' +
+      '<div class="msg-info" role="status" hidden></div>' +
+      '<div class="msg-compose-foot"><span class="msg-count">0/' + MAX + '</span>' +
+      '<span class="tag tag-ia" title="Le serveur applique les règles de sécurité, puis le modèle d\'IA local s\'il est disponible. Seul le texte du message lui est envoyé, jamais ton nom.">' + esc('Vérifié par le serveur (règles + IA locale)') + '</span>' +
+      '<button type="submit" class="msg-send">' + esc(tr('msg.envoyer', 'Envoyer')) + '</button></div>' +
+      '</form></div>';
+
+    const zone = container.querySelector('.msg-thread');
+    const form = container.querySelector('.msg-compose');
+    const ta = form.querySelector('textarea');
+    const err = form.querySelector('.msg-erreur');
+    const info = form.querySelector('.msg-info');
+    const btn = form.querySelector('.msg-send');
+    const compteur = form.querySelector('.msg-count');
+    const moi = eleve ? 'eleve' : 'prof';
+    const url = '/api/messages/?' + cle + '=' + encodeURIComponent(o.avec);
+
+    function dessiner(msgs) {
+      zone.innerHTML = msgs.length ? msgs.map((m) =>
+        '<div class="msg-bulle ' + (m.auteur === moi ? 'moi' : 'autre') + '">' +
+        (m.drapeau === 'aide' && !eleve ? '<span class="tag tag-retard msg-drapeau">' + esc(tr('msg.aide', 'Demande d\'aide')) + '</span>' : '') +
+        (m.drapeau === 'a_relire' && !eleve ? '<span class="tag tag-simule msg-drapeau" title="L\'IA n\'était pas disponible : seules les règles ont vérifié ce message.">À relire (IA indisponible)</span>' : '') +
+        '<div class="msg-texte">' + esc(m.texte).replace(/\n/g, '<br>') + '</div>' +
+        '<div class="msg-meta">' + heure(m.date) + (m.auteur === moi ? (m.lu ? ' • Lu' : ' • Envoyé') : '') + '</div></div>').join('')
+        : '<p class="msg-vide">' + esc(tr('msg.vide', eleve ? 'Pas encore de message. Pose une question sur tes cours à ton professeur.' : 'Aucun message pour le moment.')) + '</p>';
+      zone.scrollTop = zone.scrollHeight;
+    }
+    function charger() {
+      return Serveur.get(url).then((r) => {
+        if (r.ok) { dessiner(r.data); return; }
+        container.innerHTML = '<div class="msg-refus" role="alert">' + esc(Serveur.erreur(r, 'Conversation indisponible.')) + '</div>';
+      });
+    }
+
+    ta.addEventListener('input', () => { compteur.textContent = ta.value.length + '/' + MAX; err.hidden = true; });
+    ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) form.requestSubmit(); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true; info.hidden = true;
+      btn.disabled = true; btn.textContent = tr('msg.verif', 'Vérification...');
+      const corps = { texte: ta.value }; corps[cle] = o.avec;
+      const r = await Serveur.post('/api/messages/', corps);
+      btn.disabled = false; btn.textContent = tr('msg.envoyer', 'Envoyer');
+      if (!r.ok) {
+        /* Bloqué ou serveur injoignable : rien n'est enregistré ni transmis. Le texte reste pour être reformulé. */
+        const msg = r.status === 422 ? r.data.message : r.status === 0 ? 'Serveur injoignable : le message n\'a pas été envoyé.' : Serveur.erreur(r, 'Message non envoyé.');
+        err.innerHTML = '<strong>' + esc(tr('msg.bloque.titre', 'Message non envoyé')) + '</strong><span>' + esc(msg) + '</span>';
+        err.hidden = false; ta.focus();
+        return;
+      }
+      ta.value = ''; compteur.textContent = '0/' + MAX;
+      if (eleve && r.data.drapeau === 'aide') {
+        info.textContent = 'Ton message a été transmis à ton professeur. Si tu te sens en danger ou très mal, parle aussi dès que possible à un adulte de confiance au lycée (éducateur, infirmier, professeur principal).';
+        info.hidden = false;
+      }
+      await charger();
+      if (o.onEnvoi) o.onEnvoi();
+    });
+
+    charger();
+    /* Messages de l'autre personne : on relit le fil toutes les 10 s tant qu'il est affiché. */
+    const t = setInterval(() => { if (!container.isConnected || !container.contains(form)) { clearInterval(t); return; } if (!ta.value) charger(); }, 10000);
+  }
+
+  window.SarahMessagerie = { fil: fil, nonLus: nonLus, autorise: autorise, monter: monter, monterServeur: monterServeur };
 })();

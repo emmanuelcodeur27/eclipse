@@ -40,7 +40,9 @@ def fournisseur_actif():
     return FournisseurIA.objects.filter(actif=True).first()
 
 
-def instance(f):
+def instance(f, delai=None):
+    if f.type == FournisseurIA.Type.LOCAL and delai:
+        return Ollama(delai=delai)
     return CLASSES[f.type]()
 
 
@@ -53,12 +55,13 @@ def _noter_etat(f, etat, erreur=None):
         journaliser(None, action, f, {"erreur": erreur or "", "ancien_etat": ancien})
 
 
-def appeler(methode, *args):
-    """Appelle le fournisseur actif. Renvoie (résultat, nom du modèle) ou lève IAIndisponible."""
+def appeler(methode, *args, delai=None):
+    """Appelle le fournisseur actif. Renvoie (résultat, nom du modèle) ou lève IAIndisponible.
+    delai : délai propre à cet appel (ex. messagerie), sinon IA_DELAI_SECONDES."""
     f = fournisseur_actif()
     if f.type == FournisseurIA.Type.AUCUN:
         raise IAIndisponible("Mode sans IA choisi par l'administrateur.")
-    moteur = instance(f)
+    moteur = instance(f, delai)
     try:
         resultat = getattr(moteur, methode)(*args)
     except IAIndisponible as e:

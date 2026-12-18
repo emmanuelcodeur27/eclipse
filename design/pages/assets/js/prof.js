@@ -638,33 +638,37 @@ function renderProfile() {
 }
 
 /* ========================= MESSAGES (axe 1) ========================= */
+/* Branché sur le serveur (partie de JD) : GET /api/messages/conversations/ donne les
+   élèves des classes où vous enseignez ; state.studentId = matricule de l'élève. */
+let CONVS = [];
 function renderMsgListe() {
-  const t = me(), classes = myClasses(), studs = myStudents();
-  const sel = $('#msgClasse');
-  if (state.studentId && studs.some((s) => s.id === state.studentId)) state.classFilter = studs.find((s) => s.id === state.studentId).classId;
-  if (!classes.some((c) => c.id === state.classFilter)) state.classFilter = classes.length ? classes[0].id : null;
-  sel.innerHTML = classes.map((c) => '<option value="' + c.id + '"' + (c.id === state.classFilter ? ' selected' : '') + '>' + esc(c.name) + ' (série ' + esc(c.serie || '?') + ')</option>').join('');
-  const msgs = loadDB().messages.filter((m) => m.teacherId === t.id);
-  const dernier = (sid) => msgs.filter((m) => m.studentId === sid).sort((a, b) => b.date - a.date)[0];
-  const list = studs.filter((s) => s.classId === state.classFilter)
-    .sort((a, b) => ((dernier(b.id) || {}).date || 0) - ((dernier(a.id) || {}).date || 0) || a.name.localeCompare(b.name));
-  $('#msgListe').innerHTML = !classes.length ? '<p class="text-sm text-slate-300">Créez d\'abord une classe.</p>' : list.length ? list.map((s) => {
-    const d = dernier(s.id), nl = msgs.filter((m) => m.studentId === s.id && m.auteur === 'eleve' && !m.lu).length;
-    const aide = msgs.some((m) => m.studentId === s.id && m.drapeau === 'aide' && !m.lu);
-    return '<button type="button" data-conv="' + s.id + '" aria-pressed="' + (s.id === state.studentId) + '" class="w-full p-3.5 rounded-2xl border text-left flex items-center gap-3 transition ' + (s.id === state.studentId ? 'bg-navy-750 border-amberbrand-500' : 'card-in hover:border-indigo-300/50') + '">' +
-      '<div class="w-11 h-11 rounded-xl grad-bg flex items-center justify-center font-bold shrink-0">' + esc(initials(s.name)) + '</div>' +
-      '<div class="min-w-0 flex-1"><div class="flex items-center gap-2 flex-wrap"><span class="text-base font-bold truncate">' + esc(s.name) + '</span>' + (nl ? '<span class="badge-count">' + nl + '</span>' : '') + (aide ? '<span class="tag tag-retard">' + esc(tr('msg.aide', 'Demande d\'aide')) + '</span>' : '') + '</div>' +
-      '<div class="text-sm text-slate-300 truncate">' + (d ? (d.auteur === 'prof' ? 'Vous : ' : '') + esc(d.texte) : 'Aucun message') + '</div></div></button>';
-  }).join('') : '<p class="text-sm text-slate-300">Aucun élève dans cette classe.</p>';
-  $$('[data-conv]').forEach((b) => b.addEventListener('click', () => { state.studentId = b.dataset.conv; ouvrirConversation(); }));
+  return Serveur.get('/api/messages/conversations/').then((r) => {
+    if (!r.ok) { $('#msgListe').innerHTML = '<p class="text-sm text-rose-300">' + esc(Serveur.erreur(r, 'Messagerie indisponible.')) + '</p>'; return; }
+    CONVS = r.data;
+    const classes = [...new Set(CONVS.map((c) => c.classe))];
+    const sel = $('#msgClasse');
+    const choisi = CONVS.find((c) => c.identifiant === state.studentId);
+    if (choisi) state.classFilter = choisi.classe;
+    if (!classes.includes(state.classFilter)) state.classFilter = classes[0] || null;
+    sel.innerHTML = classes.map((c) => '<option value="' + esc(c) + '"' + (c === state.classFilter ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
+    const list = CONVS.filter((c) => c.classe === state.classFilter)
+      .sort((x, y) => ((y.dernier || {}).date || '').localeCompare((x.dernier || {}).date || '') || x.nom.localeCompare(y.nom));
+    $('#msgListe').innerHTML = !classes.length ? '<p class="text-sm text-slate-300">Aucune classe ne vous est affectée pour le moment.</p>' : list.length ? list.map((c) => {
+      const d = c.dernier;
+      return '<button type="button" data-conv="' + esc(c.identifiant) + '" aria-pressed="' + (c.identifiant === state.studentId) + '" class="w-full p-3.5 rounded-2xl border text-left flex items-center gap-3 transition ' + (c.identifiant === state.studentId ? 'bg-navy-750 border-amberbrand-500' : 'card-in hover:border-indigo-300/50') + '">' +
+        '<div class="w-11 h-11 rounded-xl grad-bg flex items-center justify-center font-bold shrink-0">' + esc(initials(c.nom)) + '</div>' +
+        '<div class="min-w-0 flex-1"><div class="flex items-center gap-2 flex-wrap"><span class="text-base font-bold truncate">' + esc(c.nom) + '</span>' + (c.non_lus ? '<span class="badge-count">' + c.non_lus + '</span>' : '') + (c.aide ? '<span class="tag tag-retard">' + esc(tr('msg.aide', 'Demande d\'aide')) + '</span>' : '') + '</div>' +
+        '<div class="text-sm text-slate-300 truncate">' + (d ? (d.auteur === 'prof' ? 'Vous : ' : '') + esc(d.texte) : 'Aucun message') + '</div></div></button>';
+    }).join('') : '<p class="text-sm text-slate-300">Aucun élève dans cette classe.</p>';
+    $$('[data-conv]').forEach((b) => b.addEventListener('click', () => { state.studentId = b.dataset.conv; ouvrirConversation(); }));
+  });
 }
 function ouvrirConversation() {
-  const t = me(), box = $('#msgFil');
+  const box = $('#msgFil');
   if (!state.studentId) return;
-  const s = db.students.find((x) => x.id === state.studentId);
-  const c = s ? db.classes.find((x) => x.id === s.classId) : null;
-  window.SarahMessagerie.monter(box, { role: 'teacher', teacherId: t.id, studentId: state.studentId, interlocuteur: s ? s.name + (c ? ' • ' + c.name : '') : '?', onEnvoi: renderMsgListe });
-  db = loadDB(); renderMsgListe(); updateBell();
+  const c = CONVS.find((x) => x.identifiant === state.studentId);
+  window.SarahMessagerie.monterServeur(box, { role: 'teacher', avec: state.studentId, interlocuteur: c ? c.nom + ' • ' + c.classe : state.studentId, onEnvoi: renderMsgListe });
+  setTimeout(renderMsgListe, 800); // les messages reçus viennent d'être marqués lus
   if (window.innerWidth < 1024) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function editProfileModal() {
@@ -753,9 +757,9 @@ const PROF_PAGES = {
     $$('.status-pill').forEach((p) => p.addEventListener('click', () => { state.statusFilter = p.dataset.statusFilter; renderTracking(); }));
   },
   messages() {
-    renderMsgListe();
+    if (param('eleve')) state.studentId = param('eleve'); // matricule ; le serveur refuse s'il n'est pas dans vos classes
+    renderMsgListe().then(() => { if (state.studentId) ouvrirConversation(); });
     $('#msgClasse').addEventListener('change', (e) => { state.classFilter = e.target.value; state.studentId = null; renderMsgListe(); });
-    if (param('eleve')) ouvrirConversation();   // refus affiché si l'élève n'est pas dans mes classes
   }
 };
 
