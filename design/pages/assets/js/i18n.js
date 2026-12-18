@@ -10,6 +10,17 @@
              data-i18n-attr="placeholder:cle;aria-label:cle"
    - JS    : tr('nav.accueil', 'Accueil')
    - une clé absente d'une langue affiche le français (jamais de vide).
+   - TOUS LES AUTRES TEXTES (sans data-i18n, ou écrits par le JS) sont
+     traduits par leur PHRASE FRANÇAISE exacte : SarahI18n.PHRASES[langue]
+     { 'eleve|Vérifier ma réponse': '…', 'Vérifier ma réponse': '…' }.
+     La clé « espace|phrase » (eleve, prof, admin, commun) passe avant la
+     phrase seule : même phrase, traduction adaptée au statut (tu / vous).
+     Ce dictionnaire est rempli par assets/js/i18n-phrases.js, GÉNÉRÉ depuis
+     design/traductions/phrases-a-traduire.csv (voir design/traductions/LISEZMOI.md).
+     Aucune phrase n'est inventée : case vide = le français reste affiché.
+   - Jamais traduit : ce qui est dans [translate="no"], [data-no-i18n], les
+     champs de saisie, et les contenus listés dans NE_PAS_TRADUIRE (messages,
+     énoncés, explications du cours : ils ont leur propre circuit de validation).
    - la langue choisie est gardée sur l'appareil (clé sarah_langue_ui),
      la même pour l'élève, le professeur et l'administrateur.
 
@@ -26,7 +37,7 @@
 
   const LANGUES = {
     fr:  { nom: 'Français', natif: 'Français', statut: 'valide' },
-    dyu: { nom: 'Dioula', natif: 'Julakan', statut: 'brouillon' },
+    dyu: { nom: 'Dioula', natif: 'Dioula', statut: 'brouillon' },
     sw:  { nom: 'Swahili', natif: 'Kiswahili', statut: 'brouillon' },
     wo:  { nom: 'Wolof', natif: 'Wolof', statut: 'brouillon' }
   };
@@ -160,6 +171,50 @@
     return d[cle] != null ? d[cle] : fr;
   }
 
+  /* ---- Traduction par phrase française (pages et textes écrits par le JS) ---- */
+  const PHRASES = window.SARAH_PHRASES || {};
+  const ESPACE = /\/eleves\//.test(location.pathname) ? 'eleve' : /\/professeurs\//.test(location.pathname) ? 'prof'
+    : /\/administrateur\//.test(location.pathname) ? 'admin' : 'commun';
+  const NE_PAS_TRADUIRE = 'script,style,textarea,input,select option,code,pre,[translate="no"],[data-no-i18n],[data-i18n],' +
+    '.msg-thread,#expTitre,#expTexte,#expExemple,#expIA,.explain-text,#cavDetail,#cavListe';
+  const ATTRS = ['placeholder', 'aria-label', 'title'];
+  function phrase(fr) {
+    const l = langue();
+    if (l === 'fr') return null;
+    const d = PHRASES[l]; if (!d) return null;
+    const k = fr.replace(/\s+/g, ' ').trim();
+    if (!k) return null;
+    const v = d[ESPACE + '|' + k] != null ? d[ESPACE + '|' + k] : d[k];
+    return v ? v : null;   // case vide = on garde le français
+  }
+  function exclu(el) { return !el || (el.closest && el.closest(NE_PAS_TRADUIRE)); }
+  function traduirePhrases(root) {
+    if (langue() === 'fr' || !PHRASES[langue()]) return;
+    const base = root && root.nodeType === 1 ? root : document.body;
+    if (!base || exclu(base)) return;
+    const w = document.createTreeWalker(base, NodeFilter.SHOW_TEXT);
+    const noeuds = []; let n;
+    while ((n = w.nextNode())) noeuds.push(n);
+    noeuds.forEach((t) => {
+      if (exclu(t.parentElement)) return;
+      const v = phrase(t.nodeValue);
+      if (v) { const m = t.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/); t.nodeValue = m[1] + v + m[2]; }
+    });
+    [base].concat([...base.querySelectorAll('[placeholder],[aria-label],[title]')]).forEach((el) => {
+      if (el.nodeType !== 1 || (el.closest && el.closest('[translate="no"],[data-no-i18n]'))) return;
+      ATTRS.forEach((a) => { const x = el.getAttribute(a); const v = x && phrase(x); if (v) el.setAttribute(a, v); });
+    });
+  }
+  /* Textes ajoutés plus tard par le JS (toasts, fenêtres, listes, auth.js…). */
+  function observer() {
+    if (langue() === 'fr' || !PHRASES[langue()] || !document.body) return;
+    let attente = false;
+    new MutationObserver(() => {
+      if (attente) return; attente = true;
+      requestAnimationFrame(() => { attente = false; traduirePhrases(document.body); });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
   /* Traduit les éléments marqués data-i18n / data-i18n-attr sous root. */
   function traduireDOM(root) {
     const r = root || document;
@@ -212,6 +267,8 @@
     const l = langue();
     document.documentElement.lang = l === 'dyu' ? 'dyu' : l;
     traduireDOM(document);
+    traduirePhrases(document.body);
+    observer();
     document.querySelectorAll('[data-langue-ui-nom]').forEach((el) => { el.textContent = LANGUES[l].natif + (LANGUES[l].statut === 'brouillon' ? ' (brouillon)' : ''); });
     /* Rappel discret, une fois par page, si la langue est un brouillon */
     if (LANGUES[l].statut === 'brouillon' && !document.getElementById('i18nBrouillon')) {
@@ -222,7 +279,7 @@
     }
   }
 
-  window.SarahI18n = { LANGUES: LANGUES, DICT: DICT, langue: langue, t: t, traduireDOM: traduireDOM, definir: definir, ouvrirChoix: ouvrirChoix, appliquer: appliquer };
+  window.SarahI18n = { LANGUES: LANGUES, DICT: DICT, PHRASES: PHRASES, ESPACE: ESPACE, langue: langue, t: t, traduireDOM: traduireDOM, traduirePhrases: traduirePhrases, definir: definir, ouvrirChoix: ouvrirChoix, appliquer: appliquer };
   document.addEventListener('DOMContentLoaded', appliquer);
   /* Tout bouton data-langue-ui (même ajouté plus tard par le JS) ouvre le choix. */
   document.addEventListener('click', (e) => { if (e.target.closest('[data-langue-ui]')) { e.preventDefault(); ouvrirChoix(); } });

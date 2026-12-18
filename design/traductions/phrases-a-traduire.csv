@@ -1,0 +1,828 @@
+﻿espace;phrase_fr;dyu;sw;relu_par;vu_dans
+commun;#shModalBody input, #shModalBody select, #shModalBody textarea;;;;assets/js/commun.js
+commun;1. Bandeau de connexion;;;;commun/etats.html
+commun;2. Mode sans IA;;;;commun/etats.html
+commun;4. Étiquettes;;;;commun/etats.html
+commun;5. Maîtrise et confiance;;;;commun/etats.html
+commun;6. Chargement;;;;commun/etats.html
+commun;Accès refusé : cet élève n'est pas dans vos classes.;;;;assets/js/messagerie.js
+commun;Activer;;;;commun/activation.html
+commun;Activer mon;;;;commun/activation.html
+commun;Afficher le mot de passe;;;;commun/activation.html
+commun;Ancienne session fermée.;;;;assets/js/auth.js
+commun;Annuler;;;;assets/js/commun.js
+commun;Appliquer;;;;assets/js/commun.js
+commun;Aucun message pour le moment.;;;;assets/js/messagerie.js
+commun;Banque validée;;;;commun/etats.html
+commun;Ce message contient des mots blessants ou grossiers. Il n'a pas été envoyé. Reformulez-le de façon respectueuse, en lien avec les apprentissages.;;;;assets/js/moderation.js
+commun;Ce message contient des propos qui peuvent être perçus comme une menace. Il n'a pas été envoyé. Reformulez votre message de façon respectueuse, en lien avec les apprentissages.;;;;assets/js/moderation.js
+commun;Ce message contient une sollicitation personnelle qui sort du cadre scolaire. Il n'a pas été envoyé. Reformulez votre demande en lien avec les apprentissages.;;;;assets/js/moderation.js
+commun;Ce message ne semble pas respecter le cadre de la messagerie scolaire. Reformule ta demande en lien avec tes apprentissages.;;;;assets/js/moderation.js
+commun;Ce message ne semble pas respecter le cadre pédagogique de la messagerie. Reformulez votre demande en lien avec vos apprentissages.;;;;assets/js/moderation.js
+commun;Ce message parle de choses personnelles qui sortent du cadre de l'école. Il n'a pas été envoyé. Reformule ta demande en lien avec tes cours. Si quelqu'un t'a écrit ce genre de message, raconte-le : c'est accepté.;;;;assets/js/moderation.js
+commun;Ce message semble sans rapport avec les apprentissages. Reformulez votre demande en lien avec le travail scolaire.;;;;assets/js/moderation.js
+commun;Ce message semble sans rapport avec tes cours. Reformule ta demande en lien avec tes apprentissages.;;;;assets/js/moderation.js
+commun;Ce n'est pas moi;;;;assets/js/auth.js
+commun;Cette messagerie sert uniquement aux échanges pédagogiques.;;;;assets/js/messagerie.js
+commun;Cette messagerie sert uniquement à parler de tes cours et de tes apprentissages.;;;;assets/js/messagerie.js
+commun;Chargement…;;;;assets/js/messagerie.js
+commun;Confiance : Faible;;;;commun/etats.html
+commun;Confiance : Moyenne;;;;commun/etats.html
+commun;Confiance : Élevée;;;;commun/etats.html
+commun;Confirmer le mot de passe;;;;commun/activation.html
+commun;Connexion impossible.;;;;assets/js/auth.js
+commun;Content-Type;;;;assets/js/commun.js
+commun;Contestée;;;;commun/etats.html
+commun;Conversation indisponible.;;;;assets/js/messagerie.js
+commun;Demande d'aide;;;;assets/js/messagerie.js
+commun;Deux versions de;;;;assets/js/commun.js
+commun;Dioula;;;;commun/activation.html
+commun;DOMContentLoaded;;;;assets/js/auth.js, assets/js/commun.js
+commun;Délai dépassé;;;;commun/etats.html
+commun;En cours;;;;commun/etats.html
+commun;En ligne;;;;commun/etats.html
+commun;Enregistrer;;;;assets/js/commun.js
+commun;Enter;;;;assets/js/messagerie.js
+commun;Entrez le code d'activation qui vous a été remis.;;;;assets/js/auth.js
+commun;Envoi des progrès...;;;;assets/js/commun.js
+commun;Envoi interrompu. Rien n'est perdu, on réessaiera.;;;;assets/js/commun.js
+commun;Envoyer;;;;assets/js/messagerie.js
+commun;Escape;;;;assets/js/commun.js
+commun;Français;;;;commun/activation.html
+commun;Fusionner à la main;;;;assets/js/commun.js
+commun;Garder l'autre version;;;;assets/js/commun.js
+commun;Garder ma version;;;;assets/js/commun.js
+commun;GET;;;;assets/js/commun.js
+commun;Généré par IA;;;;commun/etats.html
+commun;Hors ligne;;;;commun/etats.html
+commun;Hors ligne. Tes progrès sont gardés sur cet appareil.;;;;assets/js/commun.js
+commun;Hors ligne. Vos modifications sont gardées sur cet appareil.;;;;assets/js/commun.js
+commun;Identifiant ou mot de passe incorrect.;;;;assets/js/auth.js
+commun;Jamais d'écran blanc : un squelette s'affiche pendant le calcul.;;;;commun/etats.html
+commun;Jamais en rouge : être hors ligne est normal, rien n'est perdu.;;;;commun/etats.html
+commun;Kiswahili;;;;commun/activation.html
+commun;Langue de l'interface;;;;index.html
+commun;Langue préférée pour les explications;;;;commun/activation.html
+commun;Le mot de passe doit contenir au moins 6 caractères.;;;;assets/js/auth.js
+commun;Les comptes sont créés par l'administrateur de l'établissement. Utilisez le code d'activation qu'il vous a remis.;;;;assets/js/auth.js
+commun;Les mots de passe ne correspondent pas.;;;;assets/js/auth.js
+commun;Les rencontres en dehors du cadre scolaire ne s'organisent pas ici. Si un échange est utile, proposez-le à l'école, en lien avec les apprentissages.;;;;assets/js/moderation.js
+commun;Les échanges d'argent, de cadeaux ou de faveurs ne sont pas autorisés dans la messagerie scolaire. Reformulez votre message en lien avec les apprentissages.;;;;assets/js/moderation.js
+commun;Lycée de démonstration;;;;assets/js/commun.js, assets/js/demo-comptes.js
+commun;Mathématiques;;;;assets/js/commun.js, assets/js/demo-comptes.js
+commun;Matricule ou mot de passe incorrect.;;;;assets/js/auth.js
+commun;Maîtrisé;;;;commun/etats.html
+commun;Message non envoyé;;;;assets/js/messagerie.js
+commun;Message non envoyé.;;;;assets/js/messagerie.js
+commun;Messages;;;;assets/js/messagerie.js
+commun;Mesure;;;;assets/js/commun.js
+commun;Mesuré en démo;;;;commun/etats.html
+commun;Nouveau mot de passe;;;;commun/activation.html
+commun;On n'organise pas de rencontre en dehors de l'école ici. Si tu as besoin d'en parler, demande à voir ton professeur au lycée, pour tes cours.;;;;assets/js/moderation.js
+commun;On ne parle pas d'argent, de cadeaux ou de faveurs ici. Reformule ton message en lien avec tes cours.;;;;assets/js/moderation.js
+commun;Ouvrir la fenêtre de conflit;;;;commun/etats.html
+commun;Pas encore de message. Pose une question sur tes cours à ton professeur.;;;;assets/js/messagerie.js
+commun;PC1 - Bienvenue | SARAH;;;;index.html
+commun;PC3 - Activer mon compte | SARAH;;;;commun/activation.html
+commun;POST;;;;assets/js/commun.js
+commun;Pour la sécurité de chacun, les numéros de téléphone, adresses e-mail et réseaux sociaux ne peuvent pas être échangés ici. Gardez l'échange dans la messagerie, en lien avec les apprentissages.;;;;assets/js/moderation.js
+commun;Pour ta sécurité, on n'échange pas de numéro, d'adresse e-mail ni de réseau social ici. Garde la discussion dans la messagerie, sur tes cours.;;;;assets/js/moderation.js
+commun;Prof Démo;;;;assets/js/commun.js, assets/js/demo-comptes.js
+commun;PUT;;;;assets/js/commun.js
+commun;Renseignez votre email et votre mot de passe.;;;;assets/js/auth.js
+commun;Renseignez votre identifiant et votre mot de passe.;;;;assets/js/auth.js
+commun;Renseignez votre matricule et votre mot de passe.;;;;assets/js/auth.js
+commun;Retour;;;;commun/etats.html
+commun;Rédigé par un enseignant;;;;commun/etats.html
+commun;Réessayer;;;;assets/js/commun.js
+commun;SARAH;;;;commun/activation.html
+commun;Sarah;;;;index.html
+commun;Seconde C1;;;;assets/js/commun.js, assets/js/demo-comptes.js
+commun;Serveur injoignable : le message n'a pas été envoyé.;;;;assets/js/messagerie.js
+commun;Serveur injoignable. Vérifiez que l'application est lancée.;;;;assets/js/commun.js
+commun;Simulation : contrôles en pause;;;;assets/js/commun.js
+commun;Simulé;;;;commun/etats.html
+commun;Stockage local indisponible : les données ne seront pas conservées.;;;;assets/js/commun.js
+commun;Synchro en cours;;;;commun/etats.html
+commun;Synchro interrompue;;;;commun/etats.html
+commun;Synchro terminée;;;;commun/etats.html
+commun;Synchronisation terminée.;;;;assets/js/commun.js
+commun;Une session est ouverte :;;;;assets/js/auth.js
+commun;Votre message;;;;assets/js/messagerie.js
+commun;Vérification...;;;;assets/js/messagerie.js
+commun;Wolof;;;;commun/activation.html
+commun;X-CSRFToken;;;;assets/js/commun.js
+commun;À jour;;;;assets/js/commun.js
+commun;À revoir;;;;commun/etats.html
+commun;Écris ta question sur tes cours...;;;;assets/js/messagerie.js
+commun;Écris un message avant d'envoyer.;;;;assets/js/moderation.js
+commun;Écrivez un message avant d'envoyer.;;;;assets/js/moderation.js
+commun;Écrivez votre message pédagogique...;;;;assets/js/messagerie.js
+commun;Élève Démo Deux;;;;assets/js/demo-comptes.js
+commun;Élève Démo Trois;;;;assets/js/demo-comptes.js
+commun;Élève Démo Un;;;;assets/js/commun.js, assets/js/demo-comptes.js
+commun;États transversaux;;;;commun/etats.html
+commun;États transversaux | SARAH;;;;commun/etats.html
+commun;• Envoyé;;;;assets/js/messagerie.js
+commun;• Lu;;;;assets/js/messagerie.js
+commun;‹ Retour;;;;commun/activation.html
+eleve;#exoChoices .choice-btn;;;;assets/js/eleve.js
+eleve;#shModalBody [data-size];;;;assets/js/eleve.js
+eleve;#testChoices .choice-btn;;;;assets/js/eleve.js
+eleve;% maîtrise;% dɔnni;;;assets/js/eleve.js
+eleve;% • Actuel :;% • Sisan :;;;assets/js/eleve.js
+eleve;+1 Exercice réussi;+1 degeli ɲɛnana;;;eleves/acceuil.html
+eleve;+10 XP •;+10 XP •;;;assets/js/eleve.js
+eleve;, que veux-tu travailler ?;, i b'a fɛ ka mun kalan ?;;;eleves/matieres.html
+eleve;, qui est nécessaire pour «;, min wajibiyalen don « ;;;assets/js/eleve.js
+eleve;. Choix :;. Sugandiliw :;;;assets/js/eleve.js
+eleve;. Si cette version te semble différente de l'explication validée, fie-toi à celle de ton professeur.;. Ni nin ɲɛfɔli ni ɲɛfɔli dafalen tɛ kelen ye, i karamɔgɔ ta de ye tiɲɛ ye.;;;assets/js/eleve.js
+eleve;.card, section, div;;;;assets/js/eleve.js
+eleve;0 XP • Commence un exercice pour monter de niveau;0 XP • Degeli kelen daminɛ walasa ka yɛlɛn hakɛ la;;;assets/js/eleve.js, eleves/acceuil.html
+eleve;0% complet • Non commencé;0% dafalen • A ma daminɛ fɔlɔ;;;assets/js/eleve.js, eleves/exercices.html
+eleve;0% maîtrise;0% dɔnni;;;eleves/profil.html
+eleve;0/5 sujets complétés;0/5 kalanbaaraw dafalen;;;eleves/acceuil.html
+eleve;2 fois le vecteur AB;vecteur AB siɲɛ 2;;;assets/js/eleve.js
+eleve;5 exercices • Audio bilingue;Degeli 5 • Kan fila lamɛnni;;;eleves/exercices.html
+eleve;[Traduction dans la langue africaine à rédiger puis à faire relire par un locuteur. En attendant, le texte français s'affiche.];[Ɲɛfɔli nin ma bayɛlɛma julakan na fɔlɔ. Sisan, faransekan de bɛ yira.];;;assets/js/eleve.js
+eleve;Aa;;;;eleves/acceuil.html, eleves/diagnostic.html, eleves/exercice.html, eleves/exercices.html, eleves/explication.html, eleves/matieres.html, eleves/messages.html, eleves/parcours.html, eleves/profil.html,
+eleve;Aa Taille, contraste, texte simplifié, langue des explications;Aa Sɛbɛnni bonya, yeelen, sɛbɛn nɔgɔman, ɲɛfɔliw kan;;;eleves/profil.html
+eleve;Accueil;Daminɛ;;;eleves/acceuil.html, eleves/diagnostic.html, eleves/exercices.html, eleves/fin-seance.html, eleves/matieres.html, eleves/messages.html, eleves/parcours.html, eleves/profil.html, eleves/sujets.html
+eleve;Accueil Élève | SARAH;Kalanden ka daminɛ | SARAH;;;eleves/acceuil.html
+eleve;Acquis;A sɔrɔla;;;assets/js/eleve.js
+eleve;Additionne les x entre eux, puis les y.;x-w fara ɲɔgɔn kan, o kɔfɛ y-w.;;;assets/js/eleve.js
+eleve;Afficher le mot de passe;Gundo kumasen yira;;;eleves/connexion.html
+eleve;Arrivée moins départ : B moins A.;Sebaliyɔrɔ bɔ daminɛyɔrɔ la : B bɔ A la.;;;assets/js/eleve.js
+eleve;Au départ;Daminɛ na;;;eleves/fin-seance.html
+eleve;Aucun sujet reçu pour le moment.;Kalanbaara si ma na fɔlɔ.;;;assets/js/eleve.js
+eleve;Aucune lacune bloquante.;Dɛsɛ si tɛ i bali.;;;assets/js/eleve.js
+eleve;Audio;Lamɛnni;;;assets/js/eleve.js
+eleve;Audio indisponible sur cet appareil.;Lamɛnni tɛ se ka kɛ nin minɛn kan.;;;assets/js/eleve.js
+eleve;Banque validée;Kalan dafalenw;;;assets/js/eleve.js
+eleve;Beau travail, continue comme ça !;Baara ɲuman don, t'a fɛ ten !;;;assets/js/eleve.js
+eleve;Bonjour;I ni ce;;;eleves/matieres.html
+eleve;Bonjour,;I ni ce,;;;eleves/sujets.html
+eleve;Bravo, aucune lacune bloquante trouvée.;I ni ce ! Dɛsɛ si ma ye min b'i bali.;;;assets/js/eleve.js
+eleve;Calcul de ton résultat…;I ka kuncɛ bɛ jate la…;;;assets/js/eleve.js
+eleve;Calcule AB et AC, puis teste la colinéarité.;AB ni AC jate, o kɔfɛ colinéarité lajɛ.;;;assets/js/eleve.js
+eleve;Ce que tu as travaillé;I ye min kalan;;;eleves/fin-seance.html
+eleve;Ce que tu dois revoir;I ka kan ka min lajɛ tugun;;;assets/js/eleve.js
+eleve;Ce que tu maîtrises;I bɛ min dɔn ka ɲɛ;;;assets/js/eleve.js
+eleve;Ce résultat ne me semble pas juste;N hakili la, nin kuncɛ ma ɲɛ;;;assets/js/eleve.js, eleves/diagnostic.html
+eleve;Chaque essai compte. On revoit ça ensemble la prochaine fois.;Lajɛ bɛɛ nafa ka bon. An bɛna o lajɛ ɲɔgɔn fɛ siɲɛ nata.;;;assets/js/eleve.js
+eleve;Chargement des exercices…;Degeliw bɛ na…;;;assets/js/eleve.js
+eleve;Chargement...;A bɛ na...;;;eleves/messages.html
+eleve;Choisir une matière;Kalanko kelen sugandi;;;assets/js/eleve.js
+eleve;Choisis une réponse, ou « Je ne sais pas ».;Jaabi kelen sugandi, walima « N t'a dɔn ».;;;assets/js/eleve.js
+eleve;Choisis une réponse.;Jaabi kelen sugandi.;;;assets/js/eleve.js
+eleve;Classe;Kalansoba;;;assets/js/eleve.js
+eleve;code d'activation;daminɛ kode;;;eleves/inscription.html
+eleve;Colinéarité et alignement;Colinéarité ni alignement;;;assets/js/eleve.js
+eleve;Commence par l'étape en orange. Les autres s'ouvriront quand tu seras prêt.;Daminɛ ni taabolo nɛrɛmugu ye. Tɔw bɛna da wuli ni i labɛnna.;;;eleves/parcours.html
+eleve;Commencer le sujet;Kalanbaara daminɛ;;;assets/js/eleve.js, eleves/exercices.html
+eleve;Compétences détail;Dɔnniw kunnafoni;;;eleves/diagnostic.html
+eleve;Continuer mon parcours;N ka taama taa a fɛ;;;eleves/fin-seance.html
+eleve;Courbe d'évolution;Ɲɛtaa jiri;;;eleves/diagnostic.html
+eleve;Diagnostic;Sɛgɛsɛgɛli;;;eleves/acceuil.html, eleves/diagnostic.html, eleves/exercices.html, eleves/matieres.html, eleves/messages.html, eleves/parcours.html, eleves/profil.html, eleves/sujets.html
+eleve;DOMContentLoaded;;;;assets/js/eleve.js
+eleve;Départ :;Daminɛ :;;;assets/js/eleve.js
+eleve;E1 - Choisir une matière | SARAH;E1 - Kalanko sugandi | SARAH;;;eleves/matieres.html
+eleve;E2 - Test de départ | SARAH;E2 - Daminɛ kɔrɔbɔli | SARAH;;;eleves/test-depart.html
+eleve;E3 - Mon Diagnostic | SARAH;E3 - N ka sɛgɛsɛgɛli | SARAH;;;eleves/diagnostic.html
+eleve;E4 - Mon parcours | SARAH;E4 - N ka taama | SARAH;;;eleves/parcours.html
+eleve;E5 - Explication | SARAH;E5 - Ɲɛfɔli | SARAH;;;eleves/explication.html
+eleve;E6 - Exercice | SARAH;E6 - Degeli | SARAH;;;eleves/exercice.html
+eleve;E7 - Fin de séance | SARAH;E7 - Kalan waati laban | SARAH;;;eleves/fin-seance.html
+eleve;EL;;;;eleves/acceuil.html, eleves/diagnostic.html, eleves/profil.html
+eleve;En cours;A bɛ kɛ la;;;assets/js/eleve.js, eleves/exercices.html
+eleve;En ligne;Ɛntɛrinɛti bɛ;;;assets/js/eleve.js, eleves/exercice.html, eleves/fin-seance.html, eleves/messages.html, eleves/profil.html, eleves/sujets.html
+eleve;En préparation;A bɛ labɛn na;;;assets/js/eleve.js
+eleve;Envoyer;A ci;;;assets/js/eleve.js
+eleve;Espace Élève;Kalandenw ka yɔrɔ;;;eleves/inscription.html
+eleve;Exemple;Misali;;;eleves/explication.html
+eleve;Exercice;Degeli;;;assets/js/eleve.js
+eleve;Exercices;Degeliw;;;eleves/acceuil.html, eleves/diagnostic.html, eleves/exercices.html, eleves/matieres.html, eleves/messages.html, eleves/parcours.html, eleves/profil.html, eleves/sujets.html
+eleve;Exercices finis;Degeli banninw;;;eleves/acceuil.html, eleves/profil.html
+eleve;Exercices à faire;Degeli minw ka kan ka kɛ;;;eleves/acceuil.html
+eleve;Explication simplifiée à rédiger.;Ɲɛfɔli nɔgɔman ma sɛbɛn fɔlɔ.;;;assets/js/eleve.js
+eleve;Explication validée à rédiger par l'équipe pour cette compétence.;Ɲɛfɔli dafalen ma sɛbɛn fɔlɔ nin dɔnni in kama.;;;assets/js/eleve.js
+eleve;Faire mes exercices conseillés →;N ka degeli laadilenw kɛ →;;;eleves/diagnostic.html
+eleve;Fermer;A datugu;;;assets/js/eleve.js, eleves/acceuil.html
+eleve;FR;;;;eleves/explication.html, eleves/matieres.html
+eleve;Français;Faransekan;;;assets/js/eleve.js, eleves/profil.html
+eleve;Généré par IA;IA de y'a dilan;;;assets/js/eleve.js
+eleve;Hors-ligne;Ɛntɛrinɛti tɛ;;;assets/js/eleve.js
+eleve;Inscription Élève | SARAH;Kalanden tɔgɔsɛbɛn | SARAH;;;eleves/inscription.html
+eleve;J'ai cliqué par erreur;N y'a digi ni filiya ye;;;assets/js/eleve.js
+eleve;J'ai compris →;N y'a faamu →;;;eleves/explication.html
+eleve;Je n'ai pas compris;N ma a faamu;;;eleves/explication.html
+eleve;Je ne sais pas;N t'a dɔn;;;eleves/test-depart.html
+eleve;Juste ! +10 XP •;A ka ɲɛ ! +10 XP •;;;assets/js/eleve.js
+eleve;L'IA n'est pas disponible pour le moment : garde l'explication simple ci-dessus.;IA tɛ sɔrɔ sisan : ɲɛfɔli nɔgɔman min bɛ sanfɛ, o mara.;;;assets/js/eleve.js
+eleve;LA;;;;eleves/explication.html, eleves/matieres.html
+eleve;Langue & Accessibilité;Kan ni nɔgɔya;;;eleves/profil.html
+eleve;Langue de l'interface;Baarakɛminɛn kan;;;assets/js/eleve.js
+eleve;Langue des explications de cours;Kalan ɲɛfɔliw kan;;;assets/js/eleve.js
+eleve;Le point qui bloque :;Ko min b'i bali :;;;assets/js/eleve.js
+eleve;Le point qui bloque est :;Ko min b'i bali, o ye :;;;assets/js/eleve.js
+eleve;le vecteur AC;vecteur AC;;;assets/js/eleve.js
+eleve;le vecteur BA;vecteur BA;;;assets/js/eleve.js
+eleve;le vecteur CA;vecteur CA;;;assets/js/eleve.js
+eleve;Ma progression globale;N ka ɲɛtaa bɛɛ lajɛlen;;;eleves/acceuil.html
+eleve;Maintenant;Sisan;;;eleves/fin-seance.html
+eleve;Mathématiques;Jateko;;;eleves/profil.html
+eleve;Matière non renseignée;Kalanko ma sɛbɛn;;;assets/js/eleve.js
+eleve;Matricule;Matricule;;;assets/js/eleve.js, eleves/connexion.html, eleves/profil.html
+eleve;Matricule :;Matricule :;;;eleves/sujets.html
+eleve;Maîtrise;Dɔnni;;;eleves/diagnostic.html
+eleve;Maîtrise enregistrée;Dɔnni marala;;;assets/js/eleve.js
+eleve;Maîtrise globale;Dɔnni bɛɛ lajɛlen;;;eleves/profil.html
+eleve;Maîtrisé;A dɔnna;;;assets/js/eleve.js
+eleve;Maîtrisée;A dɔnna;;;assets/js/eleve.js
+eleve;Mes Exercices & Sujets | SARAH;N ka degeliw ni kalanbaaraw | SARAH;;;eleves/exercices.html
+eleve;Mes exercices →;N ka degeliw →;;;eleves/acceuil.html
+eleve;Mes Matières & Niveau;N ka kalankow ni n hakɛ;;;eleves/profil.html
+eleve;Messages | SARAH;Cikanw | SARAH;;;eleves/messages.html
+eleve;Mode connecté actif.;Ɛntɛrinɛti bɛ baara la.;;;assets/js/eleve.js
+eleve;Mode hors-ligne activé.;Ɛntɛrinɛti tɛ cogoya daminɛna.;;;assets/js/eleve.js
+eleve;Mode sans IA : explication pré-enregistrée.;IA tɛ baara la : ɲɛfɔli maralen don.;;;eleves/explication.html
+eleve;Modèle :;Modɛli :;;;assets/js/eleve.js
+eleve;Mon diagnostic;N ka sɛgɛsɛgɛli;;;eleves/acceuil.html
+eleve;Mon parcours;N ka taama;;;eleves/acceuil.html, eleves/parcours.html
+eleve;Mon Profil Élève | SARAH;N ka kunnafoni | SARAH;;;eleves/profil.html
+eleve;Mot de passe;Gundo kumasen;;;eleves/connexion.html
+eleve;Moyenne des rendus;Baara dilannenw hakɛ cɛmancɛ;;;assets/js/eleve.js
+eleve;Multiplie chaque coordonnée par 3.;Coordonnée kelen-kelen bɛɛ siɲɛ 3.;;;assets/js/eleve.js
+eleve;Multiplier par 1/2, c'est diviser par 2.;Ka siɲɛ 1/2 kɛ, o ye ka tila 2 ye.;;;assets/js/eleve.js
+eleve;Niveau 1;Hakɛ 1;;;eleves/exercice.html
+eleve;Niveau 1 • Débutant;Hakɛ 1 • Daminɛbaga;;;assets/js/eleve.js, eleves/acceuil.html, eleves/diagnostic.html, eleves/profil.html
+eleve;Niveau 2 • Apprenti;Hakɛ 2 • Degebaga;;;assets/js/eleve.js
+eleve;Niveau 3 • Intermédiaire;Hakɛ 3 • Cɛmancɛ;;;assets/js/eleve.js
+eleve;Niveau 4 • Avancé;Hakɛ 4 • Ɲɛtaabaga;;;assets/js/eleve.js
+eleve;Niveau 5 • Expert;Hakɛ 5 • Dɔnbaga;;;assets/js/eleve.js
+eleve;Nom;Tɔgɔ;;;assets/js/eleve.js
+eleve;Non;Ayi;;;assets/js/eleve.js
+eleve;Offline;Ɛntɛrinɛti tɛ;;;assets/js/eleve.js
+eleve;On ne peut pas savoir;An tɛ se k'a dɔn;;;assets/js/eleve.js
+eleve;On revient au point de départ.;An bɛ segin daminɛyɔrɔ la.;;;assets/js/eleve.js
+eleve;Ordinateur partagé;Ɔrdinatɛri min bɛ tila;;;assets/js/eleve.js
+eleve;Oui, AB et AC sont colinéaires;Ɔwɔ, AB ni AC ye colinéaires ye;;;assets/js/eleve.js
+eleve;Ouvrir;A da wuli;;;eleves/exercices.html, eleves/profil.html
+eleve;Pack réduit;Kalan dɔgɔyalen;;;assets/js/eleve.js
+eleve;Pas encore commencé;A ma daminɛ fɔlɔ;;;assets/js/eleve.js
+eleve;Pas encore de;;;;eleves/inscription.html
+eleve;Pas encore de compétence maîtrisée.;Dɔnni si ma sɔrɔ fɔlɔ.;;;assets/js/eleve.js
+eleve;Pas encore de résultat enregistré. Fais les sujets envoyés par ton professeur.;Kuncɛ si ma mara fɔlɔ. I karamɔgɔ ye kalanbaara minw ci, olu kɛ.;;;assets/js/eleve.js
+eleve;Pas encore rattaché;I ma siri fɔlɔ;;;assets/js/eleve.js
+eleve;Pas encore rattaché à un professeur. Donne ton matricule à ton professeur.;I ma siri karamɔgɔ si la fɔlɔ. I ka matricule di i karamɔgɔ ma.;;;assets/js/eleve.js
+eleve;Pas encore vérifié par ton professeur;I karamɔgɔ m'a lajɛ fɔlɔ;;;assets/js/eleve.js
+eleve;Passer;A tɛmɛ;;;eleves/exercice.html
+eleve;PC2 - Connexion Élève | SARAH;PC2 - Kalanden donni | SARAH;;;eleves/connexion.html
+eleve;Petit glossaire;Daɲɛ ɲɛfɔliw;;;eleves/explication.html
+eleve;Physique-Chimie;Physique-Chimie;;;eleves/profil.html
+eleve;Pourquoi ? Ton professeur lira ta demande et décidera.;Mun na ? I karamɔgɔ bɛna i ka ɲininkali kalan ka latigɛ kɛ.;;;assets/js/eleve.js
+eleve;PR;;;;eleves/profil.html
+eleve;Professeur;Karamɔgɔ;;;eleves/profil.html
+eleve;Professeur référent;Karamɔgɔ ɲɛmɔgɔ;;;assets/js/eleve.js
+eleve;Profil;N ka kunnafoni;;;eleves/acceuil.html, eleves/diagnostic.html, eleves/exercices.html, eleves/matieres.html, eleves/messages.html, eleves/parcours.html, eleves/profil.html, eleves/sujets.html
+eleve;Progression & Évolution S1 → S4;Ɲɛtaa S1 → S4;;;eleves/diagnostic.html
+eleve;Progression :;Ɲɛtaa :;;;eleves/diagnostic.html
+eleve;Préférence enregistrée.;I ka sugandili marala.;;;assets/js/eleve.js
+eleve;Prêt pour tes exercices ?;I labɛnnen don i ka degeliw kama wa ?;;;eleves/acceuil.html
+eleve;Quand A est l'origine, AB a les coordonnées de B.;Ni A ye daminɛyɔrɔ (origine) ye, AB ni B coordonnées ye kelen ye.;;;assets/js/eleve.js
+eleve;Question;Ɲininkali;;;assets/js/eleve.js
+eleve;Rattaché à;A sirilen don;;;assets/js/eleve.js
+eleve;Refaire le Sujet #14;Kalanbaara #14 kɛ tugun;;;assets/js/eleve.js
+eleve;Reformulation impossible.;A tɛ se ka fɔ cogo wɛrɛ la.;;;assets/js/eleve.js
+eleve;Relation de Chasles.;Chasles ka sariya.;;;assets/js/eleve.js
+eleve;Remettre les réglages par défaut;Labɛnni fɔlɔw segin;;;assets/js/eleve.js
+eleve;Remettre à 0%;A segin 0% ma;;;eleves/acceuil.html
+eleve;Retour;Segin;;;eleves/diagnostic.html, eleves/exercices.html, eleves/explication.html, eleves/matieres.html, eleves/messages.html, eleves/parcours.html, eleves/profil.html, eleves/sujets.html
+eleve;Rien à revoir.;Foyi tɛ ka lajɛ tugun.;;;assets/js/eleve.js
+eleve;Rédigé par un enseignant;Karamɔgɔ de y'a sɛbɛn;;;assets/js/eleve.js
+eleve;Réglages d'accessibilité;Nɔgɔya labɛnniw;;;assets/js/eleve.js, eleves/acceuil.html, eleves/diagnostic.html, eleves/exercice.html, eleves/exercices.html, eleves/explication.html, eleves/matieres.html, eleves/messages.html, eleves/parcours.html,
+eleve;Réglages remis par défaut.;Labɛnni fɔlɔw seginna.;;;assets/js/eleve.js
+eleve;Réponds sans stress : ce test sert seulement à trouver par où commencer.;Jaabi kɛ hami t'i la : nin kɔrɔbɔli bɛ dɔrɔn ka daminɛyɔrɔ ɲini.;;;eleves/test-depart.html
+eleve;Résultats des sujets que ton professeur a enregistrés. Seuls toi et ton professeur les voient.;I karamɔgɔ ye kalanbaara minw kuncɛw mara. E ni i karamɔgɔ dɔrɔn de b'u ye.;;;eleves/profil.html
+eleve;réussi;a ɲɛnana;;;assets/js/eleve.js
+eleve;SARAH;;;;eleves/acceuil.html, eleves/connexion.html, eleves/diagnostic.html, eleves/exercice.html, eleves/exercices.html, eleves/explication.html, eleves/fin-seance.html, eleves/inscription.html, eleves/matier
+eleve;Sarah;;;;eleves/connexion.html
+eleve;Serveur injoignable : la messagerie n'est pas disponible hors connexion.;Serveur tɛ sɔrɔ : cikanw tɛ se ka kɛ ni ɛntɛrinɛti tɛ.;;;assets/js/eleve.js
+eleve;Seulement si A est le milieu;Ni A ye cɛmancɛ ye dɔrɔn;;;assets/js/eleve.js
+eleve;Simuler le mode hors-ligne;Ɛntɛrinɛti tɛ cogoya ladege;;;eleves/acceuil.html
+eleve;Simulé;Simulé;;;assets/js/eleve.js, eleves/diagnostic.html, eleves/exercices.html, eleves/parcours.html
+eleve;Somme et produit par un réel;Fara ni siɲɛ ni jate dɔ ye;;;assets/js/eleve.js
+eleve;Source;Bɔyɔrɔ;;;assets/js/eleve.js
+eleve;Source :;Bɔyɔrɔ :;;;assets/js/eleve.js
+eleve;Suivant →;Ɲɛfɛ →;;;eleves/exercice.html, eleves/test-depart.html
+eleve;Sujet #;Kalanbaara #;;;assets/js/eleve.js
+eleve;Sujet #12 : Somme et produit par un réel;Kalanbaara #12 : Fara ni siɲɛ ni jate dɔ ye;;;eleves/exercices.html
+eleve;Sujet #13 : Colinéarité et alignement;Kalanbaara #13 : Colinéarité ni alignement;;;eleves/exercices.html
+eleve;Sujet #14 : Vecteurs : coordonnées;Kalanbaara #14 : Vecteurs : coordonnées;;;eleves/exercices.html
+eleve;Sujets;Kalanbaaraw;;;eleves/acceuil.html, eleves/diagnostic.html, eleves/exercices.html, eleves/matieres.html, eleves/messages.html, eleves/parcours.html, eleves/profil.html, eleves/sujets.html
+eleve;sujets complétés;kalanbaaraw dafalen;;;assets/js/eleve.js
+eleve;Sujets envoyés par ton professeur;I karamɔgɔ ye kalanbaara minw ci;;;eleves/sujets.html
+eleve;Sujets rendus;Kalanbaara dilannenw;;;assets/js/eleve.js
+eleve;Sujets reçus;Kalanbaara sɔrɔlenw;;;eleves/acceuil.html
+eleve;Sujets reçus | SARAH;Kalanbaara sɔrɔlenw | SARAH;;;eleves/sujets.html
+eleve;Sujets à faire;Kalanbaara minw ka kan ka kɛ;;;eleves/profil.html
+eleve;Séance terminée !;Kalan waati banna !;;;eleves/fin-seance.html
+eleve;Série;Série;;;assets/js/eleve.js, eleves/acceuil.html, eleves/matieres.html
+eleve;Taille du texte;Sɛbɛnni bonya;;;assets/js/eleve.js
+eleve;Terminer et me déconnecter;A ban ani ka bɔ;;;eleves/fin-seance.html
+eleve;Terminer la séance;Kalan waati ban;;;eleves/exercice.html
+eleve;Terminé;A banna;;;assets/js/eleve.js
+eleve;Terminés;A bannenw;;;eleves/exercices.html
+eleve;Test de départ;Daminɛ kɔrɔbɔli;;;eleves/test-depart.html
+eleve;Test de départ,;Daminɛ kɔrɔbɔli,;;;assets/js/eleve.js
+eleve;Test de départ, diagnostic et parcours;Daminɛ kɔrɔbɔli, sɛgɛsɛgɛli ani taama;;;eleves/acceuil.html
+eleve;Ton compte est créé par l'établissement. Ton professeur te donne un;Lakɔli de bɛ i ka jatebɔ dabɔ. I karamɔgɔ bɛ;;;eleves/inscription.html
+eleve;Ton professeur sera prévenu.;I karamɔgɔ bɛna a lamɛn.;;;assets/js/eleve.js
+eleve;Ton professeur sera prévenu. Voici une explication plus simple.;I karamɔgɔ bɛna a lamɛn. Ɲɛfɔli nɔgɔman filɛ nin ye.;;;assets/js/eleve.js
+eleve;Ton professeur vérifie ton parcours. En attendant, voici des exercices de révision.;I karamɔgɔ bɛ i ka taama lajɛ. Sanni o ka ban, segin-ka-lajɛ degeliw filɛ nin ye.;;;assets/js/eleve.js
+eleve;Toujours B moins A, même si c'est négatif.;Tuma bɛɛ B bɔ A la, hali ni a ye négatif ye.;;;assets/js/eleve.js
+eleve;Tout;A bɛɛ;;;eleves/exercices.html
+eleve;Toutes les valeurs remises à 0.;Jate bɛɛ seginna 0 ma.;;;assets/js/eleve.js
+eleve;Tu es hors ligne : tes progrès sont gardés sur cet appareil et seront envoyés dès que la connexion revient.;Ɛntɛrinɛti t'i fɛ : i ka ɲɛtaa marala nin minɛn kɔnɔ, a bɛna ci ni ɛntɛrinɛti seginna.;;;eleves/fin-seance.html
+eleve;Tu n'as pas encore passé de test de départ.;I ma daminɛ kɔrɔbɔli kɛ fɔlɔ.;;;assets/js/eleve.js
+eleve;Tu peux en parler à ton professeur.;I bɛ se k'o fɔ i karamɔgɔ ye.;;;eleves/diagnostic.html
+eleve;Tu peux poser ici tes questions sur tes cours, tes exercices, tes difficultés, ton orientation ou ce qui t'empêche de bien travailler. Les messages sans rapport avec l'école ne sont pas envoyés.;I bɛ se ka i ka ɲininkaliw kɛ yan : i ka kalanw, i ka degeliw, i ka gɛlɛyaw, i ka taasira walima min b'i bali ka baara kɛ ka ɲɛ. Cikan minw tɛ lakɔli ko ye, olu tɛ ci.;;;eleves/messages.html
+eleve;Une matière « En préparation » arrive bientôt : son contenu n'est pas encore prêt.;Kalanko « A bɛ labɛn na » bɛ na sɔɔni : a kɔnɔkow ma labɛn fɔlɔ.;;;eleves/matieres.html
+eleve;Une question sur un cours, un exercice ou ton orientation;Ɲininkali kalan, degeli walima i ka taasira kan;;;eleves/acceuil.html
+eleve;Valide des questions pour faire évoluer ton niveau;Ɲininkaliw jaabi walasa i hakɛ ka yɛlɛn;;;eleves/acceuil.html
+eleve;Valider;A sinsin;;;eleves/exercice.html
+eleve;Validé par;A dafara;;;assets/js/eleve.js
+eleve;validé par;a dafara;;;assets/js/eleve.js
+eleve;Vecteurs : coordonnées;Vecteurs : coordonnées;;;assets/js/eleve.js
+eleve;Verrouillée;A datugulen don;;;assets/js/eleve.js
+eleve;Voice;;;;assets/js/eleve.js
+eleve;Voici où tu en es;I sera yɔrɔ min na, o filɛ;;;assets/js/eleve.js
+eleve;Voir mon parcours;N ka taama filɛ;;;assets/js/eleve.js
+eleve;XP pour le niveau suivant;XP hakɛ nata kama;;;assets/js/eleve.js
+eleve;XP • Encore;XP • A tora;;;assets/js/eleve.js
+eleve;à compléter;ka dafa;;;assets/js/eleve.js
+eleve;À faire;Ka kɛ;;;assets/js/eleve.js, eleves/exercices.html
+eleve;À revoir;Ka lajɛ tugun;;;assets/js/eleve.js
+eleve;Écouter la question;Ɲininkali lamɛn;;;eleves/test-depart.html
+eleve;Élève;Kalanden;;;assets/js/eleve.js, eleves/acceuil.html, eleves/diagnostic.html, eleves/matieres.html, eleves/profil.html, eleves/sujets.html
+eleve;Énoncé mal compris;Ɲininkali ma faamu ka ɲɛ;;;assets/js/eleve.js
+eleve;Établissement;Lakɔli;;;assets/js/eleve.js
+eleve;Étapes à suivre;Taabolo minw ka kan ka tugu;;;eleves/acceuil.html
+eleve;Évolution de ta maîtrise;I ka dɔnni ɲɛtaa;;;assets/js/eleve.js
+eleve;• banque validée;• kalan dafalenw;;;assets/js/eleve.js
+eleve;• validé par;• a dafara;;;assets/js/eleve.js
+eleve;• Échéance;• Laban don;;;assets/js/eleve.js
+eleve;• Évolue selon ton niveau;• A bɛ yɛlɛma i hakɛ ɲɛ;;;eleves/diagnostic.html
+eleve;‹ Retour;‹ Segin;;;eleves/inscription.html
+eleve;⚠️ Point à renforcer;⚠️ Ko min ka kan ka barika don;;;eleves/diagnostic.html
+eleve;🎧 Audio bilingue;🎧 Kan fila lamɛnni;;;eleves/profil.html
+eleve;💡 Indice;💡 Taamasiyɛn;;;eleves/exercice.html
+eleve;📚 Choisir une matière;📚 Kalanko kelen sugandi;;;eleves/acceuil.html
+eleve;🔊 Lecture assistée vocale;🔊 Kalan ni kan ye;;;eleves/profil.html
+eleve;🔊 Écouter;🔊 A lamɛn;;;eleves/exercice.html, eleves/explication.html
+eleve;🔊 Écouter ce résultat;🔊 Nin kuncɛ lamɛn;;;assets/js/eleve.js
+prof;! En retard;;;;assets/js/prof.js
+prof;#shModalBody .graph-node;;;;assets/js/prof-outils.js
+prof;+ Ajouter;;;;professeurs/banque.html
+prof;+ Ajouter depuis la banque validée…;;;;assets/js/prof-outils.js
+prof;+ Classe;;;;professeurs/eleves.html
+prof;+ Créer une classe;;;;professeurs/sujets.html
+prof;+ Élève;;;;professeurs/eleves.html
+prof;. Ce n'est pas une preuve : à vérifier.;;;;assets/js/prof-outils.js
+prof;3 échecs de suite sur;;;;assets/js/prof-outils.js
+prof;Accueil;;;;assets/js/prof.js
+prof;Accueil Enseignant;;;;assets/js/prof.js
+prof;Accès rapide aux listes et diagnostics;;;;professeurs/acceuil.html
+prof;Accès refusé : cet élève n'est pas dans vos classes.;;;;assets/js/prof.js
+prof;Action proposée :;;;;assets/js/prof-outils.js
+prof;Activité proposée;;;;assets/js/prof-outils.js
+prof;Activités et participation;;;;assets/js/prof.js
+prof;Activités générées;;;;assets/js/prof-outils.js
+prof;Adresse e-mail;;;;assets/js/prof.js
+prof;Afficher le mot de passe;;;;professeurs/connexion.html
+prof;Ajouter;;;;assets/js/prof-outils.js, assets/js/prof.js
+prof;Ajouter un contenu;;;;assets/js/prof-outils.js
+prof;Ajouter un élève;;;;assets/js/prof.js
+prof;ALL;;;;assets/js/prof.js
+prof;Annuler;;;;assets/js/prof-outils.js, professeurs/modifier-activite.html
+prof;Approfondissement;;;;assets/js/prof-outils.js
+prof;Assistance IA de secours activée;;;;assets/js/prof.js
+prof;Au moins une affirmation n'a aucune source dans la banque validée. Vérifiez-la vous-même : une fois validé, ce contenu pourra être montré aux élèves.;;;;assets/js/prof-outils.js
+prof;Aucun contenu à vérifier.;;;;assets/js/prof-outils.js
+prof;Aucun envoi pour le moment.;;;;assets/js/prof.js
+prof;Aucun exercice.;;;;assets/js/prof-outils.js
+prof;Aucun message;;;;assets/js/prof.js
+prof;Aucun sujet dans cette catégorie.;;;;assets/js/prof.js
+prof;Aucun sujet envoyé pour le moment.;;;;assets/js/prof.js
+prof;Aucun sujet envoyé à cet élève pour le moment.;;;;assets/js/prof.js
+prof;Aucun élève dans cette classe pour le moment. Utilisez « + Élève » pour en ajouter.;;;;assets/js/prof.js
+prof;Aucun élève dans cette classe.;;;;assets/js/prof.js
+prof;Aucun élève dans cette sélection. Ajoutez des élèves à la classe.;;;;assets/js/prof.js
+prof;Aucun élève ne correspond à la recherche.;;;;assets/js/prof.js
+prof;Aucun élève pour le moment. Ajoutez des élèves dans l'onglet Élèves.;;;;assets/js/prof.js
+prof;Aucune classe ne vous est affectée pour le moment.;;;;assets/js/prof.js
+prof;Aucune classe pour le moment.;;;;assets/js/prof.js
+prof;Aucune classe pour le moment. Créez votre première classe pour commencer.;;;;assets/js/prof.js
+prof;Aucune compétence évaluée pour le moment.;;;;assets/js/prof.js
+prof;Aucune donnée;;;;assets/js/prof.js
+prof;Aucune lacune critique;;;;assets/js/prof.js
+prof;Audio & indices bilingues activés;;;;assets/js/prof.js
+prof;Autoriser mode hors-ligne;;;;professeurs/sujets.html
+prof;Autre;;;;assets/js/prof-outils.js
+prof;Banque de contenu validé;;;;assets/js/prof.js
+prof;Banque validée;;;;assets/js/prof-outils.js
+prof;Brouillon;;;;assets/js/prof-outils.js, assets/js/prof.js, professeurs/banque.html
+prof;Calculées uniquement sur vos classes et vos élèves.;;;;professeurs/profil.html
+prof;Ce que Sarah propose;;;;assets/js/prof-outils.js
+prof;Cet élève est déjà rattaché à un autre professeur.;;;;assets/js/prof.js
+prof;Cette classe existe déjà.;;;;assets/js/prof.js
+prof;cette décision;;;;assets/js/prof-outils.js
+prof;Chaque affirmation est reliée à sa source dans la banque validée. Une affirmation sans source est signalée : à vérifier en priorité.;;;;assets/js/prof-outils.js
+prof;Choisir;;;;assets/js/prof.js
+prof;Choisissez une classe, puis un élève;;;;assets/js/prof.js
+prof;Choisissez une recommandation dans la liste.;;;;assets/js/prof-outils.js
+prof;Classe;;;;assets/js/prof.js, professeurs/sujets.html
+prof;Classes;;;;assets/js/prof.js, professeurs/acceuil.html
+prof;Cliquez sur un en-tête pour trier, sur un nom pour ouvrir la fiche de l'élève.;;;;professeurs/classe.html
+prof;code d'activation;;;;professeurs/inscription.html
+prof;Compte activé;;;;assets/js/prof.js
+prof;Compte créé le;;;;assets/js/prof.js
+prof;Compte en attente d'activation;;;;assets/js/prof.js
+prof;Compétence;;;;assets/js/prof-outils.js, assets/js/prof.js
+prof;Compétence :;;;;assets/js/prof.js
+prof;Compétence visée;;;;professeurs/sujets.html
+prof;Configurez la classe, les destinataires et les options de remédiation;;;;professeurs/sujets.html
+prof;Conflit résolu :;;;;assets/js/prof-outils.js
+prof;Connexion rétablie : synchronisation.;;;;assets/js/prof.js
+prof;Consigne;;;;professeurs/modifier-activite.html
+prof;Consigne de l'enseignant;;;;professeurs/sujets.html
+prof;Contenu;;;;assets/js/prof-outils.js
+prof;Contenu ajouté et validé.;;;;assets/js/prof-outils.js
+prof;Contenu rejeté. Il ne sera jamais montré aux élèves.;;;;assets/js/prof-outils.js
+prof;Contenus indisponibles.;;;;assets/js/prof-outils.js
+prof;Contenus à vérifier;;;;assets/js/prof.js
+prof;Contestation;;;;assets/js/prof-outils.js
+prof;Contestation de l'élève;;;;assets/js/prof-outils.js
+prof;Contestation envoyée depuis l'appareil de l'élève;;;;assets/js/prof-outils.js
+prof;Contestations ouvertes;;;;assets/js/prof.js
+prof;Contestée;;;;assets/js/prof-outils.js
+prof;Coordonnées d'un vecteur;;;;assets/js/prof.js
+prof;Corriger le diagnostic;;;;assets/js/prof-outils.js
+prof;Coupure réseau simulée.;;;;assets/js/prof.js
+prof;Coupure simulée : modifications gardées sur l'appareil;;;;assets/js/prof.js
+prof;Créer;;;;assets/js/prof.js
+prof;Créez d'abord une classe, puis ajoutez vos élèves avec leur matricule.;;;;assets/js/prof.js
+prof;Créez d'abord une classe.;;;;assets/js/prof.js
+prof;dans ce contenu. Si vous le validez, des élèves recevront une réponse fausse. Nous vous conseillons de le rejeter.;;;;assets/js/prof-outils.js
+prof;Demande d'aide;;;;assets/js/prof.js
+prof;Demander un exercice à l'IA;;;;assets/js/prof-outils.js
+prof;Demandes d'aide reçues;;;;assets/js/prof.js
+prof;Dernière activité;;;;assets/js/prof-outils.js, assets/js/prof.js
+prof;Destinataires;;;;professeurs/sujets.html
+prof;Devoir d'évaluation;;;;assets/js/prof.js
+prof;Diagnostic actif;;;;assets/js/prof.js
+prof;Diagnostic corrigé après contestation;;;;assets/js/prof-outils.js
+prof;Diagnostic corrigé. Sarah refera une proposition.;;;;assets/js/prof-outils.js
+prof;Diagnostic faux;;;;assets/js/prof-outils.js
+prof;Diagnostic maintenu;;;;assets/js/prof-outils.js
+prof;Diagnostic maintenu. L'élève est prévenu.;;;;assets/js/prof-outils.js
+prof;Diagnostic Élève • Aperçu;;;;professeurs/acceuil.html
+prof;Difficile;;;;professeurs/modifier-activite.html
+prof;Difficulté;;;;professeurs/modifier-activite.html
+prof;Difficultés identifiées;;;;assets/js/prof.js
+prof;DOMContentLoaded;;;;assets/js/prof.js
+prof;Donnez un titre au sujet.;;;;assets/js/prof.js
+prof;Donnez un titre.;;;;assets/js/prof-outils.js
+prof;Débloque :;;;;assets/js/prof-outils.js
+prof;Décision :;;;;assets/js/prof-outils.js
+prof;Décision de;;;;assets/js/prof-outils.js
+prof;Décision enregistrée sur le serveur :;;;;assets/js/prof-outils.js
+prof;Décision non enregistrée.;;;;assets/js/prof-outils.js
+prof;Délai de réponse;;;;professeurs/sujets.html
+prof;Délai dépassé;;;;assets/js/prof-outils.js
+prof;Départ :;;;;assets/js/prof.js
+prof;Détails suivi →;;;;professeurs/acceuil.html
+prof;Email;;;;professeurs/connexion.html
+prof;En attente;;;;assets/js/prof-outils.js
+prof;En attente de résultats;;;;assets/js/prof.js
+prof;En baisse : à accompagner;;;;assets/js/prof.js
+prof;En cours;;;;assets/js/prof.js, professeurs/classe.html, professeurs/suivi.html
+prof;En cours…;;;;assets/js/prof-outils.js
+prof;En progrès;;;;assets/js/prof.js
+prof;En retard;;;;assets/js/prof.js, professeurs/suivi.html
+prof;EN_COURS;;;;assets/js/prof.js
+prof;Enregistrer;;;;professeurs/modifier-activite.html
+prof;Enregistrer une note;;;;assets/js/prof.js
+prof;Enregistrer une note pédagogique;;;;assets/js/prof.js
+prof;enregistré;;;;assets/js/prof.js
+prof;Enter;;;;assets/js/prof-outils.js
+prof;Entrez le nom complet de l'élève.;;;;assets/js/prof.js
+prof;Entrez un matricule valide.;;;;assets/js/prof.js
+prof;Entrez un nom de classe.;;;;assets/js/prof.js
+prof;Entrez une note valide entre 0 et 20.;;;;assets/js/prof.js
+prof;Envoi de Sujets & Exercices;;;;assets/js/prof.js
+prof;Envoi de Sujets | SARAH;;;;professeurs/sujets.html
+prof;Envoyer le sujet aux élèves;;;;professeurs/sujets.html
+prof;Envoyer un sujet;;;;assets/js/prof.js, professeurs/acceuil.html, professeurs/sujets.html
+prof;Envoyer un sujet adapté →;;;;assets/js/prof.js
+prof;Erreur mathématique;;;;assets/js/prof-outils.js
+prof;Espace Enseignant;;;;assets/js/prof.js
+prof;Espace Professeur;;;;professeurs/inscription.html
+prof;Ex : Coordonnées d'un vecteur;;;;professeurs/sujets.html
+prof;Ex : Mathématiques;;;;professeurs/sujets.html
+prof;Ex : Révisez la vidéo explicative avant de faire les exercices;;;;professeurs/sujets.html
+prof;Ex : Vecteurs et coordonnées;;;;professeurs/sujets.html
+prof;Exercice reçu en;;;;assets/js/prof-outils.js
+prof;Exercices;;;;professeurs/modifier-activite.html
+prof;Exercices :;;;;assets/js/prof-outils.js
+prof;Exercices d'approfondissement de la banque;;;;assets/js/prof-outils.js
+prof;Exercices inadaptés;;;;assets/js/prof-outils.js
+prof;Exercices proposés;;;;assets/js/prof-outils.js
+prof;Exercices simples pour fixer les acquis;;;;assets/js/prof.js
+prof;Explication :;;;;assets/js/prof-outils.js
+prof;Explications bilingues activées.;;;;assets/js/prof.js
+prof;Explications bilingues audio;;;;assets/js/prof.js
+prof;Explications bilingues et continuité hors-connexion;;;;professeurs/acceuil.html
+prof;Facile;;;;professeurs/modifier-activite.html
+prof;Faire les exercices dans l'ordre, sans calculatrice.;;;;assets/js/prof-outils.js
+prof;Fermer;;;;assets/js/prof-outils.js, assets/js/prof.js
+prof;Former des groupes;;;;professeurs/classe.html
+prof;Français;;;;assets/js/prof-outils.js, assets/js/prof.js, professeurs/banque.html
+prof;Français / langue africaine;;;;professeurs/acceuil.html
+prof;Fusion manuelle;;;;assets/js/prof-outils.js
+prof;fusion à terminer dans « Modifier ».;;;;assets/js/prof-outils.js
+prof;Garder la décision enregistrée;;;;assets/js/prof-outils.js
+prof;Gardez au moins un exercice.;;;;assets/js/prof-outils.js
+prof;gardée. Rien n'a été modifié.;;;;assets/js/prof-outils.js
+prof;Glissez un élève d'un groupe à l'autre.;;;;professeurs/groupes.html
+prof;Glossaire :;;;;assets/js/prof-outils.js
+prof;Graphe des compétences;;;;professeurs/classe.html
+prof;Groupe •;;;;assets/js/prof-outils.js
+prof;Groupes et activités;;;;assets/js/prof.js
+prof;Groupes recalculés.;;;;assets/js/prof-outils.js
+prof;Génération impossible.;;;;assets/js/prof-outils.js
+prof;Générer;;;;assets/js/prof-outils.js
+prof;Générer les activités;;;;professeurs/groupes.html
+prof;Généré par IA;;;;assets/js/prof-outils.js
+prof;Généré puis validé;;;;assets/js/prof-outils.js
+prof;Hors ligne;;;;assets/js/prof.js
+prof;Hors programme;;;;assets/js/prof-outils.js
+prof;IA indisponible : la banque validée reste utilisée.;;;;assets/js/prof-outils.js
+prof;Importé d'un manuel;;;;assets/js/prof-outils.js
+prof;Imprimer;;;;professeurs/classe.html
+prof;Imprimer les fiches;;;;professeurs/groupes.html
+prof;Indiquez la compétence visée.;;;;assets/js/prof.js
+prof;Informations, classes et statistiques;;;;assets/js/prof.js
+prof;Inscription Professeur | SARAH;;;;professeurs/inscription.html
+prof;Je connais une autre cause;;;;assets/js/prof-outils.js
+prof;Je l'ai vérifié : valider;;;;assets/js/prof-outils.js
+prof;l'autre enseignant;;;;assets/js/prof-outils.js
+prof;L'IA rédige un exercice…;;;;assets/js/prof-outils.js
+prof;L'élève conteste :;;;;assets/js/prof-outils.js
+prof;Lacune;;;;assets/js/prof.js
+prof;Lacune :;;;;assets/js/prof.js
+prof;Lacune prioritaire :;;;;assets/js/prof.js
+prof;Langue;;;;assets/js/prof-outils.js
+prof;Langue africaine;;;;assets/js/prof-outils.js, professeurs/banque.html
+prof;Langue de l'interface;;;;assets/js/prof.js
+prof;Le :;;;;assets/js/prof-outils.js
+prof;Le modèle local tourne sur le processeur : 1 à 2 minutes. Seuls des exercices validés du pack lui sont envoyés, jamais de données d'élève.;;;;assets/js/prof-outils.js
+prof;Le nom doit contenir au moins 3 caractères.;;;;assets/js/prof.js
+prof;Le sujet #;;;;assets/js/prof.js
+prof;Les;;;;assets/js/prof-outils.js
+prof;Les comptes professeurs sont créés par l'administrateur de l'établissement. Il vous remet un;;;;professeurs/inscription.html
+prof;Les difficultés apparaîtront dès les premiers résultats.;;;;assets/js/prof.js
+prof;Légende :;;;;professeurs/classe.html
+prof;Maintenir;;;;assets/js/prof-outils.js
+prof;Mal formulé;;;;assets/js/prof-outils.js
+prof;Mathématiques;;;;assets/js/prof-outils.js
+prof;Matière;;;;professeurs/sujets.html
+prof;Matière enseignée;;;;assets/js/prof.js
+prof;Matière non renseignée;;;;assets/js/prof.js
+prof;Matricule;;;;assets/js/prof.js
+prof;Maîtrise actuelle;;;;assets/js/prof.js
+prof;Maîtrise par compétence;;;;assets/js/prof.js
+prof;Maîtrisé;;;;assets/js/prof.js, professeurs/classe.html
+prof;Mes Classes;;;;professeurs/acceuil.html
+prof;Messagerie indisponible.;;;;assets/js/prof.js
+prof;Messages;;;;assets/js/prof.js
+prof;Messages des élèves;;;;assets/js/prof.js
+prof;Messages non lus;;;;assets/js/prof.js
+prof;Messages | SARAH;;;;professeurs/messages.html
+prof;Messages échangés;;;;assets/js/prof.js
+prof;Mettre la recommandation en pause tant que la note est active;;;;assets/js/prof.js
+prof;Mode Français uniquement activé.;;;;assets/js/prof.js
+prof;Mode sans IA : les exercices générés sont masqués.;;;;assets/js/prof-outils.js
+prof;Modifier;;;;assets/js/prof.js
+prof;Modifier le profil;;;;assets/js/prof.js
+prof;Modifiée;;;;assets/js/prof-outils.js
+prof;Modèle :;;;;assets/js/prof-outils.js
+prof;Mon profil;;;;assets/js/prof.js
+prof;Mon profil | SARAH;;;;professeurs/profil.html
+prof;Mot de passe;;;;professeurs/connexion.html
+prof;Motif :;;;;assets/js/prof-outils.js
+prof;Motif : «;;;;assets/js/prof-outils.js
+prof;Moyen;;;;professeurs/modifier-activite.html
+prof;Moyenne de maîtrise :;;;;assets/js/prof.js
+prof;Moyenne des rendus;;;;assets/js/prof.js
+prof;Navigation principale;;;;assets/js/prof.js
+prof;Niveau;;;;professeurs/sujets.html
+prof;Niveau 1;;;;professeurs/sujets.html
+prof;Niveau 2;;;;professeurs/sujets.html
+prof;Niveau 3;;;;professeurs/sujets.html
+prof;Nom complet;;;;assets/js/prof.js
+prof;Nom de la classe;;;;assets/js/prof.js
+prof;Nombre d'exercices;;;;professeurs/sujets.html
+prof;Non renseigné;;;;assets/js/prof.js
+prof;Non renseignée;;;;assets/js/prof.js
+prof;Note;;;;assets/js/prof.js
+prof;Note ajoutée pour;;;;assets/js/prof.js
+prof;Note sur 20;;;;assets/js/prof.js
+prof;Notes pédagogiques;;;;assets/js/prof.js
+prof;Nouvelle classe;;;;assets/js/prof.js, professeurs/acceuil.html
+prof;OK;;;;assets/js/prof-outils.js
+prof;Options;;;;professeurs/sujets.html
+prof;Origine;;;;assets/js/prof-outils.js
+prof;Ouvrir fiche complète →;;;;professeurs/acceuil.html
+prof;Par :;;;;assets/js/prof-outils.js
+prof;Par : un collègue, autre appareil;;;;assets/js/prof-outils.js
+prof;Par : vous;;;;assets/js/prof-outils.js
+prof;Par : vous, sur cet appareil;;;;assets/js/prof-outils.js
+prof;Paramètres & Langues;;;;professeurs/acceuil.html
+prof;Participation;;;;assets/js/prof.js
+prof;Pas encore de;;;;professeurs/inscription.html
+prof;Pas encore de mesure;;;;assets/js/prof.js
+prof;Pas encore de résultats;;;;assets/js/prof.js
+prof;PC2 - Connexion Professeur | SARAH;;;;professeurs/connexion.html
+prof;Plus;;;;assets/js/prof.js
+prof;Point faible :;;;;assets/js/prof.js
+prof;Pour;;;;professeurs/modifier-activite.html
+prof;Pourquoi;;;;assets/js/prof-outils.js
+prof;Professeur;;;;assets/js/prof.js, professeurs/acceuil.html
+prof;Profil mis à jour.;;;;assets/js/prof.js
+prof;Progression des rendus et activités des classes;;;;professeurs/suivi.html
+prof;Prérequis :;;;;assets/js/prof-outils.js
+prof;puis validé;;;;assets/js/prof-outils.js
+prof;Recalculer;;;;professeurs/groupes.html
+prof;Rechercher un contenu…;;;;professeurs/banque.html
+prof;Rechercher un élève;;;;professeurs/eleves.html
+prof;Recommandation en cours;;;;assets/js/prof.js
+prof;Recommandation refusée.;;;;assets/js/prof-outils.js
+prof;Recommandation • v;;;;assets/js/prof-outils.js
+prof;Recommandations;;;;professeurs/classe.html
+prof;recommandations à traiter;;;;assets/js/prof.js
+prof;Recos;;;;assets/js/prof.js
+prof;Refuser;;;;assets/js/prof-outils.js
+prof;Refuser la recommandation;;;;assets/js/prof-outils.js
+prof;Refusée;;;;assets/js/prof-outils.js
+prof;Rejeter;;;;assets/js/prof-outils.js
+prof;Rejeter le contenu;;;;assets/js/prof-outils.js
+prof;rejeté;;;;assets/js/prof-outils.js
+prof;Relance envoyée à;;;;assets/js/prof.js
+prof;Relancer;;;;assets/js/prof.js
+prof;Remédiation, évaluation et consolidation ciblée;;;;assets/js/prof.js
+prof;Remédier;;;;assets/js/prof.js
+prof;rendus •;;;;assets/js/prof.js
+prof;Reporter;;;;assets/js/prof-outils.js
+prof;Reportée;;;;assets/js/prof-outils.js
+prof;Reportée à demain. L'élève continue en révision.;;;;assets/js/prof-outils.js
+prof;RETARD;;;;assets/js/prof.js
+prof;Retour;;;;professeurs/inscription.html
+prof;reçu;;;;assets/js/prof.js
+prof;Rien à relire pour vos classes : tout ce que l'IA a proposé a été traité.;;;;assets/js/prof-outils.js
+prof;Rien à traiter. Bravo !;;;;assets/js/prof-outils.js
+prof;Risque;;;;assets/js/prof-outils.js
+prof;Rédiger un exercice;;;;assets/js/prof-outils.js, professeurs/modifier-activite.html
+prof;Rédigé par un enseignant;;;;assets/js/prof-outils.js
+prof;Réponse attendue :;;;;assets/js/prof-outils.js
+prof;résultat;;;;assets/js/prof.js
+prof;Résultats par sujet;;;;assets/js/prof.js
+prof;Saisir un rendu;;;;assets/js/prof.js
+prof;Sans classe;;;;assets/js/prof.js
+prof;Sans délai;;;;assets/js/prof.js
+prof;Sans motif;;;;assets/js/prof-outils.js
+prof;Sarah;;;;professeurs/connexion.html
+prof;Se déconnecter;;;;assets/js/prof.js
+prof;Seulement les élèves à revoir;;;;professeurs/classe.html
+prof;Simulé;;;;assets/js/prof-outils.js, professeurs/banque.html, professeurs/classe.html, professeurs/groupes.html
+prof;Source :;;;;assets/js/prof-outils.js
+prof;Statut;;;;assets/js/prof-outils.js, assets/js/prof.js
+prof;Statut :;;;;assets/js/prof-outils.js
+prof;Statut : modifiée;;;;assets/js/prof-outils.js
+prof;Statut : validée;;;;assets/js/prof-outils.js
+prof;Statut des devoirs et participation des classes;;;;assets/js/prof.js
+prof;Suivi des envois;;;;assets/js/prof.js, professeurs/acceuil.html
+prof;Suivi des envois | SARAH;;;;professeurs/suivi.html
+prof;Sujet;;;;assets/js/prof.js
+prof;Sujet #;;;;assets/js/prof.js
+prof;Sujet de consolidation;;;;assets/js/prof.js
+prof;Sujet de remédiation;;;;assets/js/prof.js
+prof;Sujet envoyé à;;;;assets/js/prof.js
+prof;Sujet supprimé.;;;;assets/js/prof.js
+prof;Sujets;;;;assets/js/prof.js
+prof;Sujets en cours;;;;professeurs/acceuil.html, professeurs/suivi.html
+prof;Sujets envoyés;;;;assets/js/prof.js
+prof;Sujets reçus / rendus;;;;assets/js/prof.js
+prof;Sujets validés;;;;professeurs/acceuil.html
+prof;Supprimer;;;;assets/js/prof.js
+prof;Supprimer ce sujet ?;;;;assets/js/prof.js
+prof;Synchronisation locale prête;;;;assets/js/prof.js
+prof;Sélectionné;;;;assets/js/prof.js
+prof;Série;;;;assets/js/prof.js
+prof;Série C;;;;assets/js/prof.js
+prof;T1 - Accueil Enseignant | SARAH;;;;professeurs/acceuil.html
+prof;T2 - Tableau de bord de la classe | SARAH;;;;professeurs/classe.html
+prof;T3 - Élèves & statistiques | SARAH;;;;professeurs/eleves.html
+prof;T4 - Recommandations à traiter | SARAH;;;;professeurs/recommandations.html
+prof;T5 - Élèves à suivre | SARAH;;;;professeurs/a-suivre.html
+prof;T6 - Groupes et activités | SARAH;;;;professeurs/groupes.html
+prof;T7 - Modifier une activité | SARAH;;;;professeurs/modifier-activite.html
+prof;T8 - Contenus à vérifier | SARAH;;;;professeurs/contenus-a-verifier.html
+prof;T9 - Banque de contenu validé | SARAH;;;;professeurs/banque.html
+prof;Tableau de bord de la classe;;;;assets/js/prof.js
+prof;Taux de participation;;;;professeurs/acceuil.html, professeurs/suivi.html
+prof;Taux de réussite;;;;assets/js/prof.js, professeurs/acceuil.html
+prof;Temps réel;;;;professeurs/suivi.html
+prof;Terme à faire relire par un locuteur;;;;assets/js/prof-outils.js
+prof;TERMINE;;;;assets/js/prof.js
+prof;Terminé;;;;assets/js/prof.js
+prof;Terminés;;;;professeurs/suivi.html
+prof;Titre du sujet;;;;professeurs/sujets.html
+prof;Tous les statuts;;;;professeurs/banque.html
+prof;Tout;;;;professeurs/recommandations.html, professeurs/suivi.html
+prof;Toutes les compétences;;;;assets/js/prof-outils.js
+prof;Toutes les langues;;;;professeurs/banque.html
+prof;Toutes les pages;;;;assets/js/prof.js
+prof;Traduction incorrecte;;;;assets/js/prof-outils.js
+prof;Type de sujet;;;;professeurs/sujets.html
+prof;Un signal n'est pas un jugement : c'est une piste. Marquez « Fausse alerte » si ce n'est pas le cas, cela améliore les règles.;;;;professeurs/a-suivre.html
+prof;Valider;;;;assets/js/prof-outils.js
+prof;Valider le rendu;;;;assets/js/prof.js
+prof;Valider un contenu où le calcul est faux ?;;;;assets/js/prof-outils.js
+prof;Valider un contenu sans source ?;;;;assets/js/prof-outils.js
+prof;Validé;;;;assets/js/prof-outils.js, professeurs/banque.html
+prof;validé;;;;assets/js/prof-outils.js
+prof;validé par;;;;assets/js/prof-outils.js
+prof;Validé par;;;;assets/js/prof-outils.js
+prof;Validée;;;;assets/js/prof-outils.js
+prof;Validée. L'élève recevra les exercices à la prochaine synchronisation.;;;;assets/js/prof-outils.js
+prof;version du collègue gardée.;;;;assets/js/prof-outils.js
+prof;Veuillez saisir une note.;;;;assets/js/prof.js
+prof;Voir l'analyse d'équité →;;;;assets/js/prof-outils.js
+prof;Voir sur le graphe des compétences →;;;;assets/js/prof-outils.js
+prof;votre version gardée.;;;;assets/js/prof-outils.js
+prof;Vous;;;;assets/js/prof-outils.js
+prof;Vous :;;;;assets/js/prof.js
+prof;Vous n'avez pas encore de classe. Créez-en une et ajoutez vos élèves pour pouvoir envoyer un sujet.;;;;professeurs/sujets.html
+prof;Vérifié par calcul;;;;assets/js/prof-outils.js
+prof;« Je n'ai pas compris » sur;;;;assets/js/prof-outils.js
+prof;» sera retiré du suivi. Les résultats déjà enregistrés pour les élèves sont conservés.;;;;assets/js/prof.js
+prof;». Vous décidez : maintenir ou corriger le diagnostic.;;;;assets/js/prof-outils.js
+prof;À consolider :;;;;assets/js/prof.js
+prof;À faire;;;;assets/js/prof.js
+prof;À jour;;;;assets/js/prof.js
+prof;À revoir;;;;professeurs/classe.html
+prof;à revoir;;;;assets/js/prof-outils.js
+prof;À traiter;;;;professeurs/recommandations.html
+prof;à traiter;;;;assets/js/prof-outils.js
+prof;À vérifier par vous.;;;;assets/js/prof-outils.js
+prof;Écart possible entre groupes;;;;assets/js/prof-outils.js
+prof;Échange de 5 minutes;;;;assets/js/prof-outils.js
+prof;Échanges pédagogiques avec vos élèves;;;;assets/js/prof.js
+prof;Échéance;;;;assets/js/prof.js
+prof;Écrire à l'élève;;;;assets/js/prof.js
+prof;Écrivez un énoncé.;;;;assets/js/prof-outils.js
+prof;élevé;;;;assets/js/prof-outils.js
+prof;Élève;;;;assets/js/prof-outils.js, assets/js/prof.js
+prof;élève;;;;assets/js/prof.js
+prof;Élève :;;;;assets/js/prof.js
+prof;Élève ajouté. Code d'activation :;;;;assets/js/prof.js
+prof;Élève rattaché à la classe.;;;;assets/js/prof.js
+prof;Élève simulé;;;;assets/js/prof-outils.js
+prof;Élèves;;;;assets/js/prof.js, professeurs/acceuil.html
+prof;élèves;;;;assets/js/prof-outils.js
+prof;Élèves & statistiques;;;;assets/js/prof.js
+prof;Élèves suivis;;;;assets/js/prof.js
+prof;Élèves à suivre;;;;assets/js/prof.js
+prof;élèves à suivre;;;;assets/js/prof.js
+prof;Établissement;;;;assets/js/prof.js
+prof;Établissement non renseigné;;;;assets/js/prof.js
+prof;Évaluation notée sur 20;;;;assets/js/prof.js
+prof;Évolution de la maîtrise;;;;assets/js/prof.js
+prof;Évolution depuis le départ;;;;assets/js/prof.js
+prof;• Aucune activité enregistrée;;;;assets/js/prof.js
+prof;• compétence :;;;;assets/js/prof.js
+prof;• Dernière activité :;;;;assets/js/prof.js
+prof;• Exercice complémentaire;;;;assets/js/prof-outils.js
+prof;• généré en;;;;assets/js/prof-outils.js
+prof;• motif :;;;;assets/js/prof-outils.js
+prof;• Niveau;;;;assets/js/prof.js
+prof;• Score global :;;;;assets/js/prof.js
+prof;• Série;;;;assets/js/prof-outils.js, assets/js/prof.js
+prof;• urgence;;;;assets/js/prof-outils.js
+prof;• version;;;;assets/js/prof-outils.js
+prof;⚠ Aucune source dans la banque validée;;;;assets/js/prof-outils.js
+prof;⚠ Le calcul automatique a trouvé une;;;;assets/js/prof-outils.js
+prof;⚠ Le calcul automatique a trouvé une erreur.;;;;assets/js/prof-outils.js
+prof;✓ Calcul vérifié automatiquement.;;;;assets/js/prof-outils.js
+prof;✓ Rendu;;;;assets/js/prof.js

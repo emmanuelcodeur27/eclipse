@@ -1,0 +1,820 @@
+﻿==============================================================================
+SARAH - TEXTES À TRADUIRE EN DIOULA (et à enregistrer en audio)
+==============================================================================
+
+COMMENT FAIRE
+1. Sous chaque texte français (FR), écrire la traduction après « DIOULA : ».
+2. Ne jamais modifier le code entre crochets, par exemple [VE4-EXP-TEXTE].
+3. AUDIO : enregistrer la traduction lue à voix haute et nommer le fichier
+   exactement comme indiqué, par exemple VE4-EXP-TEXTE.mp3.
+   Un fichier = un texte. Parler lentement, clairement.
+4. Si un texte est difficile à traduire, le laisser vide : le français restera.
+5. Garder les lettres et les nombres des maths tels quels : A(1 ; 2), AB, x, y.
+6. On TUTOIE l'élève.
+
+PRIORITÉ POUR LA DÉMO DU 19/12 : la compétence VE4 (partie 1, VE4 ; partie 2,
+exercices VE4-...).
+
+==============================================================================
+PARTIE 1 - COURS : EXPLICATIONS (à traduire ET à enregistrer)
+==============================================================================
+
+--- VE1 : Notion de vecteur (direction, sens, longueur, égalité) ---
+
+[VE1-EXP-TITRE]   audio : VE1-EXP-TITRE.mp3
+FR : Un vecteur, c'est un déplacement
+DIOULA : 
+
+[VE1-EXP-TEXTE]   audio : VE1-EXP-TEXTE.mp3
+FR : Un vecteur décrit un déplacement. Il a trois caractéristiques : une direction (la droite qui le porte), un sens (de quel côté on va) et une longueur. Deux vecteurs sont égaux quand ils ont les trois en commun, même s'ils ne partent pas du même point.
+DIOULA : 
+
+[VE1-EXP-SIMPLE]   audio : VE1-EXP-SIMPLE.mp3
+FR : Vecteur = direction + sens + longueur. Mêmes trois choses = vecteurs égaux.
+DIOULA : 
+
+[VE1-EXP-EXEMPLE]   audio : VE1-EXP-EXEMPLE.mp3
+FR : Dans le parallélogramme ABCD, le vecteur AB est égal au vecteur DC. Le vecteur BA est l'opposé de AB : même direction, même longueur, sens contraire.
+DIOULA : 
+
+--- VE2 : Somme de vecteurs (relation de Chasles) ---
+
+[VE2-EXP-TITRE]   audio : VE2-EXP-TITRE.mp3
+FR : Additionner des vecteurs : la relation de Chasles
+DIOULA : 
+
+[VE2-EXP-TEXTE]   audio : VE2-EXP-TEXTE.mp3
+FR : Pour additionner deux vecteurs, on les met bout à bout : la fin du premier est le début du second. La relation de Chasles dit que AB + BC = AC : on va de A à B, puis de B à C, c'est comme aller directement de A à C.
+DIOULA : 
+
+[VE2-EXP-SIMPLE]   audio : VE2-EXP-SIMPLE.mp3
+FR : Bout à bout : AB + BC = AC. La lettre du milieu disparaît.
+DIOULA : 
+
+[VE2-EXP-EXEMPLE]   audio : VE2-EXP-EXEMPLE.mp3
+FR : MN + NP + PQ = MQ. Et AB + BA = AA, le vecteur nul (on revient au départ).
+DIOULA : 
+
+--- VE3 : Produit d'un vecteur par un réel ---
+
+[VE3-EXP-TITRE]   audio : VE3-EXP-TITRE.mp3
+FR : Multiplier un vecteur par un nombre
+DIOULA : 
+
+[VE3-EXP-TEXTE]   audio : VE3-EXP-TEXTE.mp3
+FR : Multiplier un vecteur u par un nombre k donne un vecteur de même direction. Si k est positif, le sens est le même ; si k est négatif, le sens change. La longueur est multipliée par |k|. En coordonnées, on multiplie chaque coordonnée par k.
+DIOULA : 
+
+[VE3-EXP-SIMPLE]   audio : VE3-EXP-SIMPLE.mp3
+FR : k × u : même direction. k négatif = sens contraire. On multiplie chaque coordonnée par k.
+DIOULA : 
+
+[VE3-EXP-EXEMPLE]   audio : VE3-EXP-EXEMPLE.mp3
+FR : u = (2 ; −1) donne 3u = (6 ; −3) et −u = (−2 ; 1).
+DIOULA : 
+
+--- VE4 : Coordonnées d'un vecteur dans un repère ---
+
+[VE4-EXP-TITRE]   audio : VE4-EXP-TITRE.mp3
+FR : Les coordonnées d'un vecteur
+DIOULA : 
+
+[VE4-EXP-TEXTE]   audio : VE4-EXP-TEXTE.mp3
+FR : Dans un repère, les coordonnées du vecteur AB s'obtiennent en faisant « arrivée moins départ » : AB = (xB − xA ; yB − yA). Pour additionner deux vecteurs, on additionne leurs coordonnées une à une.
+DIOULA : 
+
+[VE4-EXP-SIMPLE]   audio : VE4-EXP-SIMPLE.mp3
+FR : Vecteur AB = B moins A, pour x puis pour y.
+DIOULA : 
+
+[VE4-EXP-EXEMPLE]   audio : VE4-EXP-EXEMPLE.mp3
+FR : A(1 ; 2) et B(4 ; 7) : AB = (4 − 1 ; 7 − 2) = (3 ; 5). Attention : A moins B donne le vecteur BA.
+DIOULA : 
+
+--- VE5 : Colinéarité de deux vecteurs ---
+
+[VE5-EXP-TITRE]   audio : VE5-EXP-TITRE.mp3
+FR : Deux vecteurs colinéaires
+DIOULA : 
+
+[VE5-EXP-TEXTE]   audio : VE5-EXP-TEXTE.mp3
+FR : Deux vecteurs sont colinéaires quand l'un est un multiple de l'autre (v = k × u) : ils ont la même direction. Avec les coordonnées u(x ; y) et v(x′ ; y′), ils sont colinéaires exactement quand x·y′ − y·x′ = 0.
+DIOULA : 
+
+[VE5-EXP-SIMPLE]   audio : VE5-EXP-SIMPLE.mp3
+FR : Colinéaires = même direction. Test : x·y′ − y·x′ = 0.
+DIOULA : 
+
+[VE5-EXP-EXEMPLE]   audio : VE5-EXP-EXEMPLE.mp3
+FR : u(2 ; 3) et v(4 ; 6) : 2 × 6 − 3 × 4 = 0, donc colinéaires (v = 2u).
+DIOULA : 
+
+--- VE6 : Alignement de points et parallélisme de droites ---
+
+[VE6-EXP-TITRE]   audio : VE6-EXP-TITRE.mp3
+FR : Alignement et parallélisme avec les vecteurs
+DIOULA : 
+
+[VE6-EXP-TEXTE]   audio : VE6-EXP-TEXTE.mp3
+FR : Trois points A, B, C sont alignés quand les vecteurs AB et AC sont colinéaires. Deux droites (AB) et (CD) sont parallèles quand les vecteurs AB et CD sont colinéaires. On calcule donc les coordonnées des vecteurs, puis on fait le test de colinéarité.
+DIOULA : 
+
+[VE6-EXP-SIMPLE]   audio : VE6-EXP-SIMPLE.mp3
+FR : Alignés ou parallèles ? On calcule les vecteurs, puis x·y′ − y·x′ = 0.
+DIOULA : 
+
+[VE6-EXP-EXEMPLE]   audio : VE6-EXP-EXEMPLE.mp3
+FR : A(1 ; 2), B(3 ; 6), C(4 ; 8) : AB = (2 ; 4), AC = (3 ; 6), et 2 × 6 − 4 × 3 = 0, donc A, B, C sont alignés.
+DIOULA : 
+
+==============================================================================
+PARTIE 2 - EXERCICES (à traduire ET à enregistrer)
+==============================================================================
+
+--- Exercice VE1-Q1 (Notion de vecteur (direction, sens, longueur, égalité)) ---
+
+[VE1-Q1-QUESTION]   audio : VE1-Q1-QUESTION.mp3
+FR : ABCD est un parallélogramme. Quel vecteur est égal au vecteur AB ?
+DIOULA : 
+
+[VE1-Q1-CHOIX1]   audio : VE1-Q1-CHOIX1.mp3
+FR : le vecteur BC
+DIOULA : 
+
+[VE1-Q1-CHOIX2]   audio : VE1-Q1-CHOIX2.mp3
+FR : le vecteur CD
+DIOULA : 
+
+[VE1-Q1-CHOIX3]   audio : VE1-Q1-CHOIX3.mp3
+FR : le vecteur DC
+DIOULA : 
+
+[VE1-Q1-INDICE]   audio : VE1-Q1-INDICE.mp3
+FR : Dans ABCD, les côtés [AB] et [DC] sont parallèles et vont dans le même sens.
+DIOULA : 
+
+[VE1-Q1-CORRECTION]   audio : VE1-Q1-CORRECTION.mp3
+FR : AB et DC ont même direction, même sens et même longueur : ils sont égaux. CD va dans le sens contraire.
+DIOULA : 
+
+--- Exercice VE1-Q2 (Notion de vecteur (direction, sens, longueur, égalité)) ---
+
+[VE1-Q2-QUESTION]   audio : VE1-Q2-QUESTION.mp3
+FR : Deux vecteurs égaux ont :
+DIOULA : 
+
+[VE1-Q2-CHOIX1]   audio : VE1-Q2-CHOIX1.mp3
+FR : même direction seulement
+DIOULA : 
+
+[VE1-Q2-CHOIX2]   audio : VE1-Q2-CHOIX2.mp3
+FR : même direction, même sens et même longueur
+DIOULA : 
+
+[VE1-Q2-CHOIX3]   audio : VE1-Q2-CHOIX3.mp3
+FR : même longueur seulement
+DIOULA : 
+
+[VE1-Q2-INDICE]   audio : VE1-Q2-INDICE.mp3
+FR : Un vecteur, c'est trois informations.
+DIOULA : 
+
+[VE1-Q2-CORRECTION]   audio : VE1-Q2-CORRECTION.mp3
+FR : Il faut les trois : direction, sens et longueur.
+DIOULA : 
+
+--- Exercice VE1-Q3 (Notion de vecteur (direction, sens, longueur, égalité)) ---
+
+[VE1-Q3-QUESTION]   audio : VE1-Q3-QUESTION.mp3
+FR : Le vecteur BA est :
+DIOULA : 
+
+[VE1-Q3-CHOIX1]   audio : VE1-Q3-CHOIX1.mp3
+FR : le vecteur nul
+DIOULA : 
+
+[VE1-Q3-CHOIX2]   audio : VE1-Q3-CHOIX2.mp3
+FR : égal au vecteur AB
+DIOULA : 
+
+[VE1-Q3-CHOIX3]   audio : VE1-Q3-CHOIX3.mp3
+FR : l'opposé du vecteur AB
+DIOULA : 
+
+[VE1-Q3-INDICE]   audio : VE1-Q3-INDICE.mp3
+FR : On part de B pour aller vers A.
+DIOULA : 
+
+[VE1-Q3-CORRECTION]   audio : VE1-Q3-CORRECTION.mp3
+FR : BA a la même direction et la même longueur que AB, mais le sens contraire : c'est son opposé.
+DIOULA : 
+
+--- Exercice VE1-Q4 (Notion de vecteur (direction, sens, longueur, égalité)) ---
+
+[VE1-Q4-QUESTION]   audio : VE1-Q4-QUESTION.mp3
+FR : Si le vecteur AB est égal au vecteur CD, alors le quadrilatère ABDC est :
+DIOULA : 
+
+[VE1-Q4-CHOIX1]   audio : VE1-Q4-CHOIX1.mp3
+FR : un parallélogramme
+DIOULA : 
+
+[VE1-Q4-CHOIX2]   audio : VE1-Q4-CHOIX2.mp3
+FR : un triangle
+DIOULA : 
+
+[VE1-Q4-CHOIX3]   audio : VE1-Q4-CHOIX3.mp3
+FR : toujours un carré
+DIOULA : 
+
+[VE1-Q4-INDICE]   audio : VE1-Q4-INDICE.mp3
+FR : Attention à l'ordre des lettres : A, B, D, C.
+DIOULA : 
+
+[VE1-Q4-CORRECTION]   audio : VE1-Q4-CORRECTION.mp3
+FR : AB = CD signifie que ABDC est un parallélogramme (il peut être aplati si les points sont alignés).
+DIOULA : 
+
+--- Exercice VE2-Q1 (Somme de vecteurs (relation de Chasles)) ---
+
+[VE2-Q1-QUESTION]   audio : VE2-Q1-QUESTION.mp3
+FR : Relation de Chasles : vecteur AB + vecteur BC =
+DIOULA : 
+
+[VE2-Q1-CHOIX1]   audio : VE2-Q1-CHOIX1.mp3
+FR : le vecteur AC
+DIOULA : 
+
+[VE2-Q1-CHOIX2]   audio : VE2-Q1-CHOIX2.mp3
+FR : le vecteur CA
+DIOULA : 
+
+[VE2-Q1-CHOIX3]   audio : VE2-Q1-CHOIX3.mp3
+FR : le vecteur BA
+DIOULA : 
+
+[VE2-Q1-INDICE]   audio : VE2-Q1-INDICE.mp3
+FR : On va de A à B, puis de B à C.
+DIOULA : 
+
+[VE2-Q1-CORRECTION]   audio : VE2-Q1-CORRECTION.mp3
+FR : La lettre du milieu (B) « disparaît » : AB + BC = AC.
+DIOULA : 
+
+--- Exercice VE2-Q2 (Somme de vecteurs (relation de Chasles)) ---
+
+[VE2-Q2-QUESTION]   audio : VE2-Q2-QUESTION.mp3
+FR : Vecteur AB + vecteur BA =
+DIOULA : 
+
+[VE2-Q2-CHOIX1]   audio : VE2-Q2-CHOIX1.mp3
+FR : 2 fois le vecteur AB
+DIOULA : 
+
+[VE2-Q2-CHOIX2]   audio : VE2-Q2-CHOIX2.mp3
+FR : le vecteur BA
+DIOULA : 
+
+[VE2-Q2-CHOIX3]   audio : VE2-Q2-CHOIX3.mp3
+FR : le vecteur nul
+DIOULA : 
+
+[VE2-Q2-INDICE]   audio : VE2-Q2-INDICE.mp3
+FR : On va de A à B, puis on revient en A.
+DIOULA : 
+
+[VE2-Q2-CORRECTION]   audio : VE2-Q2-CORRECTION.mp3
+FR : AB + BA = AA, c'est le vecteur nul.
+DIOULA : 
+
+--- Exercice VE2-Q3 (Somme de vecteurs (relation de Chasles)) ---
+
+[VE2-Q3-QUESTION]   audio : VE2-Q3-QUESTION.mp3
+FR : Vecteur MN + vecteur NP + vecteur PQ =
+DIOULA : 
+
+[VE2-Q3-CHOIX1]   audio : VE2-Q3-CHOIX1.mp3
+FR : le vecteur QM
+DIOULA : 
+
+[VE2-Q3-CHOIX2]   audio : VE2-Q3-CHOIX2.mp3
+FR : le vecteur MQ
+DIOULA : 
+
+[VE2-Q3-CHOIX3]   audio : VE2-Q3-CHOIX3.mp3
+FR : le vecteur NQ
+DIOULA : 
+
+[VE2-Q3-INDICE]   audio : VE2-Q3-INDICE.mp3
+FR : Applique Chasles deux fois.
+DIOULA : 
+
+[VE2-Q3-CORRECTION]   audio : VE2-Q3-CORRECTION.mp3
+FR : MN + NP = MP, puis MP + PQ = MQ.
+DIOULA : 
+
+--- Exercice VE2-Q4 (Somme de vecteurs (relation de Chasles)) ---
+
+[VE2-Q4-QUESTION]   audio : VE2-Q4-QUESTION.mp3
+FR : ABCD est un parallélogramme. Vecteur AB + vecteur AD =
+DIOULA : 
+
+[VE2-Q4-CHOIX1]   audio : VE2-Q4-CHOIX1.mp3
+FR : le vecteur DB
+DIOULA : 
+
+[VE2-Q4-CHOIX2]   audio : VE2-Q4-CHOIX2.mp3
+FR : le vecteur BD
+DIOULA : 
+
+[VE2-Q4-CHOIX3]   audio : VE2-Q4-CHOIX3.mp3
+FR : le vecteur AC
+DIOULA : 
+
+[VE2-Q4-INDICE]   audio : VE2-Q4-INDICE.mp3
+FR : Remplace AD par un vecteur égal qui part de B.
+DIOULA : 
+
+[VE2-Q4-CORRECTION]   audio : VE2-Q4-CORRECTION.mp3
+FR : AD = BC, donc AB + AD = AB + BC = AC (règle du parallélogramme).
+DIOULA : 
+
+--- Exercice VE3-Q1 (Produit d'un vecteur par un réel) ---
+
+[VE3-Q1-QUESTION]   audio : VE3-Q1-QUESTION.mp3
+FR : u a pour coordonnées (2 ; −1). Coordonnées de 3u ?
+DIOULA : 
+
+[VE3-Q1-CHOIX1]   audio : VE3-Q1-CHOIX1.mp3
+FR : (6 ; −1)
+DIOULA : 
+
+[VE3-Q1-CHOIX2]   audio : VE3-Q1-CHOIX2.mp3
+FR : (5 ; 2)
+DIOULA : 
+
+[VE3-Q1-CHOIX3]   audio : VE3-Q1-CHOIX3.mp3
+FR : (6 ; −3)
+DIOULA : 
+
+[VE3-Q1-INDICE]   audio : VE3-Q1-INDICE.mp3
+FR : On multiplie CHAQUE coordonnée par 3.
+DIOULA : 
+
+[VE3-Q1-CORRECTION]   audio : VE3-Q1-CORRECTION.mp3
+FR : 3 × 2 = 6 et 3 × (−1) = −3 : 3u = (6 ; −3).
+DIOULA : 
+
+--- Exercice VE3-Q2 (Produit d'un vecteur par un réel) ---
+
+[VE3-Q2-QUESTION]   audio : VE3-Q2-QUESTION.mp3
+FR : u a pour coordonnées (4 ; 6). Coordonnées de (1/2)u ?
+DIOULA : 
+
+[VE3-Q2-CHOIX1]   audio : VE3-Q2-CHOIX1.mp3
+FR : (4,5 ; 6,5)
+DIOULA : 
+
+[VE3-Q2-CHOIX2]   audio : VE3-Q2-CHOIX2.mp3
+FR : (8 ; 12)
+DIOULA : 
+
+[VE3-Q2-CHOIX3]   audio : VE3-Q2-CHOIX3.mp3
+FR : (2 ; 3)
+DIOULA : 
+
+[VE3-Q2-INDICE]   audio : VE3-Q2-INDICE.mp3
+FR : Multiplier par 1/2, c'est diviser par 2.
+DIOULA : 
+
+[VE3-Q2-CORRECTION]   audio : VE3-Q2-CORRECTION.mp3
+FR : 4 ÷ 2 = 2 et 6 ÷ 2 = 3 : (1/2)u = (2 ; 3). On ne fait pas 4 + 0,5.
+DIOULA : 
+
+--- Exercice VE3-Q3 (Produit d'un vecteur par un réel) ---
+
+[VE3-Q3-QUESTION]   audio : VE3-Q3-QUESTION.mp3
+FR : Le vecteur −2u a :
+DIOULA : 
+
+[VE3-Q3-CHOIX1]   audio : VE3-Q3-CHOIX1.mp3
+FR : la même direction que u, le sens contraire et une longueur double
+DIOULA : 
+
+[VE3-Q3-CHOIX2]   audio : VE3-Q3-CHOIX2.mp3
+FR : le même sens que u et une longueur double
+DIOULA : 
+
+[VE3-Q3-CHOIX3]   audio : VE3-Q3-CHOIX3.mp3
+FR : une direction différente de u
+DIOULA : 
+
+[VE3-Q3-INDICE]   audio : VE3-Q3-INDICE.mp3
+FR : Le signe moins change le sens, le 2 change la longueur.
+DIOULA : 
+
+[VE3-Q3-CORRECTION]   audio : VE3-Q3-CORRECTION.mp3
+FR : −2u garde la direction de u, change de sens (signe −) et a une longueur 2 fois plus grande.
+DIOULA : 
+
+--- Exercice VE3-Q4 (Produit d'un vecteur par un réel) ---
+
+[VE3-Q4-QUESTION]   audio : VE3-Q4-QUESTION.mp3
+FR : 0 × u =
+DIOULA : 
+
+[VE3-Q4-CHOIX1]   audio : VE3-Q4-CHOIX1.mp3
+FR : le vecteur −u
+DIOULA : 
+
+[VE3-Q4-CHOIX2]   audio : VE3-Q4-CHOIX2.mp3
+FR : le vecteur u
+DIOULA : 
+
+[VE3-Q4-CHOIX3]   audio : VE3-Q4-CHOIX3.mp3
+FR : le vecteur nul
+DIOULA : 
+
+[VE3-Q4-INDICE]   audio : VE3-Q4-INDICE.mp3
+FR : 0 fois une longueur, cela fait…
+DIOULA : 
+
+[VE3-Q4-CORRECTION]   audio : VE3-Q4-CORRECTION.mp3
+FR : 0 × u est le vecteur nul, quel que soit u.
+DIOULA : 
+
+--- Exercice VE4-Q1 (Coordonnées d'un vecteur dans un repère) ---
+
+[VE4-Q1-QUESTION]   audio : VE4-Q1-QUESTION.mp3
+FR : A(1 ; 2) et B(4 ; 7). Coordonnées du vecteur AB ?
+DIOULA : 
+
+[VE4-Q1-CHOIX1]   audio : VE4-Q1-CHOIX1.mp3
+FR : (3 ; 5)
+DIOULA : 
+
+[VE4-Q1-CHOIX2]   audio : VE4-Q1-CHOIX2.mp3
+FR : (−3 ; −5)
+DIOULA : 
+
+[VE4-Q1-CHOIX3]   audio : VE4-Q1-CHOIX3.mp3
+FR : (5 ; 9)
+DIOULA : 
+
+[VE4-Q1-INDICE]   audio : VE4-Q1-INDICE.mp3
+FR : Arrivée moins départ : B moins A.
+DIOULA : 
+
+[VE4-Q1-CORRECTION]   audio : VE4-Q1-CORRECTION.mp3
+FR : AB = (xB − xA ; yB − yA) = (4 − 1 ; 7 − 2) = (3 ; 5).
+DIOULA : 
+
+--- Exercice VE4-Q2 (Coordonnées d'un vecteur dans un repère) ---
+
+[VE4-Q2-QUESTION]   audio : VE4-Q2-QUESTION.mp3
+FR : A(3 ; 6) et B(1 ; 2). Coordonnées du vecteur AB ?
+DIOULA : 
+
+[VE4-Q2-CHOIX1]   audio : VE4-Q2-CHOIX1.mp3
+FR : (−2 ; −4)
+DIOULA : 
+
+[VE4-Q2-CHOIX2]   audio : VE4-Q2-CHOIX2.mp3
+FR : (4 ; 8)
+DIOULA : 
+
+[VE4-Q2-CHOIX3]   audio : VE4-Q2-CHOIX3.mp3
+FR : (2 ; 4)
+DIOULA : 
+
+[VE4-Q2-INDICE]   audio : VE4-Q2-INDICE.mp3
+FR : Toujours B moins A, même si le résultat est négatif.
+DIOULA : 
+
+[VE4-Q2-CORRECTION]   audio : VE4-Q2-CORRECTION.mp3
+FR : AB = (1 − 3 ; 2 − 6) = (−2 ; −4). Faire A moins B donne BA, pas AB.
+DIOULA : 
+
+--- Exercice VE4-Q3 (Coordonnées d'un vecteur dans un repère) ---
+
+[VE4-Q3-QUESTION]   audio : VE4-Q3-QUESTION.mp3
+FR : u(1 ; 3) et v(2 ; −1). Coordonnées de u + v ?
+DIOULA : 
+
+[VE4-Q3-CHOIX1]   audio : VE4-Q3-CHOIX1.mp3
+FR : (2 ; −3)
+DIOULA : 
+
+[VE4-Q3-CHOIX2]   audio : VE4-Q3-CHOIX2.mp3
+FR : (3 ; 2)
+DIOULA : 
+
+[VE4-Q3-CHOIX3]   audio : VE4-Q3-CHOIX3.mp3
+FR : (3 ; 4)
+DIOULA : 
+
+[VE4-Q3-INDICE]   audio : VE4-Q3-INDICE.mp3
+FR : On additionne les abscisses entre elles, puis les ordonnées.
+DIOULA : 
+
+[VE4-Q3-CORRECTION]   audio : VE4-Q3-CORRECTION.mp3
+FR : 1 + 2 = 3 et 3 + (−1) = 2 : u + v = (3 ; 2).
+DIOULA : 
+
+--- Exercice VE4-Q4 (Coordonnées d'un vecteur dans un repère) ---
+
+[VE4-Q4-QUESTION]   audio : VE4-Q4-QUESTION.mp3
+FR : A(1 ; 1) et le vecteur AB a pour coordonnées (2 ; −3). Coordonnées de B ?
+DIOULA : 
+
+[VE4-Q4-CHOIX1]   audio : VE4-Q4-CHOIX1.mp3
+FR : (3 ; −2)
+DIOULA : 
+
+[VE4-Q4-CHOIX2]   audio : VE4-Q4-CHOIX2.mp3
+FR : (−1 ; 4)
+DIOULA : 
+
+[VE4-Q4-CHOIX3]   audio : VE4-Q4-CHOIX3.mp3
+FR : (1 ; −3)
+DIOULA : 
+
+[VE4-Q4-INDICE]   audio : VE4-Q4-INDICE.mp3
+FR : xB − 1 = 2 et yB − 1 = −3.
+DIOULA : 
+
+[VE4-Q4-CORRECTION]   audio : VE4-Q4-CORRECTION.mp3
+FR : xB = 1 + 2 = 3 et yB = 1 − 3 = −2 : B(3 ; −2).
+DIOULA : 
+
+--- Exercice VE5-Q1 (Colinéarité de deux vecteurs) ---
+
+[VE5-Q1-QUESTION]   audio : VE5-Q1-QUESTION.mp3
+FR : u(2 ; 3) et v(4 ; 6) sont-ils colinéaires ?
+DIOULA : 
+
+[VE5-Q1-CHOIX1]   audio : VE5-Q1-CHOIX1.mp3
+FR : On ne peut pas savoir
+DIOULA : 
+
+[VE5-Q1-CHOIX2]   audio : VE5-Q1-CHOIX2.mp3
+FR : Non
+DIOULA : 
+
+[VE5-Q1-CHOIX3]   audio : VE5-Q1-CHOIX3.mp3
+FR : Oui, car v = 2u
+DIOULA : 
+
+[VE5-Q1-INDICE]   audio : VE5-Q1-INDICE.mp3
+FR : Compare les coordonnées : 4 = 2 × 2 et 6 = 2 × 3.
+DIOULA : 
+
+[VE5-Q1-CORRECTION]   audio : VE5-Q1-CORRECTION.mp3
+FR : v = 2u, donc u et v sont colinéaires.
+DIOULA : 
+
+--- Exercice VE5-Q2 (Colinéarité de deux vecteurs) ---
+
+[VE5-Q2-QUESTION]   audio : VE5-Q2-QUESTION.mp3
+FR : u(1 ; 2) et v(3 ; 5). Que vaut x·y′ − y·x′ ?
+DIOULA : 
+
+[VE5-Q2-CHOIX1]   audio : VE5-Q2-CHOIX1.mp3
+FR : −1
+DIOULA : 
+
+[VE5-Q2-CHOIX2]   audio : VE5-Q2-CHOIX2.mp3
+FR : 11
+DIOULA : 
+
+[VE5-Q2-CHOIX3]   audio : VE5-Q2-CHOIX3.mp3
+FR : 1
+DIOULA : 
+
+[VE5-Q2-INDICE]   audio : VE5-Q2-INDICE.mp3
+FR : x·y′ − y·x′ = 1 × 5 − 2 × 3.
+DIOULA : 
+
+[VE5-Q2-CORRECTION]   audio : VE5-Q2-CORRECTION.mp3
+FR : 1 × 5 − 2 × 3 = 5 − 6 = −1. Ce n'est pas 0 : u et v ne sont pas colinéaires.
+DIOULA : 
+
+--- Exercice VE5-Q3 (Colinéarité de deux vecteurs) ---
+
+[VE5-Q3-QUESTION]   audio : VE5-Q3-QUESTION.mp3
+FR : u(2 ; −4) et v(−1 ; 2) sont-ils colinéaires ?
+DIOULA : 
+
+[VE5-Q3-CHOIX1]   audio : VE5-Q3-CHOIX1.mp3
+FR : Seulement si on change d'unité
+DIOULA : 
+
+[VE5-Q3-CHOIX2]   audio : VE5-Q3-CHOIX2.mp3
+FR : Non
+DIOULA : 
+
+[VE5-Q3-CHOIX3]   audio : VE5-Q3-CHOIX3.mp3
+FR : Oui
+DIOULA : 
+
+[VE5-Q3-INDICE]   audio : VE5-Q3-INDICE.mp3
+FR : Calcule x·y′ − y·x′.
+DIOULA : 
+
+[VE5-Q3-CORRECTION]   audio : VE5-Q3-CORRECTION.mp3
+FR : 2 × 2 − (−4) × (−1) = 4 − 4 = 0 : ils sont colinéaires (u = −2v).
+DIOULA : 
+
+--- Exercice VE5-Q4 (Colinéarité de deux vecteurs) ---
+
+[VE5-Q4-QUESTION]   audio : VE5-Q4-QUESTION.mp3
+FR : Pour quelle valeur de k les vecteurs u(3 ; k) et v(6 ; 4) sont-ils colinéaires ?
+DIOULA : 
+
+[VE5-Q4-CHOIX1]   audio : VE5-Q4-CHOIX1.mp3
+FR : k = 8
+DIOULA : 
+
+[VE5-Q4-CHOIX2]   audio : VE5-Q4-CHOIX2.mp3
+FR : k = 4
+DIOULA : 
+
+[VE5-Q4-CHOIX3]   audio : VE5-Q4-CHOIX3.mp3
+FR : k = 2
+DIOULA : 
+
+[VE5-Q4-INDICE]   audio : VE5-Q4-INDICE.mp3
+FR : Écris 3 × 4 − k × 6 = 0.
+DIOULA : 
+
+[VE5-Q4-CORRECTION]   audio : VE5-Q4-CORRECTION.mp3
+FR : 12 − 6k = 0, donc k = 2. Vérification : v = 2u = (6 ; 4).
+DIOULA : 
+
+--- Exercice VE6-Q1 (Alignement de points et parallélisme de droites) ---
+
+[VE6-Q1-QUESTION]   audio : VE6-Q1-QUESTION.mp3
+FR : A(1 ; 2), B(3 ; 6) et C(4 ; 8). Les points A, B et C sont-ils alignés ?
+DIOULA : 
+
+[VE6-Q1-CHOIX1]   audio : VE6-Q1-CHOIX1.mp3
+FR : Oui, car AB et AC sont colinéaires
+DIOULA : 
+
+[VE6-Q1-CHOIX2]   audio : VE6-Q1-CHOIX2.mp3
+FR : Seulement si A est le milieu de [BC]
+DIOULA : 
+
+[VE6-Q1-CHOIX3]   audio : VE6-Q1-CHOIX3.mp3
+FR : Non
+DIOULA : 
+
+[VE6-Q1-INDICE]   audio : VE6-Q1-INDICE.mp3
+FR : Calcule AB et AC, puis teste leur colinéarité.
+DIOULA : 
+
+[VE6-Q1-CORRECTION]   audio : VE6-Q1-CORRECTION.mp3
+FR : AB = (2 ; 4) et AC = (3 ; 6) ; 2 × 6 − 4 × 3 = 0 : ils sont colinéaires, donc A, B, C sont alignés.
+DIOULA : 
+
+--- Exercice VE6-Q2 (Alignement de points et parallélisme de droites) ---
+
+[VE6-Q2-QUESTION]   audio : VE6-Q2-QUESTION.mp3
+FR : A(0 ; 0), B(2 ; 1) et C(4 ; 3). Les points A, B et C sont-ils alignés ?
+DIOULA : 
+
+[VE6-Q2-CHOIX1]   audio : VE6-Q2-CHOIX1.mp3
+FR : On ne peut pas savoir
+DIOULA : 
+
+[VE6-Q2-CHOIX2]   audio : VE6-Q2-CHOIX2.mp3
+FR : Non, car AB et AC ne sont pas colinéaires
+DIOULA : 
+
+[VE6-Q2-CHOIX3]   audio : VE6-Q2-CHOIX3.mp3
+FR : Oui
+DIOULA : 
+
+[VE6-Q2-INDICE]   audio : VE6-Q2-INDICE.mp3
+FR : Calcule AB et AC, puis x·y′ − y·x′.
+DIOULA : 
+
+[VE6-Q2-CORRECTION]   audio : VE6-Q2-CORRECTION.mp3
+FR : AB = (2 ; 1) et AC = (4 ; 3) ; 2 × 3 − 1 × 4 = 2 ≠ 0 : les points ne sont pas alignés.
+DIOULA : 
+
+--- Exercice VE6-Q3 (Alignement de points et parallélisme de droites) ---
+
+[VE6-Q3-QUESTION]   audio : VE6-Q3-QUESTION.mp3
+FR : Les droites (AB) et (CD) sont parallèles si :
+DIOULA : 
+
+[VE6-Q3-CHOIX1]   audio : VE6-Q3-CHOIX1.mp3
+FR : les vecteurs AB et CD sont colinéaires
+DIOULA : 
+
+[VE6-Q3-CHOIX2]   audio : VE6-Q3-CHOIX2.mp3
+FR : A, B et C sont alignés
+DIOULA : 
+
+[VE6-Q3-CHOIX3]   audio : VE6-Q3-CHOIX3.mp3
+FR : AB et CD ont la même longueur
+DIOULA : 
+
+[VE6-Q3-INDICE]   audio : VE6-Q3-INDICE.mp3
+FR : Le parallélisme, c'est une question de direction.
+DIOULA : 
+
+[VE6-Q3-CORRECTION]   audio : VE6-Q3-CORRECTION.mp3
+FR : Deux droites sont parallèles quand leurs vecteurs directeurs sont colinéaires.
+DIOULA : 
+
+--- Exercice VE6-Q4 (Alignement de points et parallélisme de droites) ---
+
+[VE6-Q4-QUESTION]   audio : VE6-Q4-QUESTION.mp3
+FR : A(1 ; 1), B(3 ; 2), C(0 ; 4) et D(4 ; 6). Les droites (AB) et (CD) sont-elles parallèles ?
+DIOULA : 
+
+[VE6-Q4-CHOIX1]   audio : VE6-Q4-CHOIX1.mp3
+FR : Seulement si ABCD est un carré
+DIOULA : 
+
+[VE6-Q4-CHOIX2]   audio : VE6-Q4-CHOIX2.mp3
+FR : Non
+DIOULA : 
+
+[VE6-Q4-CHOIX3]   audio : VE6-Q4-CHOIX3.mp3
+FR : Oui, car CD = 2 AB
+DIOULA : 
+
+[VE6-Q4-INDICE]   audio : VE6-Q4-INDICE.mp3
+FR : Calcule AB et CD.
+DIOULA : 
+
+[VE6-Q4-CORRECTION]   audio : VE6-Q4-CORRECTION.mp3
+FR : AB = (2 ; 1) et CD = (4 ; 2) = 2 AB : ils sont colinéaires, donc (AB) // (CD).
+DIOULA : 
+
+==============================================================================
+PARTIE 3 - PETIT GLOSSAIRE (à traduire ET à enregistrer)
+==============================================================================
+
+[GLO-01-MOT]   audio : GLO-01-MOT.mp3
+FR : vecteur
+DIOULA : 
+
+[GLO-01-DEFINITION]   audio : GLO-01-DEFINITION.mp3
+FR : Déplacement défini par une direction, un sens et une longueur.
+DIOULA : 
+
+[GLO-02-MOT]   audio : GLO-02-MOT.mp3
+FR : vecteur nul
+DIOULA : 
+
+[GLO-02-DEFINITION]   audio : GLO-02-DEFINITION.mp3
+FR : Vecteur de longueur 0, par exemple AA. Il ne déplace rien.
+DIOULA : 
+
+[GLO-03-MOT]   audio : GLO-03-MOT.mp3
+FR : opposé
+DIOULA : 
+
+[GLO-03-DEFINITION]   audio : GLO-03-DEFINITION.mp3
+FR : Le vecteur opposé à AB est BA : même direction, même longueur, sens contraire.
+DIOULA : 
+
+[GLO-04-MOT]   audio : GLO-04-MOT.mp3
+FR : relation de Chasles
+DIOULA : 
+
+[GLO-04-DEFINITION]   audio : GLO-04-DEFINITION.mp3
+FR : Pour tous points A, B, C : AB + BC = AC.
+DIOULA : 
+
+[GLO-05-MOT]   audio : GLO-05-MOT.mp3
+FR : repère
+DIOULA : 
+
+[GLO-05-DEFINITION]   audio : GLO-05-DEFINITION.mp3
+FR : Un point d'origine et deux axes gradués qui permettent de donner des coordonnées.
+DIOULA : 
+
+[GLO-06-MOT]   audio : GLO-06-MOT.mp3
+FR : coordonnées
+DIOULA : 
+
+[GLO-06-DEFINITION]   audio : GLO-06-DEFINITION.mp3
+FR : Les deux nombres (x ; y) qui décrivent un point ou un vecteur dans un repère.
+DIOULA : 
+
+[GLO-07-MOT]   audio : GLO-07-MOT.mp3
+FR : colinéaires
+DIOULA : 
+
+[GLO-07-DEFINITION]   audio : GLO-07-DEFINITION.mp3
+FR : Deux vecteurs de même direction : l'un est un multiple de l'autre.
+DIOULA :
+
+==============================================================================
+FIN. Les textes des pages (boutons, titres, messages) sont traduits à part.
+==============================================================================
