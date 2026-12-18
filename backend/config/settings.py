@@ -158,3 +158,6 @@ IA = {
 
 # Dossier des packs de contenu (commande importer_packs)
 PACKS_DIR = BASE_DIR / "packs"
+
+# Sauvegardes JSON créées depuis la page A1 (dossier du serveur, jamais versionné)
+SAUVEGARDES_DIR = BASE_DIR / "sauvegardes"

@@ -56,3 +56,46 @@ class ActivationSerializer(serializers.Serializer):
         if len(data["password"]) < 6:
             raise serializers.ValidationError({"password": "Le mot de passe doit contenir au moins 6 caractères."})
         return data
+
+
+class CompteCreationSerializer(serializers.Serializer):
+    """POST /api/admin/comptes/ : un prof (e-mail) ou un élève (matricule + classe)."""
+
+    role = serializers.ChoiceField(choices=["enseignant", "eleve"])
+    identifiant = serializers.CharField(max_length=150)
+    nom_affichage = serializers.CharField(max_length=150, min_length=3)
+    classe_id = serializers.UUIDField(required=False)
+
+    def validate(self, data):
+        from .views_admin import valider_identifiant
+
+        try:
+            data["identifiant"] = valider_identifiant(data["role"], data["identifiant"])
+        except ValueError as e:
+            raise serializers.ValidationError({"identifiant": str(e)})
+        if data["role"] == "eleve":
+            if not data.get("classe_id"):
+                raise serializers.ValidationError({"classe_id": "Choisissez la classe de l'élève."})
+            data["classe"] = _classe(data["classe_id"])
+        return data
+
+
+class ImportClasseSerializer(serializers.Serializer):
+    """POST /api/admin/comptes/import/ : liste CSV « nom ; matricule »."""
+
+    classe_id = serializers.UUIDField()
+    csv = serializers.CharField(max_length=20000, trim_whitespace=False)
+    confirmer = serializers.BooleanField(default=False)
+
+    def validate(self, data):
+        data["classe"] = _classe(data["classe_id"])
+        return data
+
+
+def _classe(pk):
+    from .models import Classe
+
+    c = Classe.objects.filter(pk=pk).first()
+    if c is None:
+        raise serializers.ValidationError({"classe_id": "Classe introuvable."})
+    return c

@@ -10,6 +10,7 @@ from django.db import transaction
 
 from apps.comptes.activation import generer_code_activation
 from apps.comptes.models import Classe, Inscription, Utilisateur
+from apps.systeme.parametres import creer_valeurs_par_defaut
 
 PROF = ("prof@dave.demo", "prof123", "Prof Démo")
 ADMIN = ("admin", "admin1234", "Administrateur")
@@ -55,6 +56,8 @@ class Command(BaseCommand):
         Inscription.objects.get_or_create(
             classe=classe, eleve=eleve3, date_sortie=None, defaults={"date_entree": date.today()}
         )
+        for cle in creer_valeurs_par_defaut():
+            self.stdout.write(f"  paramètre créé : {cle} (valeur par défaut)")
         self.stdout.write(self.style.WARNING(
             "Le lien prof <-> classe (Affectation) demande un pack de matière (partie de Raphaël) : "
             "il sera créé quand le premier pack existera."
