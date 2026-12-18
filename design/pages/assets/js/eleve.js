@@ -254,12 +254,16 @@ PAGES['test-depart'] = function () {
   const packId = param('pack') || SIM.packsDeSerie(maSerie())[0].id;
   const pack = SIM.packs.find((p) => p.id === packId);
   $('#testTitre').textContent = 'Test de départ, ' + (pack ? pack.matiere : '');
-  const t = state.test[packId] = state.test[packId] || { pos: 0, reponses: [], fini: false };
-  const total = SIM.testDepart.length;
+  let t = state.test[packId] = state.test[packId] || { pos: 0, reponses: [], fini: false };
+  /* Questions : 2 exercices validés par compétence, pris sur le serveur ; chaque réponse est
+     envoyée à POST /api/reponses/ et c'est le serveur qui corrige (rien n'est montré pendant
+     le test, spec E2). Sans serveur : questions de secours sur l'appareil, comme avant. */
+  let QUESTIONS = SIM.testDepart, enLigne = false;
+  let total = QUESTIONS.length;
   let choix = null;
   function render() {
     if (t.pos >= total) return finir();
-    const item = SIM.testDepart[t.pos];
+    const item = QUESTIONS[t.pos];
     choix = null;
     $('#testProgress').textContent = 'Question ' + (t.pos + 1) + ' sur ' + total;
     $('#testBar').style.width = Math.round((t.pos / total) * 100) + '%';
@@ -273,10 +277,27 @@ PAGES['test-depart'] = function () {
   }
   function repondre(i) {
     // Aucune note ni correction pendant le test (spec E2). Réponse enregistrée sur l'appareil.
-    t.reponses.push({ q: t.pos, comp: SIM.testDepart[t.pos].comp, choix: i, correct: i === SIM.testDepart[t.pos].answer, id: uid('rep_') });
+    const it = QUESTIONS[t.pos];
+    if (enLigne) {
+      $('#btnSuivant').disabled = true;
+      Serveur.post('/api/reponses/', { exercice: it.id, choix: i < 0 ? null : i, appareil_id: 'web' }).then((r) => {
+        $('#btnSuivant').disabled = false;
+        if (!r.ok) { showToast(r.status === 0 ? 'Serveur injoignable : réessaie.' : Serveur.erreur(r, 'Réponse refusée.'), 5000); return; }
+        t.reponses.push({ q: t.pos, comp: it.comp, choix: i, id: r.data.id });
+        t.pos += 1; saveState(state); render();
+      });
+      return;
+    }
+    t.reponses.push({ q: t.pos, comp: it.comp, choix: i, correct: i === it.answer, id: uid('rep_') });
     t.pos += 1; saveState(state); render();
   }
   function finir() {
+    if (enLigne) {
+      t.fini = true; saveState(state);
+      $('#testZone').innerHTML = '<p class="question-text">Calcul de ton résultat…</p><div class="skeleton" style="height:12px;margin-top:10px"></div>';
+      setTimeout(() => { location.href = 'diagnostic.html'; }, 900);
+      return;
+    }
     $('#testZone').innerHTML = '<p class="question-text">Calcul de ton résultat…</p><div class="skeleton" style="height:12px;margin-top:10px"></div>';
     const maitrise = {};
     SIM.competences.forEach((c) => {
@@ -291,13 +312,24 @@ PAGES['test-depart'] = function () {
     setTimeout(() => { location.href = 'diagnostic.html'; }, 900);
   }
   $('#btnSuivant').addEventListener('click', () => {
-    if (choix === null && SARAH_SIMULATION) { repondre(-1); return; } // simulation : on avance sans répondre
     if (choix === null) { showToast('Choisis une réponse, ou « Je ne sais pas ».'); return; }
     repondre(choix);
   });
   $('#btnJeNeSaisPas').addEventListener('click', () => repondre(-1));
-  $('#btnAudio').addEventListener('click', () => { const it = SIM.testDepart[Math.min(t.pos, total - 1)]; speakText(it.q + '. Choix : ' + it.choices.join(', ')); });
-  render();
+  $('#btnAudio').addEventListener('click', () => { const it = QUESTIONS[Math.min(t.pos, total - 1)]; speakText(it.q + '. Choix : ' + it.choices.join(', ')); });
+  $('#testQuestion').textContent = 'Chargement des questions…';
+  const comps = SIM.competences.map((c) => c.code);
+  Promise.all(comps.map((c) => Serveur.get('/api/exercices/?competence=' + c))).then((reps) => {
+    if (reps.every((r) => r.ok)) {
+      const qs = [];
+      reps.forEach((r, k) => r.data.slice(0, 2).forEach((x) => qs.push({ id: x.id, comp: comps[k], q: x.question, choices: x.choix })));
+      if (qs.length) {
+        enLigne = true; QUESTIONS = qs; total = qs.length;
+        if (t.enLigne !== true || t.fini) t = state.test[packId] = { pos: 0, reponses: [], fini: false, enLigne: true };
+      }
+    }
+    render();
+  });
 };
 
 /* Spec E3 : résultat du diagnostic (complète la page diagnostic du code) */
@@ -317,7 +349,7 @@ PAGES.diagnostic = function () {
 };
 function dessinerDiagnostic() {
   const box = $('#diagBlocks');
-  const d = diagServeur();
+  const d = diagServeur() || state.diag;   // sans serveur : résultat calculé sur l'appareil
   if (!d) {
     box.innerHTML = '<section class="card"><p class="muted">Pas encore de résultat : réponds à quelques exercices, le diagnostic se calcule à partir de tes réponses.</p><a href="exercices.html" class="btn btn-primary" style="margin-top:10px">Mes exercices →</a></section>';
     return;

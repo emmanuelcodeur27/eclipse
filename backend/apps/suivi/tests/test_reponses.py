@@ -122,6 +122,7 @@ def test_t2_maitrise_de_la_classe_pour_son_prof(demo):
     un = next(e for e in d["eleves"] if e["id"] == "26C0001")
     assert un["maitrise"]["VE4"] > 0 and un["mesure"]["VE4"] is True and un["mesure"]["VE1"] is False and un["derniere"] == 0
     assert next(e for e in d["eleves"] if e["id"] == "26C0002")["derniere"] is None
+    assert un["lacune"] is not None and "competence" in un["lacune"] and un["nb_reponses"]["VE4"] == 1
     # règle 4 : pas la classe d'un autre prof, et pas pour un élève
     assert _api(demo["prof"]).get(f"/api/classes/{c2.id}/maitrises/").status_code == 403
     assert _api(demo["eleve"]).get(f"/api/classes/{c1.id}/maitrises/").status_code == 403

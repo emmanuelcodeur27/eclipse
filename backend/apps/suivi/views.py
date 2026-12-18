@@ -145,6 +145,13 @@ def maitrises_classe(request, pk):
     m = {(x.eleve_id, x.competence_id): x for x in Maitrise.objects.filter(eleve__in=eleves, competence__in=comps)}
     derniere = dict(Reponse.objects.filter(eleve__in=eleves).values("eleve").annotate(d=Max("recu_le")).values_list("eleve", "d"))
     aujourd_hui = timezone.now()
+    prerequis = list(Prerequis.objects.filter(competence__in=comps).values_list("competence__code", "prerequise__code"))
+
+    def lacune(e):  # T4 : le moteur propose, le prof décide
+        if not any((e.id, c.id) in m for c in comps):
+            return None
+        return trouver_lacune({c.code: m[(e.id, c.id)].p_maitrise if (e.id, c.id) in m else None for c in comps},
+                              prerequis, seuil=SEUIL_MAITRISE)
     return Response({
         "classe": {"id": str(aff.classe.id), "nom": aff.classe.nom, "serie": aff.classe.serie, "matiere": aff.pack.matiere},
         "competences": [{"code": c.code, "titre": c.titre} for c in comps],
@@ -153,5 +160,7 @@ def maitrises_classe(request, pk):
             "maitrise": {c.code: round(m[(e.id, c.id)].p_maitrise * 100) if (e.id, c.id) in m else 0 for c in comps},
             "mesure": {c.code: (e.id, c.id) in m for c in comps},
             "derniere": (aujourd_hui - derniere[e.id]).days if e.id in derniere else None,
+            "nb_reponses": {c.code: m[(e.id, c.id)].nb_reponses for c in comps if (e.id, c.id) in m},
+            "lacune": lacune(e),
         } for e in eleves],
     })

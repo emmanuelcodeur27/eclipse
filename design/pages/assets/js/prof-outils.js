@@ -123,7 +123,41 @@ function tableauClasse() {
 };
 
 /* ========================= T4 : RECOMMANDATIONS À TRAITER ========================= */
+/* T4 branché sur le serveur : une recommandation par élève dont le moteur (BKT + graphe des
+   prérequis) a trouvé une lacune, à partir de ses VRAIES réponses. Les recommandations
+   simulées de la maquette ne sont plus affichées. La décision du prof reste enregistrée
+   sur cet appareil (l'envoi au serveur n'est pas encore fait). */
+function recosServeur() {
+  return Serveur.get('/api/classes/').then((r) => {
+    const c = r.ok && r.data[0];
+    if (!c) return null;
+    return Promise.all([Serveur.get('/api/classes/' + c.id + '/maitrises/'), Serveur.get('/api/contenus/?statut=valide')]).then(([m, b]) => {
+      if (!m.ok) return null;
+      const banque = b.ok ? b.data.filter((x) => x.type === 'exercice') : [];
+      const titreDe = (code) => { const x = m.data.competences.find((k) => k.code === code); return x ? x.titre : code; };
+      return m.data.eleves.filter((e) => e.lacune && e.lacune.competence).map((e) => {
+        const code = e.lacune.competence, p = e.maitrise[code], n = (e.nb_reponses || {})[code] || 0;
+        const dep = SIM.dependantsDe(code).map((x) => titreDe(x));
+        const exos = banque.filter((x) => x.competence === code).slice(0, 4)
+          .map((x) => ({ titre: (x.contenu && (x.contenu.question || x.contenu.titre)) || 'Exercice ' + code, origine: x.source === 'ia' ? 'ia' : 'banque', modele: x.modele }));
+        return { id: 'srv-' + e.id + '-' + code, eleve: e.nom, comp: code, statut: 'en_attente', reelle: true, version: 1,
+          urgence: p < 25 ? 'élevée' : p < 40 ? 'moyenne' : 'faible',
+          confiance: e.lacune.confiance >= 0.75 ? 3 : e.lacune.confiance >= 0.5 ? 2 : 1,
+          proposition: 'Donner ' + Math.max(exos.length, 1) + ' exercices sur « ' + titreDe(code) + ' ».',
+          pourquoi: [(e.lacune.facteurs && e.lacune.facteurs.raison) || 'Lacune trouvée par le moteur',
+            'Maîtrise ' + p + ' % après ' + n + ' réponse' + (n > 1 ? 's' : '') + ' (calcul du serveur)'].concat(dep.length ? ['Bloque « ' + dep.join(' », « ') + ' », qui en dépendent'] : []),
+          exercices: exos };
+      });
+    });
+  });
+}
 PROF_PAGES.recommandations = function () {
+  recosServeur().then((l) => {
+    if (l) { SIM.recommandations = l; try { sessionStorage.setItem('sarah_recos', JSON.stringify(l)); } catch (_) {} }
+    afficherRecos();
+  });
+};
+function afficherRecos() {
   const etat = loadEtat();
   db = loadDB();
   // Contestations réelles envoyées par les élèves (E3 / E4) ajoutées à la liste
@@ -294,6 +328,7 @@ PROF_PAGES.groupes = function () {
 /* ========================= T7 : MODIFIER UNE ACTIVITÉ ========================= */
 PROF_PAGES['modifier-activite'] = function () {
   const recoId = param('reco'), groupe = param('groupe');
+  try { const l = JSON.parse(sessionStorage.getItem('sarah_recos') || 'null'); if (l) SIM.recommandations = l; } catch (_) {}
   const r = SIM.recommandations.find((x) => x.id === recoId);
   const code = r ? r.comp : groupe && groupe !== 'OK' ? groupe : 'VE4';
   let exos = r ? r.exercices.slice() : SIM.banque.filter((b) => b.comp === code).map((b) => ({ titre: b.titre, origine: 'banque' }));
