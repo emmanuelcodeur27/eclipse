@@ -78,8 +78,18 @@ function recomputeAll(st) {
   }
   return { s14Pct: s14Pct, s12Pct: s12Pct, s13Pct: s13Pct, mastery: Math.max(subjectAvg, xpPct) };
 }
+/* Aucune voix de synthèse ne parle dioula, swahili ou wolof : dans ces langues, le bouton
+   « Écouter » lit le texte EN FRANÇAIS et le dit à l'élève (jamais de lecture d'un texte
+   africain avec une voix française). Les textes lus viennent du contenu, en français. */
+const AUDIO_EN_FRANCAIS = {
+  dyu: 'A bɛ kalan tubabukan na. Julakan kumakan bɛ na sɔɔni.',
+  sw: 'Inasomwa kwa Kifaransa. Sauti ya Kiswahili inakuja hivi karibuni.',
+  wo: 'Mu ngi koy jàng ci faranse. Baat bu wolof di na ñëw.'
+};
 function speakText(text) {
   if (!('speechSynthesis' in window)) { showToast('Audio indisponible sur cet appareil.'); return; }
+  const l = window.SarahI18n ? window.SarahI18n.langue() : 'fr';
+  if (l !== 'fr') showToast((AUDIO_EN_FRANCAIS[l] ? AUDIO_EN_FRANCAIS[l] + ' ' : '') + '(Lecture en français, l\'audio en ' + (window.SarahI18n.LANGUES[l] || { nom: l }).nom + ' arrive bientôt.)', 5000);
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'fr-FR';
