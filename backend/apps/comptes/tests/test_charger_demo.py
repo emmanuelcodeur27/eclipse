@@ -11,7 +11,7 @@ pytestmark = pytest.mark.django_db
 def test_cree_les_comptes_et_la_classe():
     call_command("charger_demo")
     assert set(Utilisateur.objects.values_list("identifiant", "role")) == {
-        ("prof@dave.demo", "enseignant"), ("admin", "admin"),
+        ("prof@dave.demo", "enseignant"), ("prof2@dave.demo", "enseignant"), ("admin", "admin"),
         ("26C0001", "eleve"), ("26C0002", "eleve"), ("26C0003", "eleve"),
     }
     classe = Classe.objects.get(nom="Seconde C1")
@@ -22,8 +22,8 @@ def test_cree_les_comptes_et_la_classe():
 def test_relancer_ne_cree_pas_de_doublon():
     call_command("charger_demo")
     call_command("charger_demo")
-    assert Utilisateur.objects.count() == 5
-    assert Classe.objects.count() == 1
+    assert Utilisateur.objects.count() == 6
+    assert Classe.objects.count() == 2  # Seconde C1 (prof 1, 3 élèves), Seconde C2 (prof 2)
     assert Inscription.objects.count() == 3
 
 
@@ -58,3 +58,17 @@ def test_eleve_3_s_active_avec_demo03():
     assert r.json()["identifiant"] == "26C0003"
     call_command("charger_demo")  # relancer ne remet pas de code sur un compte déjà activé
     assert Utilisateur.objects.get(identifiant="26C0003").code_activation_hash is None
+
+
+def test_pack_importe_et_prof_affecte_a_sa_classe():
+    from apps.comptes.models import Affectation
+    from apps.contenus.models import Pack
+    call_command("charger_demo")
+    call_command("charger_demo")  # relancer : ni doublon de pack, ni doublon d'affectation
+    assert Pack.objects.filter(matiere="Mathématiques", serie="C").count() == 1
+    assert sorted(Affectation.objects.values_list("enseignant__identifiant", "classe__nom", "date_fin")) == [
+        ("prof2@dave.demo", "Seconde C2", None), ("prof@dave.demo", "Seconde C1", None)]
+    api = APIClient()
+    api.post("/api/auth/staff/", {"identifiant": "prof@dave.demo", "password": "prof123"}, format="json")
+    classes = api.get("/api/classes/").json()
+    assert [(c["nom"], c["effectif"], c["matieres"]) for c in classes] == [("Seconde C1", 3, ["Mathématiques"])]

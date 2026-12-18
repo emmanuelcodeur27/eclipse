@@ -1,0 +1,64 @@
+{
+  "explications": [
+    {
+      "competence": "VE1",
+      "langue": "fr",
+      "statut": "valide",
+      "titre": "Un vecteur, c'est un déplacement",
+      "texte": "Un vecteur décrit un déplacement. Il a trois caractéristiques : une direction (la droite qui le porte), un sens (de quel côté on va) et une longueur. Deux vecteurs sont égaux quand ils ont les trois en commun, même s'ils ne partent pas du même point.",
+      "simple": "Vecteur = direction + sens + longueur. Mêmes trois choses = vecteurs égaux.",
+      "exemple": "Dans le parallélogramme ABCD, le vecteur AB est égal au vecteur DC. Le vecteur BA est l'opposé de AB : même direction, même longueur, sens contraire.",
+      "source": "Programme de mathématiques de seconde, chapitre Vecteurs (banque validée)"
+    },
+    {
+      "competence": "VE2",
+      "langue": "fr",
+      "statut": "valide",
+      "titre": "Additionner des vecteurs : la relation de Chasles",
+      "texte": "Pour additionner deux vecteurs, on les met bout à bout : la fin du premier est le début du second. La relation de Chasles dit que AB + BC = AC : on va de A à B, puis de B à C, c'est comme aller directement de A à C.",
+      "simple": "Bout à bout : AB + BC = AC. La lettre du milieu disparaît.",
+      "exemple": "MN + NP + PQ = MQ. Et AB + BA = AA, le vecteur nul (on revient au départ).",
+      "source": "Programme de mathématiques de seconde, chapitre Vecteurs (banque validée)"
+    },
+    {
+      "competence": "VE3",
+      "langue": "fr",
+      "statut": "valide",
+      "titre": "Multiplier un vecteur par un nombre",
+      "texte": "Multiplier un vecteur u par un nombre k donne un vecteur de même direction. Si k est positif, le sens est le même ; si k est négatif, le sens change. La longueur est multipliée par |k|. En coordonnées, on multiplie chaque coordonnée par k.",
+      "simple": "k × u : même direction. k négatif = sens contraire. On multiplie chaque coordonnée par k.",
+      "exemple": "u = (2 ; −1) donne 3u = (6 ; −3) et −u = (−2 ; 1).",
+      "source": "Programme de mathématiques de seconde, chapitre Vecteurs (banque validée)"
+    },
+    {
+      "competence": "VE4",
+      "langue": "fr",
+      "statut": "valide",
+      "titre": "Les coordonnées d'un vecteur",
+      "texte": "Dans un repère, les coordonnées du vecteur AB s'obtiennent en faisant « arrivée moins départ » : AB = (xB − xA ; yB − yA). Pour additionner deux vecteurs, on additionne leurs coordonnées une à une.",
+      "simple": "Vecteur AB = B moins A, pour x puis pour y.",
+      "exemple": "A(1 ; 2) et B(4 ; 7) : AB = (4 − 1 ; 7 − 2) = (3 ; 5). Attention : A moins B donne le vecteur BA.",
+      "source": "Programme de mathématiques de seconde, chapitre Vecteurs (banque validée)"
+    },
+    {
+      "competence": "VE5",
+      "langue": "fr",
+      "statut": "valide",
+      "titre": "Deux vecteurs colinéaires",
+      "texte": "Deux vecteurs sont colinéaires quand l'un est un multiple de l'autre (v = k × u) : ils ont la même direction. Avec les coordonnées u(x ; y) et v(x′ ; y′), ils sont colinéaires exactement quand x·y′ − y·x′ = 0.",
+      "simple": "Colinéaires = même direction. Test : x·y′ − y·x′ = 0.",
+      "exemple": "u(2 ; 3) et v(4 ; 6) : 2 × 6 − 3 × 4 = 0, donc colinéaires (v = 2u).",
+      "source": "Programme de mathématiques de seconde, chapitre Vecteurs (banque validée)"
+    },
+    {
+      "competence": "VE6",
+      "langue": "fr",
+      "statut": "valide",
+      "titre": "Alignement et parallélisme avec les vecteurs",
+      "texte": "Trois points A, B, C sont alignés quand les vecteurs AB et AC sont colinéaires. Deux droites (AB) et (CD) sont parallèles quand les vecteurs AB et CD sont colinéaires. On calcule donc les coordonnées des vecteurs, puis on fait le test de colinéarité.",
+      "simple": "Alignés ou parallèles ? On calcule les vecteurs, puis x·y′ − y·x′ = 0.",
+      "exemple": "A(1 ; 2), B(3 ; 6), C(4 ; 8) : AB = (2 ; 4), AC = (3 ; 6), et 2 × 6 − 4 × 3 = 0, donc A, B, C sont alignés.",
+      "source": "Programme de mathématiques de seconde, chapitre Vecteurs (banque validée)"
+    }
+  ]
+}

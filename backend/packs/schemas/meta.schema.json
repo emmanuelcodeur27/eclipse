@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pack SARAH : meta.json",
+  "type": "object",
+  "required": [
+    "matiere",
+    "serie",
+    "niveau",
+    "version",
+    "completude",
+    "langues",
+    "source"
+  ],
+  "properties": {
+    "matiere": {
+      "type": "string",
+      "minLength": 1
+    },
+    "serie": {
+      "enum": [
+        "C"
+      ]
+    },
+    "niveau": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "chapitre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "completude": {
+      "enum": [
+        "complet",
+        "reduit",
+        "squelette"
+      ]
+    },
+    "langues": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "fr",
+          "dyu",
+          "sw",
+          "wo"
+        ]
+      },
+      "minItems": 1
+    },
+    "auteurs": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

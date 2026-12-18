@@ -1,0 +1,412 @@
+{
+  "questions": [
+    {
+      "id": "VE1-Q1",
+      "competence": "VE1",
+      "type": "qcm",
+      "difficulte": 1,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "ABCD est un parallélogramme. Quel vecteur est égal au vecteur AB ?",
+      "choix": [
+        "le vecteur BC",
+        "le vecteur CD",
+        "le vecteur DC"
+      ],
+      "reponse": 2,
+      "indice": "Dans ABCD, les côtés [AB] et [DC] sont parallèles et vont dans le même sens.",
+      "explication_erreur": "AB et DC ont même direction, même sens et même longueur : ils sont égaux. CD va dans le sens contraire."
+    },
+    {
+      "id": "VE1-Q2",
+      "competence": "VE1",
+      "type": "qcm",
+      "difficulte": 1,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "Deux vecteurs égaux ont :",
+      "choix": [
+        "même direction seulement",
+        "même direction, même sens et même longueur",
+        "même longueur seulement"
+      ],
+      "reponse": 1,
+      "indice": "Un vecteur, c'est trois informations.",
+      "explication_erreur": "Il faut les trois : direction, sens et longueur."
+    },
+    {
+      "id": "VE1-Q3",
+      "competence": "VE1",
+      "type": "qcm",
+      "difficulte": 1,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "Le vecteur BA est :",
+      "choix": [
+        "le vecteur nul",
+        "égal au vecteur AB",
+        "l'opposé du vecteur AB"
+      ],
+      "reponse": 2,
+      "indice": "On part de B pour aller vers A.",
+      "explication_erreur": "BA a la même direction et la même longueur que AB, mais le sens contraire : c'est son opposé."
+    },
+    {
+      "id": "VE1-Q4",
+      "competence": "VE1",
+      "type": "qcm",
+      "difficulte": 2,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "Si le vecteur AB est égal au vecteur CD, alors le quadrilatère ABDC est :",
+      "choix": [
+        "un parallélogramme",
+        "un triangle",
+        "toujours un carré"
+      ],
+      "reponse": 0,
+      "indice": "Attention à l'ordre des lettres : A, B, D, C.",
+      "explication_erreur": "AB = CD signifie que ABDC est un parallélogramme (il peut être aplati si les points sont alignés)."
+    },
+    {
+      "id": "VE2-Q1",
+      "competence": "VE2",
+      "type": "qcm",
+      "difficulte": 1,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "Relation de Chasles : vecteur AB + vecteur BC =",
+      "choix": [
+        "le vecteur AC",
+        "le vecteur CA",
+        "le vecteur BA"
+      ],
+      "reponse": 0,
+      "indice": "On va de A à B, puis de B à C.",
+      "explication_erreur": "La lettre du milieu (B) « disparaît » : AB + BC = AC."
+    },
+    {
+      "id": "VE2-Q2",
+      "competence": "VE2",
+      "type": "qcm",
+      "difficulte": 1,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "Vecteur AB + vecteur BA =",
+      "choix": [
+        "2 fois le vecteur AB",
+        "le vecteur BA",
+        "le vecteur nul"
+      ],
+      "reponse": 2,
+      "indice": "On va de A à B, puis on revient en A.",
+      "explication_erreur": "AB + BA = AA, c'est le vecteur nul."
+    },
+    {
+      "id": "VE2-Q3",
+      "competence": "VE2",
+      "type": "qcm",
+      "difficulte": 2,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "Vecteur MN + vecteur NP + vecteur PQ =",
+      "choix": [
+        "le vecteur QM",
+        "le vecteur MQ",
+        "le vecteur NQ"
+      ],
+      "reponse": 1,
+      "indice": "Applique Chasles deux fois.",
+      "explication_erreur": "MN + NP = MP, puis MP + PQ = MQ."
+    },
+    {
+      "id": "VE2-Q4",
+      "competence": "VE2",
+      "type": "qcm",
+      "difficulte": 2,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "ABCD est un parallélogramme. Vecteur AB + vecteur AD =",
+      "choix": [
+        "le vecteur DB",
+        "le vecteur BD",
+        "le vecteur AC"
+      ],
+      "reponse": 2,
+      "indice": "Remplace AD par un vecteur égal qui part de B.",
+      "explication_erreur": "AD = BC, donc AB + AD = AB + BC = AC (règle du parallélogramme)."
+    },
+    {
+      "id": "VE3-Q1",
+      "competence": "VE3",
+      "type": "qcm",
+      "difficulte": 1,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "u a pour coordonnées (2 ; −1). Coordonnées de 3u ?",
+      "choix": [
+        "(6 ; −1)",
+        "(5 ; 2)",
+        "(6 ; −3)"
+      ],
+      "reponse": 2,
+      "indice": "On multiplie CHAQUE coordonnée par 3.",
+      "explication_erreur": "3 × 2 = 6 et 3 × (−1) = −3 : 3u = (6 ; −3)."
+    },
+    {
+      "id": "VE3-Q2",
+      "competence": "VE3",
+      "type": "qcm",
+      "difficulte": 1,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "u a pour coordonnées (4 ; 6). Coordonnées de (1/2)u ?",
+      "choix": [
+        "(4,5 ; 6,5)",
+        "(8 ; 12)",
+        "(2 ; 3)"
+      ],
+      "reponse": 2,
+      "indice": "Multiplier par 1/2, c'est diviser par 2.",
+      "explication_erreur": "4 ÷ 2 = 2 et 6 ÷ 2 = 3 : (1/2)u = (2 ; 3). On ne fait pas 4 + 0,5."
+    },
+    {
+      "id": "VE3-Q3",
+      "competence": "VE3",
+      "type": "qcm",
+      "difficulte": 2,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "Le vecteur −2u a :",
+      "choix": [
+        "la même direction que u, le sens contraire et une longueur double",
+        "le même sens que u et une longueur double",
+        "une direction différente de u"
+      ],
+      "reponse": 0,
+      "indice": "Le signe moins change le sens, le 2 change la longueur.",
+      "explication_erreur": "−2u garde la direction de u, change de sens (signe −) et a une longueur 2 fois plus grande."
+    },
+    {
+      "id": "VE3-Q4",
+      "competence": "VE3",
+      "type": "qcm",
+      "difficulte": 1,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "0 × u =",
+      "choix": [
+        "le vecteur −u",
+        "le vecteur u",
+        "le vecteur nul"
+      ],
+      "reponse": 2,
+      "indice": "0 fois une longueur, cela fait…",
+      "explication_erreur": "0 × u est le vecteur nul, quel que soit u."
+    },
+    {
+      "id": "VE4-Q1",
+      "competence": "VE4",
+      "type": "qcm",
+      "difficulte": 1,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "A(1 ; 2) et B(4 ; 7). Coordonnées du vecteur AB ?",
+      "choix": [
+        "(3 ; 5)",
+        "(−3 ; −5)",
+        "(5 ; 9)"
+      ],
+      "reponse": 0,
+      "indice": "Arrivée moins départ : B moins A.",
+      "explication_erreur": "AB = (xB − xA ; yB − yA) = (4 − 1 ; 7 − 2) = (3 ; 5)."
+    },
+    {
+      "id": "VE4-Q2",
+      "competence": "VE4",
+      "type": "qcm",
+      "difficulte": 2,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "A(3 ; 6) et B(1 ; 2). Coordonnées du vecteur AB ?",
+      "choix": [
+        "(−2 ; −4)",
+        "(4 ; 8)",
+        "(2 ; 4)"
+      ],
+      "reponse": 0,
+      "indice": "Toujours B moins A, même si le résultat est négatif.",
+      "explication_erreur": "AB = (1 − 3 ; 2 − 6) = (−2 ; −4). Faire A moins B donne BA, pas AB."
+    },
+    {
+      "id": "VE4-Q3",
+      "competence": "VE4",
+      "type": "qcm",
+      "difficulte": 1,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "u(1 ; 3) et v(2 ; −1). Coordonnées de u + v ?",
+      "choix": [
+        "(2 ; −3)",
+        "(3 ; 2)",
+        "(3 ; 4)"
+      ],
+      "reponse": 1,
+      "indice": "On additionne les abscisses entre elles, puis les ordonnées.",
+      "explication_erreur": "1 + 2 = 3 et 3 + (−1) = 2 : u + v = (3 ; 2)."
+    },
+    {
+      "id": "VE4-Q4",
+      "competence": "VE4",
+      "type": "qcm",
+      "difficulte": 2,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "A(1 ; 1) et le vecteur AB a pour coordonnées (2 ; −3). Coordonnées de B ?",
+      "choix": [
+        "(3 ; −2)",
+        "(−1 ; 4)",
+        "(1 ; −3)"
+      ],
+      "reponse": 0,
+      "indice": "xB − 1 = 2 et yB − 1 = −3.",
+      "explication_erreur": "xB = 1 + 2 = 3 et yB = 1 − 3 = −2 : B(3 ; −2)."
+    },
+    {
+      "id": "VE5-Q1",
+      "competence": "VE5",
+      "type": "qcm",
+      "difficulte": 1,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "u(2 ; 3) et v(4 ; 6) sont-ils colinéaires ?",
+      "choix": [
+        "On ne peut pas savoir",
+        "Non",
+        "Oui, car v = 2u"
+      ],
+      "reponse": 2,
+      "indice": "Compare les coordonnées : 4 = 2 × 2 et 6 = 2 × 3.",
+      "explication_erreur": "v = 2u, donc u et v sont colinéaires."
+    },
+    {
+      "id": "VE5-Q2",
+      "competence": "VE5",
+      "type": "qcm",
+      "difficulte": 2,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "u(1 ; 2) et v(3 ; 5). Que vaut x·y′ − y·x′ ?",
+      "choix": [
+        "−1",
+        "11",
+        "1"
+      ],
+      "reponse": 0,
+      "indice": "x·y′ − y·x′ = 1 × 5 − 2 × 3.",
+      "explication_erreur": "1 × 5 − 2 × 3 = 5 − 6 = −1. Ce n'est pas 0 : u et v ne sont pas colinéaires."
+    },
+    {
+      "id": "VE5-Q3",
+      "competence": "VE5",
+      "type": "qcm",
+      "difficulte": 2,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "u(2 ; −4) et v(−1 ; 2) sont-ils colinéaires ?",
+      "choix": [
+        "Seulement si on change d'unité",
+        "Non",
+        "Oui"
+      ],
+      "reponse": 2,
+      "indice": "Calcule x·y′ − y·x′.",
+      "explication_erreur": "2 × 2 − (−4) × (−1) = 4 − 4 = 0 : ils sont colinéaires (u = −2v)."
+    },
+    {
+      "id": "VE5-Q4",
+      "competence": "VE5",
+      "type": "qcm",
+      "difficulte": 3,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "Pour quelle valeur de k les vecteurs u(3 ; k) et v(6 ; 4) sont-ils colinéaires ?",
+      "choix": [
+        "k = 8",
+        "k = 4",
+        "k = 2"
+      ],
+      "reponse": 2,
+      "indice": "Écris 3 × 4 − k × 6 = 0.",
+      "explication_erreur": "12 − 6k = 0, donc k = 2. Vérification : v = 2u = (6 ; 4)."
+    },
+    {
+      "id": "VE6-Q1",
+      "competence": "VE6",
+      "type": "qcm",
+      "difficulte": 2,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "A(1 ; 2), B(3 ; 6) et C(4 ; 8). Les points A, B et C sont-ils alignés ?",
+      "choix": [
+        "Oui, car AB et AC sont colinéaires",
+        "Seulement si A est le milieu de [BC]",
+        "Non"
+      ],
+      "reponse": 0,
+      "indice": "Calcule AB et AC, puis teste leur colinéarité.",
+      "explication_erreur": "AB = (2 ; 4) et AC = (3 ; 6) ; 2 × 6 − 4 × 3 = 0 : ils sont colinéaires, donc A, B, C sont alignés."
+    },
+    {
+      "id": "VE6-Q2",
+      "competence": "VE6",
+      "type": "qcm",
+      "difficulte": 2,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "A(0 ; 0), B(2 ; 1) et C(4 ; 3). Les points A, B et C sont-ils alignés ?",
+      "choix": [
+        "On ne peut pas savoir",
+        "Non, car AB et AC ne sont pas colinéaires",
+        "Oui"
+      ],
+      "reponse": 1,
+      "indice": "Calcule AB et AC, puis x·y′ − y·x′.",
+      "explication_erreur": "AB = (2 ; 1) et AC = (4 ; 3) ; 2 × 3 − 1 × 4 = 2 ≠ 0 : les points ne sont pas alignés."
+    },
+    {
+      "id": "VE6-Q3",
+      "competence": "VE6",
+      "type": "qcm",
+      "difficulte": 1,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "Les droites (AB) et (CD) sont parallèles si :",
+      "choix": [
+        "les vecteurs AB et CD sont colinéaires",
+        "A, B et C sont alignés",
+        "AB et CD ont la même longueur"
+      ],
+      "reponse": 0,
+      "indice": "Le parallélisme, c'est une question de direction.",
+      "explication_erreur": "Deux droites sont parallèles quand leurs vecteurs directeurs sont colinéaires."
+    },
+    {
+      "id": "VE6-Q4",
+      "competence": "VE6",
+      "type": "qcm",
+      "difficulte": 3,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "question": "A(1 ; 1), B(3 ; 2), C(0 ; 4) et D(4 ; 6). Les droites (AB) et (CD) sont-elles parallèles ?",
+      "choix": [
+        "Seulement si ABCD est un carré",
+        "Non",
+        "Oui, car CD = 2 AB"
+      ],
+      "reponse": 2,
+      "indice": "Calcule AB et CD.",
+      "explication_erreur": "AB = (2 ; 1) et CD = (4 ; 2) = 2 AB : ils sont colinéaires, donc (AB) // (CD)."
+    }
+  ]
+}

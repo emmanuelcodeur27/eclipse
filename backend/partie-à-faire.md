@@ -71,28 +71,28 @@ simule jamais une fonction qui ne marche pas (cahier, section 11).
 scénario 1 (établissement isolé, ordinateurs partagés).
 
 ### P1
-- [ ] **Authentification** (`apps/comptes/`), pages PC2 et PC3 :
+- [x] **Authentification** (`apps/comptes/`), pages PC2 et PC3 :
   - `POST /api/auth/eleve/` (matricule + mot de passe) ;
   - `POST /api/auth/staff/` (e-mail + mot de passe, enseignant ou admin) ;
   - `POST /api/auth/activer/` (code d'activation de classe → compte élève) ;
   - `POST /api/auth/deconnexion/`, `GET /api/moi/` (rôle, `langue_ui`, niveau de lecture).
-- [ ] `GET /api/classes/` : classes de l'enseignant connecté (via `Affectation` en cours).
-- [ ] `GET/POST /api/admin/comptes/` (A2) : créer un prof, importer des élèves,
+- [x] `GET /api/classes/` : classes de l'enseignant connecté (via `Affectation` en cours).
+- [x] `GET/POST /api/admin/comptes/` (A2) : créer un prof, importer des élèves,
       générer les codes d'activation.
-- [ ] Commande `python manage.py charger_demo` : prof, classe Seconde C1,
+- [x] Commande `python manage.py charger_demo` : prof, classe Seconde C1,
       3 élèves, admin (mêmes comptes que la maquette, données simulées).
-- [ ] **Intégration du frontend** : copier `design/pages/` en `templates/`
+- [x] **Intégration du frontend** : copier `design/pages/` en `templates/`
       (un gabarit de base par acteur) et `design/pages/assets/` en `static/`,
       puis remplacer `localStorage` par les appels à l'API, page par page,
       avec chaque responsable.
 
 ### P2
-- [ ] `GET/PUT /api/admin/parametres/` (A1) avec vérification du type
+- [x] `GET/PUT /api/admin/parametres/` (A1) avec vérification du type
       (`ParametreSysteme.clean()` est déjà écrit).
-- [ ] `POST /api/admin/sauvegarde/` et restauration (export PostgreSQL + export JSON).
+- [x] `POST /api/admin/sauvegarde/` (export PostgreSQL + export JSON). La restauration est reportée après le MVP (décision du 18/12).
 - [ ] Langues : fichiers `.po` (fr, dyu, sw, wo) à partir de `design/pages/assets/js/i18n.js`.
       Dioula, kiswahili et wolof restent marqués « non validés ».
-- [ ] Tests : connexion par rôle, refus 403 entre rôles.
+- [x] Tests : connexion par rôle, refus 403 entre rôles.
 
 ---
 
@@ -103,25 +103,36 @@ incertitude), section 04 (corpus validé), scénario 3 (langue africaine).
 C'est le cœur scientifique : critère « Adaptation pédagogique » (15 points).
 
 ### P1
-- [ ] **Un pack réel** : `packs/serie_C/mathematiques/` avec `meta.json`,
+- [x] **Un pack réel** : `packs/serie_C/mathematiques/` avec `meta.json`,
       `competences.json` (graphe des prérequis), `questions.json`,
       `explications.json` (français + langue africaine), `glossaire.json`.
-- [ ] Commande `python manage.py importer_packs` (`contenus/management/commands/`) :
+- [x] Commande `python manage.py importer_packs` (`contenus/management/commands/`) :
       validation `jsonschema`, refus d'un graphe avec cycle, import dans PostgreSQL.
-- [ ] `apps/moteur/maitrise.py` : `maj_maitrise()` (Bayesian Knowledge Tracing,
+- [x] `apps/moteur/maitrise.py` : `maj_maitrise()` (Bayesian Knowledge Tracing,
       avec `p_slip` et `p_guess` ; ceux d'un `CorrectifEquite` actif sont prioritaires).
-- [ ] `apps/moteur/lacune.py` : `trouver_lacune()` (compétence non maîtrisée la
+- [x] `apps/moteur/lacune.py` : `trouver_lacune()` (compétence non maîtrisée la
       plus en amont, avec `confiance` et `facteurs` : données utilisées,
       incertitude), et `verifier_graphe()` avec `networkx`.
-- [ ] Tests du moteur avec des entrées et sorties fixées. Ce sont les MÊMES
+- [x] Tests du moteur avec des entrées et sorties fixées. Ce sont les MÊMES
       cas que la copie JavaScript de la PWA (section 9.5 du modèle de données).
-- [ ] `GET /api/packs/?serie=` (E1) : seulement la série de l'élève.
+- [x] `GET /api/packs/?serie=` (E1) : seulement la série de l'élève.
 
 ### P2
-- [ ] `GET /api/explication/<competence>/?langue=` (E5) : contenu **validé** seulement.
-- [ ] `GET /api/contenus/?statut=` et `POST /api/contenus/<id>/decision/` (T8, T9) :
+- [x] `GET /api/explication/<competence>/?langue=` (E5) : contenu **validé** seulement.
+- [x] `GET /api/contenus/?statut=` et `POST /api/contenus/<id>/decision/` (T8, T9) :
       validation ou rejet par l'enseignant, avec version (409).
-- [ ] `GET /api/admin/packs/` (A3) : complétude, « En préparation » si squelette.
+- [x] `GET /api/admin/packs/` (A3) : complétude, « En préparation » si squelette.
+
+**Fait le 18/12** (branche `back-raphael`) : pack Mathématiques série C, chapitre
+**Vecteurs** (6 compétences VE1 à VE6, 24 QCM, explications en français ; pas de
+traduction inventée : le français est affiché tant qu'un locuteur n'a pas validé).
+Cas partagés avec la copie JavaScript : `apps/moteur/tests/cas_moteur.json`.
+Relecture par l'enseignant (T8, T9) : `GET /api/contenus/?statut=a_verifier|valide|rejete`
+et `POST /api/contenus/<id>/decision/` (version lue obligatoire, 409 sinon ; décision notée
+dans le journal d'audit). Un prof ne relit que les packs qu'il enseigne. En attendant la
+génération par l'IA (JD), `charger_demo` crée 2 contenus « IA » de démonstration marqués
+`simule` : un exercice juste et une explication fausse (« A moins B »).
+**Toute la partie de Raphaël est faite.**
 
 **Dépendances :** Sarah appelle `maj_maitrise()` et `trouver_lacune()`.
 Fixer leur signature en premier (elle est déjà écrite dans les fichiers) et

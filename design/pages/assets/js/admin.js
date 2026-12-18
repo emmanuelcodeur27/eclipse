@@ -238,7 +238,7 @@ ADMIN_PAGES.comptes = function () {
       title: 'Importer une liste d\'élèves', wide: true,
       body: '<select id="impClasse" class="inp">' + optionsClasses() + '</select>' +
         '<p class="text-xs text-slate-300">Une ligne par élève : <code>Nom ; Matricule</code> (80 au maximum). Chaque élève reçoit un code d\'activation à imprimer.</p>' +
-        '<textarea id="impTexte" class="inp" rows="6" placeholder="Élève simulé 01 ; 26A0001&#10;Élève simulé 02 ; 26A0002"></textarea>' +
+        '<textarea id="impTexte" class="inp" rows="6" placeholder="Élève simulé 01 ; 26C0101&#10;Élève simulé 02 ; 26C0102"></textarea>' +
         '<div id="impApercu" class="text-xs space-y-1"></div>',
       confirmLabel: 'Vérifier la liste',
       onConfirm: (b) => {
@@ -276,31 +276,57 @@ ADMIN_PAGES.comptes = function () {
 
 /* ========================= A3 : PACKS DE MATIÈRE ========================= */
 ADMIN_PAGES.packs = function () {
-  const comp = { complet: ['Complet', 'tag-banque'], reduit: ['Réduit', 'tag-retard'], squelette: ['Squelette (en préparation)', 'tag-contest'] };
-  $('#packsListe').innerHTML = SIM.series.map((s) =>
-    '<div class="card p-4 space-y-2"><div class="sec-title">Série ' + s + '</div>' + SIM.packsDeSerie(s).map((p) =>
-      '<div class="card-in p-3 flex flex-wrap justify-between items-center gap-2"><div><div class="text-sm font-bold">' + p.icone + ' ' + esc(p.matiere) + ' <span class="tag ' + comp[p.completude][1] + '">' + comp[p.completude][0] + '</span></div>' +
-      '<div class="text-[11px] text-slate-300">v' + p.version + ' • ' + p.competences + ' compétences • ' + p.exercices + ' exercices • ' + p.taille + '</div></div>' +
-      '<div class="flex gap-2">' + (p.dispo ? '<button type="button" class="btn-grad sm" data-maj="' + p.id + '">Mettre à jour (v' + p.dispo + ')</button>' : '<span class="text-[11px] text-emerald-300">À jour</span>') +
-      '<button type="button" class="btn-outline sm" data-verif="' + p.id + '">Vérifier</button></div></div>').join('') + '</div>').join('');
-  $$('[data-maj]').forEach((b) => b.addEventListener('click', () => {
-    const p = SIM.packs.find((x) => x.id === b.dataset.maj);
-    openModal({ title: 'Mettre à jour ' + p.matiere + ' (série ' + p.serie + ')', body: '<p class="text-sm">v' + p.version + ' → v' + p.dispo + '. Les progrès des élèves sont conservés : seules les compétences modifiées sont recalculées. Les appareils recevront le pack à leur prochaine synchronisation.</p>',
-      confirmLabel: 'Installer', onConfirm: () => { p.version = p.dispo; p.dispo = null; ADMIN_PAGES.packs(); showToast('Pack mis à jour.'); } });
-  }));
-  $$('[data-verif]').forEach((b) => b.addEventListener('click', () => {
-    const p = SIM.packs.find((x) => x.id === b.dataset.verif);
-    const ok = (t, v) => '<div class="flex justify-between text-xs py-1"><span>' + t + '</span><span class="' + (v ? 'text-emerald-300' : 'text-amber-300') + '">' + (v ? '✓ OK' : '⚠ à faire') + '</span></div>';
-    openModal({ title: 'Vérification du pack ' + p.id, hideConfirm: true, cancelLabel: 'Fermer',
-      body: ok('Fichier conforme au schéma JSON', true) + ok('Graphe sans cycle (prérequis)', p.completude !== 'squelette') + ok('Chaque compétence a au moins 3 exercices', p.completude === 'complet') +
-        ok('Explication dans la langue africaine relue par un locuteur', false) + ok('Sources renseignées pour chaque explication', p.completude === 'complet') });
-  }));
-  // Graphe du pack Mathématiques (même dessin que T10)
+  /* Packs réels du serveur (GET /api/admin/packs/, partie de Raphaël). */
+  const comp = { complet: 'tag-banque', reduit: 'tag-retard', squelette: 'tag-contest' };
   const W = 160, H = 50;
-  $('#packGraphe').innerHTML = '<svg viewBox="0 0 660 190" class="graph-svg"><defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C8BD6"/></marker></defs>' +
-    SIM.prerequis.map(([c, p]) => { const a = SIM.comp(p), b = SIM.comp(c); return '<line x1="' + (a.x + W) + '" y1="' + (a.y + H / 2) + '" x2="' + b.x + '" y2="' + (b.y + H / 2) + '" stroke="#7C8BD6" stroke-width="2" marker-end="url(#fa)"/>'; }).join('') +
-    SIM.competences.map((c) => '<g><rect x="' + c.x + '" y="' + c.y + '" width="' + W + '" height="' + H + '" rx="12" fill="rgba(40,55,130,.5)" stroke="#7C8BD6"/><text x="' + (c.x + 10) + '" y="' + (c.y + 22) + '" fill="#fff" font-size="12" font-weight="700">' + c.code + '</text>' +
-      '<text x="' + (c.x + 10) + '" y="' + (c.y + 38) + '" fill="#cbd5f5" font-size="10">' + esc(c.titre.slice(0, 26)) + '</text></g>').join('') + '</svg>';
+  /* Position des compétences : celle du design si elle existe (SIM.comp), sinon par
+     profondeur dans le graphe (une colonne par niveau de prérequis). */
+  function positions(comps) {
+    const prof = {};
+    const calc = (c) => { if (prof[c.code] === undefined) { prof[c.code] = 0; prof[c.code] = Math.max(0, ...c.prerequis.map((p) => calc(comps.find((x) => x.code === p)) + 1)); } return prof[c.code]; };
+    comps.forEach(calc);
+    const ligne = {};
+    const pos = {};
+    comps.forEach((c) => {
+      const s = typeof SIM !== 'undefined' && SIM.comp(c.code);
+      if (s) { pos[c.code] = { x: s.x, y: s.y }; return; }
+      const col = prof[c.code]; ligne[col] = (ligne[col] || 0) + 1;
+      pos[c.code] = { x: 10 + col * 220, y: 5 + (ligne[col] - 1) * 70 };
+    });
+    return pos;
+  }
+  function dessiner(p) {
+    if (!p || !p.competences.length) { $('#packGraphe').innerHTML = '<p class="text-xs text-slate-400 p-2">Aucune compétence dans ce pack.</p>'; return; }
+    const pos = positions(p.competences);
+    const larg = Math.max(...Object.values(pos).map((q) => q.x)) + W + 10, haut = Math.max(...Object.values(pos).map((q) => q.y)) + H + 10;
+    $('#packGrapheTitre').textContent = 'Graphe des compétences : ' + p.matiere + ' (série ' + p.serie + ', v' + p.version + ')';
+    $('#packGraphe').innerHTML = '<svg viewBox="0 0 ' + larg + ' ' + haut + '" class="graph-svg"><defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C8BD6"/></marker></defs>' +
+      p.competences.map((c) => c.prerequis.map((pr) => { const a = pos[pr], b = pos[c.code]; return '<line x1="' + (a.x + W) + '" y1="' + (a.y + H / 2) + '" x2="' + b.x + '" y2="' + (b.y + H / 2) + '" stroke="#7C8BD6" stroke-width="2" marker-end="url(#fa)"/>'; }).join('')).join('') +
+      p.competences.map((c) => { const q = pos[c.code]; return '<g><rect x="' + q.x + '" y="' + q.y + '" width="' + W + '" height="' + H + '" rx="12" fill="rgba(40,55,130,.5)" stroke="#7C8BD6"/><text x="' + (q.x + 10) + '" y="' + (q.y + 22) + '" fill="#fff" font-size="12" font-weight="700">' + esc(c.code) + '</text>' +
+        '<text x="' + (q.x + 10) + '" y="' + (q.y + 38) + '" fill="#cbd5f5" font-size="10">' + esc(c.titre.length > 27 ? c.titre.slice(0, 26) + '…' : c.titre) + '</text></g>'; }).join('') + '</svg>';
+  }
+  Serveur.get('/api/admin/packs/').then((r) => {
+    if (!r.ok) { $('#packsListe').innerHTML = '<p class="text-sm text-rose-300">' + esc(Serveur.erreur(r, 'Packs indisponibles.')) + '</p>'; return; }
+    const packs = r.data;
+    if (!packs.length) { $('#packsListe').innerHTML = '<p class="text-sm text-slate-300">Aucun pack installé. Lancez : <code>python manage.py importer_packs --valide-par &lt;enseignant&gt;</code></p>'; dessiner(null); return; }
+    const series = [...new Set(packs.map((p) => p.serie))];
+    $('#packsListe').innerHTML = series.map((s) =>
+      '<div class="card p-4 space-y-2"><div class="sec-title">Série ' + esc(s) + '</div>' + packs.filter((p) => p.serie === s).map((p) =>
+        '<div class="card-in p-3 flex flex-wrap justify-between items-center gap-2"><div><div class="text-sm font-bold">' + esc(p.matiere) + ' <span class="tag ' + comp[p.completude] + '">' + esc(p.completude_libelle) + '</span></div>' +
+        '<div class="text-[11px] text-slate-300">v' + esc(p.version) + ' • ' + p.nb_competences + ' compétences • ' + p.nb_exercices + ' exercices validés • langues : ' + esc(p.langues.join(', ')) + '</div></div>' +
+        '<div class="flex gap-2"><button type="button" class="btn-outline sm" data-graphe="' + p.id + '">Graphe</button><button type="button" class="btn-outline sm" data-verif="' + p.id + '">Vérifier</button></div></div>').join('') + '</div>').join('');
+    $$('[data-graphe]').forEach((b) => b.addEventListener('click', () => dessiner(packs.find((p) => p.id === b.dataset.graphe))));
+    $$('[data-verif]').forEach((b) => b.addEventListener('click', () => {
+      const p = packs.find((x) => x.id === b.dataset.verif);
+      const ok = (t, v, note) => '<div class="flex justify-between text-xs py-1"><span>' + t + '</span><span class="' + (v ? 'text-emerald-300' : 'text-amber-300') + '">' + (v ? '✓ OK' : '⚠ ' + (note || 'à faire')) + '</span></div>';
+      openModal({ title: 'Vérification : ' + p.matiere + ' série ' + p.serie + ' v' + p.version, hideConfirm: true, cancelLabel: 'Fermer',
+        body: ok('Fichiers conformes aux schémas JSON (vérifié à l\'import)', true) + ok('Graphe sans cycle (vérifié à l\'import)', true) +
+          ok('Au moins 3 exercices par compétence', p.nb_competences > 0 && p.nb_exercices >= 3 * p.nb_competences) +
+          ok('Explications en langue africaine relues par un locuteur', p.langues.some((l) => l !== 'fr'), 'non : le français est affiché') +
+          '<p class="text-[11px] text-slate-400 mt-2">Mise à jour : déposer la nouvelle version dans packs/ puis relancer importer_packs (les progrès des élèves sont conservés).</p>' });
+    }));
+    dessiner(packs.find((p) => p.completude !== 'squelette' && p.nb_competences) || packs[0]);
+  });
 };
 
 /* ========================= R1 : RÉSULTATS ET COÛTS ========================= */
@@ -347,7 +373,7 @@ ADMIN_PAGES.resultats = function () {
 /* ========================= R2 : ÉQUITÉ ========================= */
 ADMIN_PAGES.equite = function () {
   const e = SIM.equite;
-  const DIM = { serie: 'Série', langue: 'Langue choisie', lecture: 'Niveau de lecture', equipement: 'Équipement' };
+  const DIM = { langue: 'Langue choisie', lecture: 'Niveau de lecture', equipement: 'Équipement' };
   const IND = [['progression', 'Progression (pts)', false], ['validees', 'Recommandations validées (%)', false], ['refus', 'Recommandations refusées (%)', true], ['pasCompris', '« Je n\'ai pas compris » (%)', true]];
   let dim = 'langue';
   $('#eqDims').innerHTML = Object.keys(DIM).map((k) => '<button type="button" class="pill' + (k === dim ? ' active' : '') + '" data-dim="' + k + '">' + DIM[k] + '</button>').join('');

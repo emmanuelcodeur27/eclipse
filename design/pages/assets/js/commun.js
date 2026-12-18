@@ -326,15 +326,14 @@ function modalConfirm() {
 
 /* Fenêtre de conflit (spec section 10) : deux versions côte à côte. */
 function openConflict(o) {
-  // o = { objet, mine: {label, lignes[]}, theirs: {label, lignes[]}, onChoice(choix) }
+  // o = { objet, mine: {label, lignes[]}, theirs: {label, lignes[]}, choix?: [{v, l}], onChoice(choix) }
   const col = (v) => '<div class="conflict-col"><h4>' + esc(v.label) + '</h4>' + v.lignes.map((l) => '<div>' + esc(l) + '</div>').join('') + '</div>';
   openModal({
     title: 'Deux versions de ' + o.objet + ' existent',
     body: '<p class="muted" style="font-size:.78rem">Une autre personne ou un autre appareil a modifié cet élément pendant que vous travailliez (réponse 409 du serveur). Rien n\'est perdu : choisissez.</p>' +
       '<div class="conflict-cols">' + col(o.mine) + col(o.theirs) + '</div>' +
-      '<label class="radio-row"><input type="radio" name="cf" value="mienne" checked> Garder ma version</label>' +
-      '<label class="radio-row"><input type="radio" name="cf" value="sienne"> Garder l\'autre version</label>' +
-      '<label class="radio-row"><input type="radio" name="cf" value="fusion"> Fusionner à la main</label>',
+      (o.choix || [{ v: 'mienne', l: 'Garder ma version' }, { v: 'sienne', l: 'Garder l\'autre version' }, { v: 'fusion', l: 'Fusionner à la main' }])
+        .map((c, i) => '<label class="radio-row"><input type="radio" name="cf" value="' + c.v + '"' + (i === 0 ? ' checked' : '') + '> ' + esc(c.l) + '</label>').join(''),
     confirmLabel: 'Appliquer',
     onConfirm: (b) => { const v = $('input[name="cf"]:checked', b).value; if (o.onChoice) o.onChoice(v); }
   });

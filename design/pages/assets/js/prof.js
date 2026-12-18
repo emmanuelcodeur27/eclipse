@@ -408,7 +408,7 @@ function newClassModal() {
   openModal({
     title: 'Nouvelle classe',
     body: '<label class="block text-xs font-semibold text-slate-200">Nom de la classe</label><input id="className" class="inp" placeholder="Ex : Seconde C1" maxlength="40" />' +
-      '<label class="block text-xs font-semibold text-slate-200">Série</label><select id="classSerie" class="inp"><option value="A">Série A</option><option value="C">Série C</option></select>',
+      '<label class="block text-xs font-semibold text-slate-200">Série</label><select id="classSerie" class="inp"><option value="C">Série C</option></select>',
     confirmLabel: 'Créer',
     onConfirm: (body) => {
       const name = $('#className', body).value.trim();
@@ -518,7 +518,7 @@ function sendSubject() {
   if (!classId) { showToast("Créez d'abord une classe."); return; }
   if (SARAH_SIMULATION) { // simulation : champs vides remplis automatiquement
     if (!$('#subjectTitle').value.trim()) $('#subjectTitle').value = TYPES[state.subjectType].label + ' (démo)';
-    if (!$('#subjectCompetence').value.trim()) $('#subjectCompetence').value = 'Fractions';
+    if (!$('#subjectCompetence').value.trim()) $('#subjectCompetence').value = 'Coordonnées d\'un vecteur';
   }
   const title = $('#subjectTitle').value.trim();
   const comp = $('#subjectCompetence').value.trim();

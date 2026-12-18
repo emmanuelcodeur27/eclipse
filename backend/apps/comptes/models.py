@@ -8,7 +8,7 @@ from django.db.models import Q
 
 from apps.communs.models import ModeleUUID
 
-SERIES = [("A", "Série A"), ("C", "Série C"), ("D", "Série D")]
+SERIES = [("C", "Série C")]  # le projet ne couvre que la seconde C (décision d'équipe du 18/12)
 
 
 class GestionnaireUtilisateur(BaseUserManager):

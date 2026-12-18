@@ -41,7 +41,7 @@ function grapheSVG(selected) {
       '<text x="' + (c.x + 10) + '" y="' + (c.y + 22) + '" fill="#fff" font-size="12" font-weight="700">' + c.code + ' • ' + m + '%</text>' +
       '<text x="' + (c.x + 10) + '" y="' + (c.y + 40) + '" fill="#cbd5f5" font-size="10">' + esc(c.titre.length > 26 ? c.titre.slice(0, 25) + '…' : c.titre) + '</text></g>';
   }).join('');
-  return '<svg viewBox="0 0 660 200" class="graph-svg" role="img" aria-label="Graphe des compétences et prérequis">' +
+  return '<svg viewBox="0 0 ' + SIM.graphe.largeur + ' ' + SIM.graphe.hauteur + '" class="graph-svg" role="img" aria-label="Graphe des compétences et prérequis">' +
     '<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C8BD6"/></marker></defs>' + edges + nodes + '</svg>';
 }
 function openGraphe(selected) {
@@ -112,7 +112,7 @@ PROF_PAGES.recommandations = function () {
   db = loadDB();
   // Contestations réelles envoyées par les élèves (E3 / E4) ajoutées à la liste
   const contest = db.contestations.filter((c) => c.statut === 'ouverte').map((c) => ({
-    id: c.id, eleve: c.eleve, comp: 'FR1', statut: 'contestation', urgence: 'moyenne', confiance: 1, version: c.version || 1, motifContestation: c.motif, reelle: true,
+    id: c.id, eleve: c.eleve, comp: 'VE4', statut: 'contestation', urgence: 'moyenne', confiance: 1, version: c.version || 1, motifContestation: c.motif, reelle: true,
     proposition: 'L\'élève conteste : ' + c.cible, pourquoi: ['Contestation envoyée depuis l\'appareil de l\'élève'], exercices: []
   }));
   const liste = SIM.recommandations.concat(contest);
@@ -278,7 +278,7 @@ PROF_PAGES.groupes = function () {
 PROF_PAGES['modifier-activite'] = function () {
   const recoId = param('reco'), groupe = param('groupe');
   const r = SIM.recommandations.find((x) => x.id === recoId);
-  const code = r ? r.comp : groupe && groupe !== 'OK' ? groupe : 'FR1';
+  const code = r ? r.comp : groupe && groupe !== 'OK' ? groupe : 'VE4';
   let exos = r ? r.exercices.slice() : SIM.banque.filter((b) => b.comp === code).map((b) => ({ titre: b.titre, origine: 'banque' }));
   $('#actCible').textContent = (r ? r.eleve + ' • ' : groupe ? 'Groupe • ' : '') + SIM.comp(code).titre;
   $('#actConsigne').value = r ? r.proposition : 'Faire les exercices dans l\'ordre, sans calculatrice.';
@@ -305,51 +305,109 @@ PROF_PAGES['modifier-activite'] = function () {
 };
 
 /* ========================= T8 : CONTENUS À VÉRIFIER ========================= */
+/* Branché sur GET /api/contenus/ et POST /api/contenus/<id>/decision/ (partie de Raphaël).
+   Seuls les packs que le prof enseigne. Chaque décision porte la version lue : si un autre
+   enseignant a décidé entre-temps, le serveur répond 409 et rien n'est écrasé. */
+function affirmationsDe(c) {
+  if (c.contenu.affirmations) return c.contenu.affirmations;
+  if (c.type === 'exercice') return [{ texte: c.contenu.question + ' Réponse attendue : ' + ((c.reponse_attendue || {}).texte || '?') + '.', source: null }];
+  return [{ texte: c.contenu.texte || c.contenu.definition || '', source: null }];
+}
 PROF_PAGES['contenus-a-verifier'] = function () {
-  const etat = loadEtat();
-  let actif = SIM.contenusAVerifier[0].id;
+  let liste = [], actif = null;
+  const decisions = {}; // décisions prises pendant cette visite (id -> fiche renvoyée par le serveur)
+  const sansSource = (c) => affirmationsDe(c).some((a) => !a.source && !a.neutre && !a.terme);
+  function charger() {
+    Serveur.get('/api/contenus/').then((r) => {
+      if (!r.ok) { $('#cavListe').innerHTML = '<p class="text-sm text-rose-300">' + esc(Serveur.erreur(r, 'Contenus indisponibles.')) + '</p>'; $('#cavDetail').innerHTML = ''; return; }
+      liste = r.data.concat(liste.filter((c) => decisions[c.id] && !r.data.some((x) => x.id === c.id)));
+      if (!liste.some((c) => c.id === actif)) actif = liste.length ? liste[0].id : null;
+      render();
+    });
+  }
+  function decider(c, decision, motif) {
+    return Serveur.post('/api/contenus/' + c.id + '/decision/', { decision: decision, version: c.version, motif: motif || '' }).then((r) => {
+      if (r.status === 409) { closeModal(); setTimeout(() => conflit(c, decision, motif, r.data), 250); return; }
+      if (!r.ok) { showToast(Serveur.erreur(r, 'Décision non enregistrée.')); return; }
+      closeModal();
+      decisions[c.id] = r.data; Object.assign(c, { version: r.data.version, statut: r.data.statut });
+      showToast(decision === 'valider' ? 'Contenu validé : il entre dans la banque (T9).' : 'Contenu rejeté. Il ne sera jamais montré aux élèves.');
+      render();
+    });
+  }
+  /* Fenêtre de conflit (spécification : « Hors ligne et synchronisation ») : un autre
+     enseignant a décidé entre-temps. On montre les deux décisions ; rien n'est écrasé
+     sans un choix explicite. */
+  function conflit(c, decision, motif, d) {
+    const mot = (x) => x === 'valider' ? 'Valider' : 'Rejeter';
+    const autre = d.derniere_decision || {};
+    const quand = autre.date ? new Date(autre.date).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '?';
+    openConflict({
+      objet: 'cette décision',
+      mine: { label: 'Ma décision (basée sur la version ' + d.version_client + ')', lignes: [mot(decision), motif ? 'Motif : ' + motif : 'Sans motif', 'Par : vous'] },
+      theirs: { label: 'Décision enregistrée (version ' + d.version_serveur + ')', lignes: [autre.decision ? mot(autre.decision) : 'Statut : ' + d.actuel.statut, autre.motif ? 'Motif : ' + autre.motif : 'Sans motif', 'Par : ' + (autre.par || 'un autre enseignant'), 'Le : ' + quand] },
+      choix: [{ v: 'sienne', l: 'Garder la décision enregistrée' }, { v: 'mienne', l: 'Appliquer ma décision quand même (version ' + d.version_serveur + ')' }],
+      onChoice: (v) => {
+        if (v === 'mienne') { c.version = d.version_serveur; decider(c, decision, motif); }
+        else { showToast('Décision de ' + (autre.par || 'l\'autre enseignant') + ' gardée. Rien n\'a été modifié.'); charger(); }
+      }
+    });
+  }
   function render() {
-    $('#cavListe').innerHTML = SIM.contenusAVerifier.map((c) => {
-      const d = etat.contenus[c.id];
-      return '<button type="button" data-cav="' + c.id + '" class="list-item card-in w-full text-left p-3 ' + (c.id === actif ? 'active' : '') + '"><div class="flex justify-between gap-2"><span class="text-sm font-bold">' + esc(c.type) + ' • ' + c.comp + '</span>' +
-        '<span class="text-[11px] ' + (c.priorite === 'sans source' ? 'text-rose-300' : 'text-slate-300') + '">' + esc(d ? d.decision : c.priorite) + '</span></div><div class="text-[11px] text-slate-400">' + ORIGINE_TAG.ia + ' ' + esc(c.modele) + '</div></button>';
+    if (!liste.length) {
+      $('#cavListe').innerHTML = '<div class="card-in p-3 text-sm text-slate-300">Aucun contenu à vérifier.</div>';
+      $('#cavDetail').innerHTML = '<p class="text-sm text-slate-300">Rien à relire pour vos classes : tout ce que l\'IA a proposé a été traité.</p>';
+      return;
+    }
+    $('#cavListe').innerHTML = liste.map((c) => {
+      const d = decisions[c.id], prio = sansSource(c) ? 'sans source' : 'nouveau';
+      return '<button type="button" data-cav="' + c.id + '" class="list-item card-in w-full text-left p-3 ' + (c.id === actif ? 'active' : '') + '"><div class="flex justify-between gap-2"><span class="text-sm font-bold">' + esc(c.type) + ' • ' + esc(c.competence) + '</span>' +
+        '<span class="text-[11px] ' + (d ? 'text-emerald-300' : prio === 'sans source' ? 'text-rose-300' : 'text-slate-300') + '">' + esc(d ? (d.statut === 'valide' ? 'validé' : 'rejeté') : prio) + '</span></div><div class="text-[11px] text-slate-400">' + (c.source === 'ia' ? ORIGINE_TAG.ia + ' ' + esc(c.modele || '') : 'Rédigé par un enseignant') + '</div></button>';
     }).join('');
     $$('[data-cav]').forEach((b) => b.addEventListener('click', () => { actif = b.dataset.cav; render(); }));
-    const c = SIM.contenusAVerifier.find((x) => x.id === actif);
-    const d = etat.contenus[c.id];
+    const c = liste.find((x) => x.id === actif), d = decisions[c.id];
     $('#cavDetail').innerHTML =
-      '<div class="flex flex-wrap justify-between gap-2"><div><div class="text-xs text-tealbrand-400 font-semibold uppercase">' + esc(c.type) + ' • ' + esc(SIM.comp(c.comp).titre) + '</div>' +
-      '<div class="text-xs text-slate-300">Modèle : ' + esc(c.modele) + ' ' + ORIGINE_TAG.ia + '</div></div><span class="tag tag-simule">Simulé</span></div>' +
+      '<div class="flex flex-wrap justify-between gap-2"><div><div class="text-xs text-tealbrand-400 font-semibold uppercase">' + esc(c.type) + ' • ' + esc(c.titre_competence || '') + '</div>' +
+      '<div class="text-xs text-slate-300">' + (c.source === 'ia' ? 'Modèle : ' + esc(c.modele || '?') + ' ' + ORIGINE_TAG.ia : 'Rédigé par un enseignant') + ' • version ' + c.version + '</div></div>' + (c.simule ? '<span class="tag tag-simule" title="Exemple de démonstration : la génération par l\'IA n\'est pas encore branchée">Simulé</span>' : '') + '</div>' +
+      (c.contenu.titre ? '<div class="text-sm font-bold">' + esc(c.contenu.titre) + '</div>' : '') +
       '<p class="text-xs text-slate-300">Chaque affirmation est reliée à sa source dans la banque validée. Une affirmation sans source est signalée : à vérifier en priorité.</p>' +
-      c.affirmations.map((a) => '<div class="card-in p-3 text-sm ' + (a.erreur ? 'border-rose-400/60' : '') + '"><div>' + esc(a.texte) + '</div>' +
+      affirmationsDe(c).map((a) => '<div class="card-in p-3 text-sm ' + (!a.source && !a.neutre && !a.terme ? 'border-rose-400/60' : '') + '"><div>' + esc(a.texte) + '</div>' +
         '<div class="text-[11px] mt-1 ' + (a.source ? 'text-emerald-300' : 'text-rose-300') + '">' + (a.source ? 'Source : ' + esc(a.source) : a.neutre ? 'Phrase d\'encouragement (pas de source nécessaire)' : a.terme ? 'Terme à faire relire par un locuteur' : '⚠ Aucune source dans la banque validée') + '</div></div>').join('') +
-      (d ? '<div class="card-in p-3 text-xs">Décision : <strong>' + esc(d.decision) + '</strong>' + (d.texte ? ' • ' + esc(d.texte) : '') + ' <button type="button" id="cavAnnuler" class="text-amberbrand-400 font-semibold ml-2">Annuler</button></div>' :
-        '<div class="grid grid-cols-3 gap-2"><button type="button" class="btn-grad sm" id="cavValider">Valider</button><button type="button" class="btn-outline sm" id="cavCorriger">Corriger</button><button type="button" class="btn-outline sm" id="cavRejeter">Rejeter</button></div>');
-    const dec = (decision, texte) => { etat.contenus[c.id] = { decision: decision, texte: texte || '', date: Date.now() }; if (decision !== 'rejeté') etat.banqueAjouts.push({ titre: c.type + ' ' + c.comp + ' (vérifié)', comp: c.comp }); saveEtat(etat); render(); };
-    if ($('#cavAnnuler')) $('#cavAnnuler').addEventListener('click', () => { delete etat.contenus[c.id]; saveEtat(etat); render(); });
-    if ($('#cavValider')) {
-      $('#cavValider').addEventListener('click', () => {
-        if (c.affirmations.some((a) => a.erreur) && !SARAH_SIMULATION) { showToast('Une affirmation est fausse : corrigez ou rejetez ce contenu.'); return; }
-        dec('validé'); showToast('Contenu validé : ajouté à la banque (T9).');
+      (d ? '<div class="card-in p-3 text-xs">Décision enregistrée sur le serveur : <strong>' + (d.statut === 'valide' ? 'validé par ' + esc(d.valide_par) : 'rejeté') + '</strong> (version ' + d.version + ')</div>' :
+        '<div class="grid grid-cols-2 gap-2"><button type="button" class="btn-grad sm" id="cavValider">Valider</button><button type="button" class="btn-outline sm" id="cavRejeter">Rejeter</button></div>');
+    if (d) return;
+    $('#cavValider').addEventListener('click', () => {
+      if (!sansSource(c)) { decider(c, 'valider'); return; }
+      openModal({
+        title: 'Valider un contenu sans source ?',
+        body: '<p class="text-sm">Au moins une affirmation n\'a aucune source dans la banque validée. Vérifiez-la vous-même : une fois validé, ce contenu pourra être montré aux élèves.</p>',
+        confirmLabel: 'Je l\'ai vérifié : valider', onConfirm: () => { decider(c, 'valider'); return false; }
       });
-      $('#cavCorriger').addEventListener('click', () => openModal({
-        title: 'Corriger le contenu', body: '<textarea id="cavTexte" class="inp" rows="5">' + esc(c.affirmations.map((a) => a.texte).join('\n')) + '</textarea>',
-        confirmLabel: 'Enregistrer et valider', onConfirm: (b) => { dec('corrigé', 'texte corrigé par l\'enseignant'); showToast('Corrigé et ajouté à la banque.'); }
-      }));
-      $('#cavRejeter').addEventListener('click', () => openModal({
-        title: 'Rejeter le contenu',
-        body: ['Erreur mathématique', 'Hors programme', 'Mal formulé', 'Traduction incorrecte'].map((m, i) => '<label class="radio-row"><input type="radio" name="rj" value="' + m + '"' + (i === 0 ? ' checked' : '') + '> ' + m + '</label>').join(''),
-        confirmLabel: 'Rejeter', onConfirm: (b) => { dec('rejeté', $('input[name="rj"]:checked', b).value); showToast('Contenu rejeté. Il ne sera jamais montré aux élèves.'); }
-      }));
-    }
+    });
+    $('#cavRejeter').addEventListener('click', () => openModal({
+      title: 'Rejeter le contenu',
+      body: ['Erreur mathématique', 'Hors programme', 'Mal formulé', 'Traduction incorrecte'].map((m, i) => '<label class="radio-row"><input type="radio" name="rj" value="' + m + '"' + (i === 0 ? ' checked' : '') + '> ' + m + '</label>').join(''),
+      confirmLabel: 'Rejeter', onConfirm: (b) => { decider(c, 'rejeter', $('input[name="rj"]:checked', b).value); return false; }
+    }));
   }
-  render();
+  charger();
 };
 
 /* ========================= T9 : BANQUE DE CONTENU VALIDÉ ========================= */
 PROF_PAGES.banque = function () {
   const etat = loadEtat();
-  const all = () => SIM.banque.concat(etat.banqueAjouts.map((x) => ({ titre: x.titre, matiere: 'Mathématiques', comp: x.comp, langue: x.langue || 'fr', origine: x.origine || 'Généré puis validé', statut: 'validé', par: 'Vous', date: new Date().toLocaleDateString('fr-FR') })));
+  /* Contenus réels du serveur (GET /api/contenus/?statut=valide et a_verifier) ;
+     les ajouts faits sur cette page restent locaux (simulés). */
+  let serveur = null;
+  const titreDe = (c) => c.type === 'exercice' ? c.contenu.question : c.type === 'glossaire' ? 'Glossaire : ' + c.contenu.terme : 'Explication : ' + (c.contenu.titre || c.titre_competence);
+  const dateFr = (iso) => iso ? new Date(iso).toLocaleDateString('fr-FR') : '';
+  const versLigne = (c) => ({ titre: titreDe(c), matiere: 'Mathématiques', comp: c.competence, langue: c.langue === 'fr' ? 'fr' : 'af',
+    origine: c.source === 'ia' ? 'Généré par IA' + (c.statut === 'valide' ? ' puis validé' : '') : 'Banque du pack (importé)',
+    statut: c.statut === 'valide' ? 'validé' : 'brouillon', par: c.valide_par || '—', date: dateFr(c.date_validation) });
+  Promise.all([Serveur.get('/api/contenus/?statut=valide'), Serveur.get('/api/contenus/')]).then(([v, a]) => {
+    if (v.ok && a.ok) { serveur = v.data.concat(a.data).map(versLigne); render(); }
+  });
+  const all = () => (serveur || SIM.banque).concat(etat.banqueAjouts.map((x) => ({ titre: x.titre, matiere: 'Mathématiques', comp: x.comp, langue: x.langue || 'fr', origine: x.origine || 'Généré puis validé', statut: 'validé', par: 'Vous', date: new Date().toLocaleDateString('fr-FR') })));
   $('#bqComp').innerHTML = '<option value="">Toutes les compétences</option>' + SIM.competences.map((c) => '<option value="' + c.code + '">' + esc(c.titre) + '</option>').join('');
   function render() {
     const q = $('#bqRecherche').value.trim().toLowerCase(), comp = $('#bqComp').value, langue = $('#bqLangue').value, statut = $('#bqStatut').value;

@@ -27,54 +27,64 @@ SIM.langueAfricaine = { code: 'af', nom: 'Langue africaine (à choisir)' };
 
 /* ---------- Packs de matière (un par matière et par série) ---------- */
 SIM.packs = [
-  { id: 'A-math', matiere: 'Mathématiques', icone: '📐', serie: 'A', completude: 'complet', competences: 5, exercices: 42, version: '1.2', dispo: '1.3', taille: '180 Ko' },
-  { id: 'A-fr', matiere: 'Français', icone: '📖', serie: 'A', completude: 'reduit', competences: 3, exercices: 14, version: '0.4', dispo: null, taille: '95 Ko' },
-  { id: 'A-hg', matiere: 'Histoire-Géographie', icone: '🌍', serie: 'A', completude: 'squelette', competences: 0, exercices: 0, version: '0.1', dispo: null, taille: '8 Ko' },
-  { id: 'C-math', matiere: 'Mathématiques', icone: '📐', serie: 'C', completude: 'complet', competences: 5, exercices: 48, version: '1.2', dispo: null, taille: '190 Ko' },
+  { id: 'C-math', matiere: 'Mathématiques', icone: '📐', serie: 'C', completude: 'complet', competences: 6, exercices: 24, version: '1.0', dispo: null, taille: '40 Ko' },
   { id: 'C-pc', matiere: 'Physique-Chimie', icone: '⚗️', serie: 'C', completude: 'reduit', competences: 3, exercices: 12, version: '0.3', dispo: null, taille: '70 Ko' },
   { id: 'C-svt', matiere: 'SVT', icone: '🌱', serie: 'C', completude: 'squelette', competences: 0, exercices: 0, version: '0.1', dispo: null, taille: '6 Ko' }
 ];
-/* Séries de seconde retenues : A et C uniquement (pas de B ni de D). */
-SIM.series = ['A', 'C'];
+/* Série de seconde retenue : C uniquement (décision d'équipe du 18/12). */
+SIM.series = ['C'];
 SIM.packsDeSerie = (serie) => SIM.packs.filter((p) => p.serie === serie);
 
-/* ---------- Graphe de compétences (pack Mathématiques, exemple) ---------- */
+/* ---------- Graphe de compétences (pack Mathématiques série C, chapitre Vecteurs) ----------
+   Mêmes codes et mêmes prérequis que backend/packs/serie_C/mathematiques/competences.json
+   (partie de Raphaël). x, y : position dans le dessin du graphe (A3, T10). */
 SIM.competences = [
-  { code: 'FR1', titre: 'Fractions de même dénominateur', x: 20, y: 20 },
-  { code: 'FR2', titre: 'Fractions de dénominateurs différents', x: 20, y: 120 },
-  { code: 'CL1', titre: 'Calcul littéral', x: 250, y: 70 },
-  { code: 'EQ1', titre: 'Résoudre une équation du 1er degré', x: 480, y: 20 },
-  { code: 'IN1', titre: 'Inégalités et intervalles', x: 480, y: 120 }
+  { code: 'VE1', titre: 'Notion de vecteur', x: 10, y: 75 },
+  { code: 'VE2', titre: 'Somme de vecteurs (Chasles)', x: 230, y: 5 },
+  { code: 'VE3', titre: 'Produit par un réel', x: 230, y: 75 },
+  { code: 'VE4', titre: 'Coordonnées d\'un vecteur', x: 230, y: 145 },
+  { code: 'VE5', titre: 'Colinéarité', x: 450, y: 110 },
+  { code: 'VE6', titre: 'Alignement et parallélisme', x: 670, y: 40 }
 ];
+SIM.graphe = { largeur: 840, hauteur: 210 };
 SIM.prerequis = [ // [compétence, prérequis]
-  ['FR2', 'FR1'], ['CL1', 'FR2'], ['EQ1', 'CL1'], ['EQ1', 'FR1'], ['IN1', 'EQ1']
+  ['VE2', 'VE1'], ['VE3', 'VE1'], ['VE4', 'VE1'], ['VE5', 'VE3'], ['VE5', 'VE4'], ['VE6', 'VE5'], ['VE6', 'VE2']
 ];
 SIM.comp = (code) => SIM.competences.find((c) => c.code === code);
 SIM.prerequisDe = (code) => SIM.prerequis.filter((p) => p[0] === code).map((p) => p[1]);
 SIM.dependantsDe = (code) => SIM.prerequis.filter((p) => p[1] === code).map((p) => p[0]);
 
-/* ---------- Test de départ (E2) : 8 questions, une par compétence ou plus ---------- */
+/* ---------- Test de départ (E2) : 8 questions, au moins une par compétence ---------- */
 SIM.testDepart = [
-  { comp: 'FR1', q: 'Calcule : 2/7 + 3/7', choices: ['5/14', '5/7', '6/7'], answer: 1 },
-  { comp: 'FR1', q: 'Calcule : 5/9 − 2/9', choices: ['3/9', '3/0', '7/9'], answer: 0 },
-  { comp: 'FR2', q: 'Calcule : 1/2 + 1/3', choices: ['2/5', '5/6', '1/6'], answer: 1 },
-  { comp: 'CL1', q: 'Développe : 3(x + 2)', choices: ['3x + 2', '3x + 6', 'x + 6'], answer: 1 },
-  { comp: 'CL1', q: 'Réduis : 2x + 5x', choices: ['7x', '10x', '7x²'], answer: 0 },
-  { comp: 'EQ1', q: 'Résous : x + 4 = 9', choices: ['x = 13', 'x = 5', 'x = 4'], answer: 1 },
-  { comp: 'EQ1', q: 'Résous : 2x = 1/2', choices: ['x = 1', 'x = 1/4', 'x = 4'], answer: 1 },
-  { comp: 'IN1', q: 'Si x + 1 > 4, alors :', choices: ['x > 3', 'x < 3', 'x > 5'], answer: 0 }
+  { comp: 'VE1', q: 'ABCD est un parallélogramme. Quel vecteur est égal au vecteur AB ?', choices: ['le vecteur CD', 'le vecteur DC', 'le vecteur BC'], answer: 1 },
+  { comp: 'VE1', q: 'Le vecteur BA est :', choices: ['égal au vecteur AB', 'le vecteur nul', 'l\'opposé du vecteur AB'], answer: 2 },
+  { comp: 'VE2', q: 'Vecteur AB + vecteur BC =', choices: ['le vecteur AC', 'le vecteur CA', 'le vecteur BA'], answer: 0 },
+  { comp: 'VE3', q: 'u(2 ; −1). Coordonnées de 3u ?', choices: ['(5 ; 2)', '(6 ; −3)', '(6 ; −1)'], answer: 1 },
+  { comp: 'VE4', q: 'A(1 ; 2) et B(4 ; 7). Coordonnées du vecteur AB ?', choices: ['(3 ; 5)', '(5 ; 9)', '(−3 ; −5)'], answer: 0 },
+  { comp: 'VE4', q: 'A(3 ; 6) et B(1 ; 2). Coordonnées du vecteur AB ?', choices: ['(2 ; 4)', '(4 ; 8)', '(−2 ; −4)'], answer: 2 },
+  { comp: 'VE5', q: 'u(2 ; 3) et v(4 ; 6) sont-ils colinéaires ?', choices: ['Non', 'Oui, car v = 2u', 'On ne peut pas savoir'], answer: 1 },
+  { comp: 'VE6', q: 'A(1 ; 2), B(3 ; 6), C(4 ; 8). Les points sont-ils alignés ?', choices: ['Oui, AB et AC sont colinéaires', 'Non', 'Seulement si A est le milieu de [BC]'], answer: 0 }
 ];
 
-/* ---------- Explications courtes (E5) ---------- */
+/* ---------- Explications courtes (E5) : textes de explications.json (banque validée) ---------- */
 SIM.explications = {
-  FR1: {
-    titre: 'Additionner des fractions de même dénominateur',
-    fr: 'Quand deux fractions ont le même nombre en bas (le dénominateur), on additionne seulement les nombres du haut (les numérateurs). Le nombre du bas ne change pas. On ne l\'additionne jamais.',
-    simple: 'Même nombre en bas ? On ajoute les nombres du haut. Le nombre du bas reste le même.',
-    exemple: '2/7 + 3/7 = (2 + 3)/7 = 5/7. Attention : ce n\'est pas 5/14.',
-    traduction: null, // à rédiger et faire relire par un locuteur (spec section 11)
-    origine: 'prof', source: 'Programme officiel de seconde, chapitre Nombres et calculs (banque validée)',
-    glossaire: [{ fr: 'numérateur', af: '' }, { fr: 'dénominateur', af: '' }, { fr: 'fraction', af: '' }]
+  VE4: {
+    titre: 'Les coordonnées d\'un vecteur',
+    fr: 'Dans un repère, les coordonnées du vecteur AB s\'obtiennent en faisant « arrivée moins départ » : AB = (xB − xA ; yB − yA). Pour additionner deux vecteurs, on additionne leurs coordonnées une à une.',
+    simple: 'Vecteur AB = B moins A, pour x puis pour y.',
+    exemple: 'A(1 ; 2) et B(4 ; 7) : AB = (4 − 1 ; 7 − 2) = (3 ; 5). Attention : A moins B donne le vecteur BA.',
+    traduction: null, // pas de traduction validée : on affiche le français (règle d'équipe)
+    origine: 'prof', source: 'Programme de mathématiques de seconde, chapitre Vecteurs (banque validée)',
+    glossaire: [{ fr: 'vecteur', af: '' }, { fr: 'coordonnées', af: '' }, { fr: 'repère', af: '' }]
+  },
+  VE5: {
+    titre: 'Deux vecteurs colinéaires',
+    fr: 'Deux vecteurs sont colinéaires quand l\'un est un multiple de l\'autre (v = k × u) : ils ont la même direction. Avec les coordonnées u(x ; y) et v(x′ ; y′), ils sont colinéaires exactement quand x·y′ − y·x′ = 0.',
+    simple: 'Colinéaires = même direction. Test : x·y′ − y·x′ = 0.',
+    exemple: 'u(2 ; 3) et v(4 ; 6) : 2 × 6 − 3 × 4 = 0, donc colinéaires (v = 2u).',
+    traduction: null,
+    origine: 'prof', source: 'Programme de mathématiques de seconde, chapitre Vecteurs (banque validée)',
+    glossaire: [{ fr: 'colinéaires', af: '' }, { fr: 'coordonnées', af: '' }]
   }
 };
 
@@ -87,30 +97,30 @@ SIM.classe = (function () {
     SIM.competences.forEach((c, k) => { m[c.code] = Math.round(Math.min(100, Math.max(5, r() * 100 - k * 6 + 10))); });
     eleves.push({ id: 'sim' + i, nom: 'Élève simulé ' + String(i).padStart(2, '0'), maitrise: m, derniere: Math.floor(r() * 10) });
   }
-  return { nom: 'Seconde A1', serie: 'A', matiere: 'Mathématiques', effectif: eleves.length, eleves: eleves };
+  return { nom: 'Seconde C1', serie: 'C', matiere: 'Mathématiques', effectif: eleves.length, eleves: eleves };
 })();
 SIM.niveau = (p) => (p < 50 ? 'revoir' : p < 75 ? 'encours' : 'maitrise');
 SIM.niveauMot = { revoir: 'À revoir', encours: 'En cours', maitrise: 'Maîtrisé' };
 
 /* ---------- Recommandations à traiter (T4) ---------- */
 SIM.recommandations = [
-  { id: 'r1', eleve: 'Élève simulé 03', comp: 'FR1', statut: 'en_attente', urgence: 'élevée', confiance: 3, version: 2,
-    proposition: 'Donner 5 exercices sur les fractions de même dénominateur.',
-    pourquoi: ['4 erreurs sur 5 questions de fractions de même dénominateur', 'Erreur typique : additionne aussi les dénominateurs (2/7 + 3/7 = 5/14)', 'Bloque « Résoudre une équation », qui en dépend'],
-    exercices: [{ titre: 'Calcule 1/5 + 2/5', origine: 'banque' }, { titre: 'Calcule 4/9 − 1/9', origine: 'banque' }, { titre: 'Complète 3/8 + … = 7/8', origine: 'ia', modele: 'qwen2.5:3b' }] },
-  { id: 'r2', eleve: 'Élève simulé 11', comp: 'CL1', statut: 'en_attente', urgence: 'moyenne', confiance: 2, version: 1, delaiDepasse: true,
-    proposition: 'Donner 4 exercices de calcul littéral (développer, réduire).',
-    pourquoi: ['3 erreurs sur 4 en calcul littéral', 'Fractions maîtrisées : la lacune est bien le calcul littéral'],
-    exercices: [{ titre: 'Développe 2(x + 5)', origine: 'banque' }, { titre: 'Réduis 3x + 4x − x', origine: 'banque' }] },
-  { id: 'r3', eleve: 'Élève simulé 07', comp: 'FR2', statut: 'contestation', urgence: 'moyenne', confiance: 1, version: 1,
+  { id: 'r1', eleve: 'Élève simulé 03', comp: 'VE4', statut: 'en_attente', urgence: 'élevée', confiance: 3, version: 2,
+    proposition: 'Donner 5 exercices sur les coordonnées d\'un vecteur.',
+    pourquoi: ['4 erreurs sur 5 questions de coordonnées', 'Erreur typique : calcule A − B au lieu de B − A (AB = (−3 ; −5) au lieu de (3 ; 5))', 'Bloque « Colinéarité » et « Alignement », qui en dépendent'],
+    exercices: [{ titre: 'A(2 ; 1), B(5 ; 3) : coordonnées de AB', origine: 'banque' }, { titre: 'A(3 ; 6), B(1 ; 2) : coordonnées de AB', origine: 'banque' }, { titre: 'A(1 ; 1) et AB(2 ; −3) : trouve B', origine: 'ia', modele: 'qwen2.5:3b' }] },
+  { id: 'r2', eleve: 'Élève simulé 11', comp: 'VE2', statut: 'en_attente', urgence: 'moyenne', confiance: 2, version: 1, delaiDepasse: true,
+    proposition: 'Donner 4 exercices sur la relation de Chasles.',
+    pourquoi: ['3 erreurs sur 4 en somme de vecteurs', 'Notion de vecteur maîtrisée : la lacune est bien Chasles'],
+    exercices: [{ titre: 'Simplifie MN + NP + PQ', origine: 'banque' }, { titre: 'Simplifie AB + BA', origine: 'banque' }] },
+  { id: 'r3', eleve: 'Élève simulé 07', comp: 'VE3', statut: 'contestation', urgence: 'moyenne', confiance: 1, version: 1,
     motifContestation: 'Ordinateur partagé',
-    proposition: 'Revoir les fractions de dénominateurs différents.',
+    proposition: 'Revoir le produit d\'un vecteur par un réel.',
     pourquoi: ['2 erreurs sur 3', 'Peu de réponses : confiance faible'],
-    exercices: [{ titre: 'Calcule 1/2 + 1/4', origine: 'banque' }] },
-  { id: 'r4', eleve: 'Élève simulé 18', comp: 'EQ1', statut: 'en_attente', urgence: 'faible', confiance: 3, version: 1,
-    proposition: 'Donner 3 exercices d\'équations simples.',
-    pourquoi: ['Prérequis maîtrisés', '3 erreurs sur 4 en équations'],
-    exercices: [{ titre: 'Résous x − 3 = 8', origine: 'banque' }] }
+    exercices: [{ titre: 'u(4 ; 6) : coordonnées de (1/2)u', origine: 'banque' }] },
+  { id: 'r4', eleve: 'Élève simulé 18', comp: 'VE5', statut: 'en_attente', urgence: 'faible', confiance: 3, version: 1,
+    proposition: 'Donner 3 exercices de colinéarité.',
+    pourquoi: ['Prérequis maîtrisés (produit par un réel, coordonnées)', '3 erreurs sur 4 en colinéarité'],
+    exercices: [{ titre: 'u(2 ; −4) et v(−1 ; 2) sont-ils colinéaires ?', origine: 'banque' }] }
 ];
 SIM.confMot = { 1: 'Faible', 2: 'Moyenne', 3: 'Élevée' };
 SIM.confPhrase = {
@@ -124,37 +134,38 @@ SIM.signaux = [
   { eleve: 'Élève simulé 05', risque: 'élevé', confiance: 2, signaux: ['4 échecs sur la même compétence', 'Séances de plus en plus courtes'], action: 'Échange de 5 minutes' },
   { eleve: 'Élève simulé 14', risque: 'moyen', confiance: 1, signaux: ['Pas connecté depuis 8 jours'], action: 'Fiche papier' },
   { eleve: 'Élève simulé 21', risque: 'moyen', confiance: 2, signaux: ['« Je n\'ai pas compris » 3 fois'], action: 'Exercice court de reprise' },
-  { eleve: 'Élève simulé 09', risque: 'faible', confiance: 1, signaux: ['Baisse de maîtrise en équations'], action: 'Exercice court de reprise' }
+  { eleve: 'Élève simulé 09', risque: 'faible', confiance: 1, signaux: ['Baisse de maîtrise en colinéarité'], action: 'Exercice court de reprise' }
 ];
 SIM.alerteEquite = { ecart: 18, profilA: 'élèves qui choisissent la langue africaine', profilB: 'élèves qui choisissent le français', indicateur: 'recommandations validées' };
 
 /* ---------- Contenus à vérifier (T8) ---------- */
-/* Le 1er exemple reprend une vraie erreur du modèle llama3.2:3b relevée lors de
-   notre test (docs/Choix_modele_IA_local.md) : un cas idéal pour le scénario 5. */
+/* Le 1er exemple est construit sur le modèle de l'erreur réelle de llama3.2:3b
+   relevée lors de notre test (docs/Choix_modele_IA_local.md) : une IA qui affirme
+   une règle fausse avec assurance. Un cas idéal pour le scénario 5. */
 SIM.contenusAVerifier = [
-  { id: 'c1', type: 'explication', comp: 'FR1', priorite: 'sans source', modele: 'llama3.2:3b',
+  { id: 'c1', type: 'explication', comp: 'VE4', priorite: 'sans source', modele: 'llama3.2:3b',
     affirmations: [
-      { texte: 'Tu as essayé de faire une addition simple, mais il y a une petite erreur.', source: null, neutre: true },
-      { texte: 'La bonne façon de procéder serait de d\'abord ajouter les dénominateurs.', source: null, erreur: true },
-      { texte: 'Tu dois ajouter les numérateurs (1 + 2 = 3) et garder le dénominateur commun (4).', source: 'Banque validée FR1, explication §1 : « on additionne seulement les numérateurs ; le dénominateur ne change pas ».' }
+      { texte: 'Tu as essayé de calculer les coordonnées du vecteur, mais il y a une petite erreur.', source: null, neutre: true },
+      { texte: 'Pour trouver le vecteur AB, il faut faire A moins B.', source: null, erreur: true },
+      { texte: 'On fait arrivée moins départ : AB = (xB − xA ; yB − yA).', source: 'Banque validée VE4, explication §1 : « les coordonnées du vecteur AB s\'obtiennent en faisant arrivée moins départ ».' }
     ] },
-  { id: 'c2', type: 'exercice', comp: 'FR1', priorite: 'nouveau', modele: 'qwen2.5:3b',
+  { id: 'c2', type: 'exercice', comp: 'VE4', priorite: 'nouveau', modele: 'qwen2.5:3b',
     affirmations: [
-      { texte: 'Complète : 3/8 + … = 7/8. Réponse attendue : 4/8.', source: 'Banque validée FR1, exercice 6 (même structure).' }
+      { texte: 'A(2 ; 5) et B(6 ; 8) : coordonnées de AB ? Réponse attendue : (4 ; 3).', source: 'Banque validée VE4, question 1 (même structure).' }
     ] },
-  { id: 'c3', type: 'traduction', comp: 'FR1', priorite: 'signalé', modele: 'qwen2.5:3b',
+  { id: 'c3', type: 'traduction', comp: 'VE5', priorite: 'signalé', modele: 'qwen2.5:3b',
     affirmations: [
-      { texte: 'Traduction du mot « dénominateur » proposée par l\'IA.', source: null, terme: true }
+      { texte: 'Traduction du mot « colinéaires » proposée par l\'IA.', source: null, terme: true }
     ] }
 ];
 
 /* ---------- Banque de contenu validé (T9) ---------- */
 SIM.banque = [
-  { titre: 'Explication : fractions de même dénominateur', matiere: 'Mathématiques', comp: 'FR1', langue: 'fr', origine: 'Rédigé par un enseignant', statut: 'validé', par: 'Enseignant (simulé)', date: '15/12/2026' },
-  { titre: 'Calcule 1/5 + 2/5', matiere: 'Mathématiques', comp: 'FR1', langue: 'fr', origine: 'Importé d\'un manuel', statut: 'validé', par: 'Enseignant (simulé)', date: '15/12/2026' },
-  { titre: 'Complète 3/8 + … = 7/8', matiere: 'Mathématiques', comp: 'FR1', langue: 'fr', origine: 'Généré puis validé', statut: 'brouillon', par: '—', date: '—' },
-  { titre: 'Développe 2(x + 5)', matiere: 'Mathématiques', comp: 'CL1', langue: 'fr', origine: 'Rédigé par un enseignant', statut: 'validé', par: 'Enseignant (simulé)', date: '16/12/2026' },
-  { titre: 'Glossaire : numérateur', matiere: 'Mathématiques', comp: 'FR1', langue: 'af', origine: 'Rédigé par un enseignant', statut: 'brouillon', par: '—', date: '—' }
+  { titre: 'Explication : coordonnées d\'un vecteur', matiere: 'Mathématiques', comp: 'VE4', langue: 'fr', origine: 'Rédigé par un enseignant', statut: 'validé', par: 'Enseignant (simulé)', date: '15/12/2026' },
+  { titre: 'A(1 ; 2), B(4 ; 7) : coordonnées de AB', matiere: 'Mathématiques', comp: 'VE4', langue: 'fr', origine: 'Importé d\'un manuel', statut: 'validé', par: 'Enseignant (simulé)', date: '15/12/2026' },
+  { titre: 'A(2 ; 5), B(6 ; 8) : coordonnées de AB', matiere: 'Mathématiques', comp: 'VE4', langue: 'fr', origine: 'Généré puis validé', statut: 'brouillon', par: '—', date: '—' },
+  { titre: 'Simplifie MN + NP + PQ', matiere: 'Mathématiques', comp: 'VE2', langue: 'fr', origine: 'Rédigé par un enseignant', statut: 'validé', par: 'Enseignant (simulé)', date: '16/12/2026' },
+  { titre: 'Glossaire : colinéaires', matiere: 'Mathématiques', comp: 'VE5', langue: 'af', origine: 'Rédigé par un enseignant', statut: 'brouillon', par: '—', date: '—' }
 ];
 
 /* ---------- Administration (A1, A2) ---------- */
@@ -199,7 +210,6 @@ SIM.r1 = {
 
 /* ---------- Équité R2 : VALEURS D'EXEMPLE en attendant comparer_profils() ---------- */
 SIM.equite = {
-  serie: { A: { label: 'Série A', n: 40, progression: 19, validees: 71, refus: 9, pasCompris: 12 }, B: { label: 'Série C', n: 38, progression: 22, validees: 74, refus: 8, pasCompris: 10 } },
   langue: { A: { label: 'Langue africaine', n: 22, progression: 15, validees: 58, refus: 14, pasCompris: 19 }, B: { label: 'Français', n: 58, progression: 21, validees: 76, refus: 7, pasCompris: 9 } },
   lecture: { A: { label: 'Niveau de lecture 1', n: 18, progression: 17, validees: 69, refus: 10, pasCompris: 16 }, B: { label: 'Niveau de lecture 3', n: 25, progression: 20, validees: 72, refus: 8, pasCompris: 8 } },
   equipement: { A: { label: 'Ordinateur partagé', n: 50, progression: 18, validees: 70, refus: 9, pasCompris: 11 }, B: { label: 'Téléphone personnel', n: 30, progression: 20, validees: 73, refus: 8, pasCompris: 10 } },

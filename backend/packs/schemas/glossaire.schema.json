@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pack SARAH : glossaire.json",
+  "type": "object",
+  "required": [
+    "termes"
+  ],
+  "properties": {
+    "termes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "terme",
+          "langue",
+          "definition"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "terme": {
+            "type": "string",
+            "minLength": 1
+          },
+          "langue": {
+            "enum": [
+              "fr",
+              "dyu",
+              "sw",
+              "wo"
+            ]
+          },
+          "competence": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}[0-9]{1,2}$"
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

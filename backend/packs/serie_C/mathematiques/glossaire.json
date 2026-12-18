@@ -1,0 +1,46 @@
+{
+  "termes": [
+    {
+      "terme": "vecteur",
+      "langue": "fr",
+      "competence": "VE1",
+      "definition": "Déplacement défini par une direction, un sens et une longueur."
+    },
+    {
+      "terme": "vecteur nul",
+      "langue": "fr",
+      "competence": "VE2",
+      "definition": "Vecteur de longueur 0, par exemple AA. Il ne déplace rien."
+    },
+    {
+      "terme": "opposé",
+      "langue": "fr",
+      "competence": "VE1",
+      "definition": "Le vecteur opposé à AB est BA : même direction, même longueur, sens contraire."
+    },
+    {
+      "terme": "relation de Chasles",
+      "langue": "fr",
+      "competence": "VE2",
+      "definition": "Pour tous points A, B, C : AB + BC = AC."
+    },
+    {
+      "terme": "repère",
+      "langue": "fr",
+      "competence": "VE4",
+      "definition": "Un point d'origine et deux axes gradués qui permettent de donner des coordonnées."
+    },
+    {
+      "terme": "coordonnées",
+      "langue": "fr",
+      "competence": "VE4",
+      "definition": "Les deux nombres (x ; y) qui décrivent un point ou un vecteur dans un repère."
+    },
+    {
+      "terme": "colinéaires",
+      "langue": "fr",
+      "competence": "VE5",
+      "definition": "Deux vecteurs de même direction : l'un est un multiple de l'autre."
+    }
+  ]
+}

@@ -102,8 +102,8 @@ Périmètre d'Emmanuelcodeur (voir `backend/partie-à-faire.md`) :
 
 | De qui | Ce que j'attends | Pourquoi | Ce que je ferai ensuite |
 |---|---|---|---|
-| **Raphaël** | Un premier **pack « Mathématiques, série C »** importé (`importer_packs`) | Sans pack, pas d'affectation entre le prof et la classe : le prof de démo voit une **liste de classes vide** | Ajouter l'affectation prof + Seconde C1 + pack dans `charger_demo` |
-| **Raphaël** | Les routes des contenus et du moteur (exercices, explications, maîtrise, lacunes) | Les pages de l'élève et de la banque lisent encore le navigateur | Brancher ces pages avec lui et retirer le pont pour elles |
+| ~~Raphaël~~ ✅ | ~~Un premier pack « Mathématiques, série C »~~ : fait le 18/12 (chapitre Vecteurs, branche `back-raphael`) | — | ✅ `charger_demo` importe le pack et affecte prof@dave.demo à Seconde C1 : `/api/classes/` montre la classe |
+| **Raphaël** ✅ (routes faites le 18/12) | ~~Les routes des contenus et du moteur~~ : faites. Pages déjà branchées : A3 (packs), T8 (contenus à vérifier), T9 (banque) | Les pages élève (exercices, explication) lisent encore `demo-data.js` ; les réponses de l'élève passent par la synchronisation de Sarah | Brancher les pages élève quand `POST /api/sync/` (Sarah) sera prêt |
 | **Sarah** | Les routes du suivi et de la synchronisation | Le bloc Synchronisation d'A1 et le suivi du prof sont encore simulés | Brancher A1 (synchro) et le suivi. Pour le délai de 24 h, elle peut lire `apps.systeme.parametres.valeur("delai_validation_h")` |
 | **JD** | Les routes de l'IA, de la messagerie et de la recherche | Le bloc Modèle d'IA d'A1 et les messages sont encore simulés | Brancher A1 (IA) et la messagerie |
 | **Toute l'équipe** | Que chacun travaille sur sa branche `back-<prénom>` et fusionne par PR après `pytest` | Pour ne pas se gêner | Relire et fusionner |
