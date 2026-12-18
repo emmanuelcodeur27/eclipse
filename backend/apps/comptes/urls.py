@@ -10,10 +10,17 @@ Routes à écrire (spécification, section 9.7 du modèle de données) :
 #   GET  /api/classes/             T1, T2 : classes de l'enseignant connecté
 #   GET/POST /api/admin/comptes/   A2
 """
-from django.urls import path  # noqa: F401
+from django.urls import path
+
+from . import views
 
 app_name = "comptes"
 
 urlpatterns = [
-    # path("...", views.MaVue.as_view(), name="..."),
+    path("auth/csrf/", views.csrf, name="csrf"),
+    path("auth/eleve/", views.connexion_eleve, name="connexion_eleve"),
+    path("auth/staff/", views.connexion_staff, name="connexion_staff"),
+    path("auth/deconnexion/", views.deconnexion, name="deconnexion"),
+    path("moi/", views.moi, name="moi"),
+    path("classes/", views.mes_classes, name="mes_classes"),
 ]
