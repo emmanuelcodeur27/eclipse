@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pack SARAH : explications.json",
+  "type": "object",
+  "required": [
+    "explications"
+  ],
+  "properties": {
+    "explications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "competence",
+          "langue",
+          "statut",
+          "titre",
+          "texte",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "competence": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}[0-9]{1,2}$"
+          },
+          "langue": {
+            "enum": [
+              "fr",
+              "dyu",
+              "sw",
+              "wo"
+            ]
+          },
+          "statut": {
+            "enum": [
+              "valide",
+              "brouillon"
+            ]
+          },
+          "titre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "texte": {
+            "type": "string",
+            "minLength": 1
+          },
+          "simple": {
+            "type": "string"
+          },
+          "exemple": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pack SARAH : competences.json",
+  "type": "object",
+  "required": [
+    "competences",
+    "prerequis"
+  ],
+  "properties": {
+    "competences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "titre",
+          "ordre"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}[0-9]{1,2}$"
+          },
+          "titre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ordre": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "prerequis": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}[0-9]{1,2}$"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    }
+  }
+}

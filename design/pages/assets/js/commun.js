@@ -3,9 +3,10 @@
    Repris de design/codeexple/sarah.html (utilitaires, icônes, base
    locale, session) + bandeaux d'état et fenêtre modale partagés.
 
-   MAQUETTE : les données sont dans localStorage du navigateur. Dans
-   l'application finale, elles viendront de l'API Django et d'IndexedDB
-   (voir docs/Modele_donnees_et_sequences, section 9).
+   ASSEMBLAGE (en cours) : la connexion, l'activation et l'espace
+   administrateur passent par l'API Django (section SERVEUR ci-dessous).
+   Les autres données sont encore dans localStorage, en attendant les
+   routes de chaque partie (voir backend/partie-à-faire.md).
    ===================================================================== */
 
 /* ========================= MODE SIMULATION ========================= */
@@ -14,7 +15,7 @@
            compte de démo, « Suivant » sans réponse accepté).
    false = contrôles normaux (identifiants, champs obligatoires...).
    Remettre à false avant de montrer les contrôles au jury. */
-const SARAH_SIMULATION = true;
+const SARAH_SIMULATION = false;
 
 /* ========================= CONSTANTES ========================= */
 const DB_KEY = 'sarah_db_v1';            // mêmes clés que sarah.html : données compatibles
@@ -81,6 +82,89 @@ async function hashPw(pw) {
   return 'x' + btoa(unescape(encodeURIComponent(data)));
 }
 
+/* ========================= SERVEUR (API Django) =========================
+   Pages et API ont la même adresse (Django sert design/pages) : le cookie de
+   session suit chaque appel. Le jeton CSRF est lu dans son cookie.
+   Réponse : { ok, status, data } ; ok = false aussi si le serveur est injoignable
+   (status 0). */
+const Serveur = {
+  _cookie(nom) {
+    const m = document.cookie.match('(?:^|; )' + nom + '=([^;]*)');
+    return m ? decodeURIComponent(m[1]) : '';
+  },
+  async appel(methode, url, corps) {
+    try {
+      if (methode !== 'GET' && !this._cookie('csrftoken')) await fetch('/api/auth/csrf/', { credentials: 'same-origin' });
+      const opts = { method: methode, credentials: 'same-origin', headers: { Accept: 'application/json' } };
+      if (methode !== 'GET') opts.headers['X-CSRFToken'] = this._cookie('csrftoken');
+      if (corps !== undefined) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(corps); }
+      const r = await fetch(url, opts);
+      const type = r.headers.get('Content-Type') || '';
+      const data = type.indexOf('application/json') !== -1 ? await r.json() : null;
+      return { ok: r.ok, status: r.status, data: data };
+    } catch (e) {
+      return { ok: false, status: 0, data: null };
+    }
+  },
+  get(url) { return this.appel('GET', url); },
+  post(url, corps) { return this.appel('POST', url, corps); },
+  put(url, corps) { return this.appel('PUT', url, corps); },
+  /* Premier message d'erreur lisible d'une réponse DRF. */
+  erreur(rep, defaut) {
+    if (rep.status === 0) return 'Serveur injoignable. Vérifiez que l\'application est lancée.';
+    const d = rep.data;
+    if (!d) return defaut;
+    if (d.message) return d.message;
+    if (d.detail) return d.detail;
+    const k = Object.keys(d)[0];
+    if (k) return Array.isArray(d[k]) ? d[k][0] : String(d[k]);
+    return defaut;
+  }
+};
+
+/* Rôles : noms de l'API -> noms des pages. */
+const ROLE_LOCAL = { eleve: 'student', enseignant: 'teacher', admin: 'admin' };
+
+/* PONT TEMPORAIRE (à retirer quand chaque partie aura ses routes) :
+   le serveur a vérifié l'identité ; on relie ce compte à sa fiche dans la base
+   locale (même e-mail, matricule ou identifiant), créée si besoin, pour que les
+   pages pas encore branchées sur l'API continuent de fonctionner. */
+function pontLocal(u) {
+  const role = ROLE_LOCAL[u.role];
+  const id = mutate((d) => {
+    if (role === 'admin') {
+      let a = d.admins.find((x) => x.identifiant === u.identifiant);
+      if (!a) { a = { id: uid('a_'), identifiant: u.identifiant, passHash: null, createdAt: Date.now() }; d.admins.push(a); }
+      return a.id;
+    }
+    if (role === 'teacher') {
+      let t = d.teachers.find((x) => x.email === u.identifiant);
+      if (!t) {
+        t = { id: uid('t_'), name: u.nom_affichage, email: u.identifiant, passHash: null, school: '', subject: '', settings: { bilingual: true, offline: true, ai: false }, createdAt: Date.now() };
+        d.teachers.push(t);
+      }
+      t.name = u.nom_affichage;
+      /* Classes locales créées pour des élèves avant la première connexion du prof. */
+      d.classes.filter((c) => !c.teacherId).forEach((c) => { c.teacherId = t.id; d.students.filter((s) => s.classId === c.id).forEach((s) => { s.teacherId = t.id; }); });
+      return t.id;
+    }
+    let s = d.students.find((x) => x.matricule === u.identifiant);
+    if (!s) {
+      s = { id: uid('s_'), matricule: u.identifiant, name: u.nom_affichage, passHash: null, claimed: true, teacherId: null, classId: null, startScore: null, score: 0, history: [], competences: {}, results: [], notes: [], createdAt: Date.now() };
+      d.students.push(s);
+    }
+    s.name = u.nom_affichage; s.claimed = true; s.activationCode = null; s.langue = u.langue_ui;
+    if (u.classe && !s.classId) {
+      let c = d.classes.find((x) => x.name === u.classe.nom && x.serie === u.classe.serie);
+      if (!c) { c = { id: uid('c_'), teacherId: (d.teachers[0] || {}).id || null, name: u.classe.nom, serie: u.classe.serie, createdAt: Date.now() }; d.classes.push(c); }
+      s.classId = c.id; s.teacherId = c.teacherId;
+    }
+    return s.id;
+  });
+  setSession({ role: role, id: id, serveur: u.id });
+  return role;
+}
+
 /* ========================= BASE DE DONNÉES LOCALE ========================= */
 function defaultDB() {
   /* messages : messagerie pédagogique élève <-> professeur (voir messagerie.js) */
@@ -115,9 +199,9 @@ function simCompte(role) {
       if (!a) { a = { id: uid('a_'), identifiant: 'admin', passHash: null, createdAt: Date.now() }; d.admins.push(a); }
       return a.id;
     }
-    let t = d.teachers.find((x) => x.email === 'prof@sarah.demo') || d.teachers[0];
+    let t = d.teachers.find((x) => x.email === 'prof@dave.demo') || d.teachers[0];
     if (!t) {
-      t = { id: uid('t_'), name: 'Prof Démo', email: 'prof@sarah.demo', passHash: null, school: 'Lycée de démonstration', subject: 'Mathématiques', settings: { bilingual: true, offline: true, ai: false }, createdAt: Date.now() };
+      t = { id: uid('t_'), name: 'Prof Démo', email: 'prof@dave.demo', passHash: null, school: 'Lycée de démonstration', subject: 'Mathématiques', settings: { bilingual: true, offline: true, ai: false }, createdAt: Date.now() };
       d.teachers.push(t);
     }
     let c = d.classes.find((x) => x.teacherId === t.id);
@@ -142,9 +226,21 @@ function requireRole(role, loginUrl) {
     ok = role === 'teacher' ? me() : role === 'student' ? meStudent() : meAdmin();
   }
   if (!ok) { location.replace(loginUrl || 'connexion.html'); return null; }
+  if (!SARAH_SIMULATION) verifierSessionServeur(role, loginUrl);
   return ok;
 }
-function logout(url) {
+/* Le serveur fait foi : si sa session a expiré ou ne correspond pas au rôle
+   de la page, on ferme la session locale et on renvoie vers la connexion. */
+async function verifierSessionServeur(role, loginUrl) {
+  const r = await Serveur.get('/api/moi/');
+  if (r.status === 0 || (r.status === 404)) return; // pages ouvertes sans le serveur Django
+  if (!r.ok || ROLE_LOCAL[r.data.role] !== role) {
+    setSession(null);
+    location.replace(loginUrl || 'connexion.html');
+  }
+}
+async function logout(url) {
+  await Serveur.post('/api/auth/deconnexion/');
   setSession(null);
   location.href = url || '../index.html';
 }
@@ -177,13 +273,13 @@ function chartEvolution(history) {
   return '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Évolution de la maîtrise : ' + history.join(', ') + ' %">' + g + ligne + marques + etiquette + '</svg>';
 }
 /* ========================= TOAST ========================= */
-function showToast(msg) {
+function showToast(msg, duree) {
   let el = $('#toast');
   if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
   el.textContent = msg;
   el.style.display = 'block';
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => { el.style.display = 'none'; }, 3500);
+  showToast._t = setTimeout(() => { el.style.display = 'none'; }, duree || 3500);
 }
 
 /* ========================= FENÊTRE MODALE ========================= */
@@ -223,21 +319,21 @@ function openModal(o) {
 function closeModal() { const m = $('#shModal'); if (m) m.classList.remove('open'); modalHandler = null; }
 function modalConfirm() {
   const r = modalHandler ? modalHandler($('#shModalBody')) : true;
+  if (r === false) return; // la fenêtre reste ouverte (réponse du serveur attendue) : le code appellera closeModal()
   if (typeof r === 'string') { const e = $('#shModalErr'); e.textContent = r; e.style.display = 'block'; return; }
   closeModal();
 }
 
 /* Fenêtre de conflit (spec section 10) : deux versions côte à côte. */
 function openConflict(o) {
-  // o = { objet, mine: {label, lignes[]}, theirs: {label, lignes[]}, onChoice(choix) }
+  // o = { objet, mine: {label, lignes[]}, theirs: {label, lignes[]}, choix?: [{v, l}], onChoice(choix) }
   const col = (v) => '<div class="conflict-col"><h4>' + esc(v.label) + '</h4>' + v.lignes.map((l) => '<div>' + esc(l) + '</div>').join('') + '</div>';
   openModal({
     title: 'Deux versions de ' + o.objet + ' existent',
     body: '<p class="muted" style="font-size:.78rem">Une autre personne ou un autre appareil a modifié cet élément pendant que vous travailliez (réponse 409 du serveur). Rien n\'est perdu : choisissez.</p>' +
       '<div class="conflict-cols">' + col(o.mine) + col(o.theirs) + '</div>' +
-      '<label class="radio-row"><input type="radio" name="cf" value="mienne" checked> Garder ma version</label>' +
-      '<label class="radio-row"><input type="radio" name="cf" value="sienne"> Garder l\'autre version</label>' +
-      '<label class="radio-row"><input type="radio" name="cf" value="fusion"> Fusionner à la main</label>',
+      (o.choix || [{ v: 'mienne', l: 'Garder ma version' }, { v: 'sienne', l: 'Garder l\'autre version' }, { v: 'fusion', l: 'Fusionner à la main' }])
+        .map((c, i) => '<label class="radio-row"><input type="radio" name="cf" value="' + c.v + '"' + (i === 0 ? ' checked' : '') + '> ' + esc(c.l) + '</label>').join(''),
     confirmLabel: 'Appliquer',
     onConfirm: (b) => { const v = $('input[name="cf"]:checked', b).value; if (o.onChoice) o.onChoice(v); }
   });

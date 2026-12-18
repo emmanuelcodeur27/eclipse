@@ -16,24 +16,15 @@
   <div class="relative z-10 max-w-md mx-auto min-h-screen px-5 py-8 flex flex-col justify-center">
     <section class="view-panel text-center space-y-4">
       <a href="connexion.html" class="self-start inline-flex items-center gap-1 text-sm text-slate-300 hover:text-white"><span data-icon="back" data-cls="w-4 h-4"></span>Retour</a>
-      <h1 class="text-2xl font-extrabold">Créer un <span class="text-amberbrand-500">compte</span> !</h1>
+      <h1 class="text-2xl font-extrabold">Pas encore de <span class="text-amberbrand-500">compte</span> ?</h1>
       <p class="text-sm text-slate-200">Espace Professeur</p>
-      <form data-auth="teacher-signup" novalidate class="glass-glow p-4 space-y-3 text-left">
-        <label class="field"><span data-icon="user" data-cls="w-5 h-5 text-slate-300"></span>
-          <input name="name" type="text" placeholder="Nom complet" autocomplete="name" /></label>
-        <label class="field"><span data-icon="send" data-cls="w-5 h-5 text-slate-300"></span>
-          <input name="email" type="email" placeholder="Email" autocomplete="email" /></label>
-        <label class="field"><span data-icon="lock" data-cls="w-5 h-5 text-slate-300"></span>
-          <input name="password" type="password" placeholder="Mot de passe" autocomplete="new-password" />
-          <button type="button" data-eye class="text-slate-300" aria-label="Afficher le mot de passe"></button></label>
-        <label class="field"><span data-icon="lock" data-cls="w-5 h-5 text-slate-300"></span>
-          <input name="confirm" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password" />
-          <button type="button" data-eye class="text-slate-300" aria-label="Afficher le mot de passe"></button></label>
-        <p data-err class="hidden text-xs text-rose-300 text-center"></p>
-        <button type="submit" class="btn-grad w-full"><span data-icon="userplus" data-cls="w-5 h-5"></span>S'inscrire</button>
-        <div class="divider">ou</div>
-        <a href="connexion.html" class="btn-outline w-full"><span data-icon="login" data-cls="w-5 h-5"></span>Se connecter</a>
-      </form>
+      <div class="glass-glow p-4 space-y-3 text-left">
+        <!-- Pas d'inscription libre (spec A2) : l'administrateur crée le compte et remet un code d'activation. -->
+        <p class="text-sm text-slate-200">Les comptes professeurs sont créés par l'administrateur de l'établissement. Il vous remet un <strong>code d'activation</strong> : vous choisissez alors votre mot de passe.</p>
+        <a href="../commun/activation.html" class="btn-grad w-full"><span data-icon="check" data-cls="w-5 h-5"></span><span data-i18n="auth.code">J'ai un code d'activation (première fois)</span></a>
+        <div class="divider" data-i18n="auth.ou">ou</div>
+        <a href="connexion.html" class="btn-outline w-full"><span data-icon="login" data-cls="w-5 h-5"></span><span data-i18n="auth.connexion">Se connecter</span></a>
+      </div>
     </section>
   </div>
   <script src="../assets/js/commun.js"></script>

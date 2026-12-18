@@ -6,3 +6,4 @@ node_modules/
 backend/staticfiles/
 .playwright-mcp/
 .pytest_cache/
+backend/sauvegardes/

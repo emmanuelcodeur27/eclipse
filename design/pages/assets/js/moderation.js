@@ -44,7 +44,7 @@
 
   /* ---- Contextes qui PROTÈGENT un message (ne pas bloquer à tort) ---- */
   const SCOLAIRE = mot(['cours', 'exercices?', 'devoirs?', 'lecons?', 'sujets?', 'notes?', 'examens?', 'bac', 'bepc', 'interro\\w*', 'evaluations?', 'classe',
-    'maths?', 'mathematiques?', 'physique', 'chimie', 'svt', 'francais', 'anglais', 'histoire', 'geo\\w*', 'philo\\w*', 'fractions?', 'equations?', 'inequations?',
+    'maths?', 'mathematiques?', 'physique', 'chimie', 'svt', 'francais', 'anglais', 'histoire', 'geo\\w*', 'philo\\w*', 'fractions?', 'vecteurs?', 'colineai\\w*', 'coordonnees', 'chasles', 'equations?', 'inequations?',
     'intervalles?', 'competences?', 'explications?', 'expliquer', 'comprends?', 'comprendre', 'compris', 'questions?', 'corrections?', 'corriger', 'diagnostic', 'revisions?',
     'reviser', 'apprendre', 'apprentissages?', 'orientation', 'series?', 'filieres?', 'professeur', 'prof', 'monsieur', 'madame', 'absences?', 'absent', 'retard',
     'aide', 'aider', 'difficultes?', 'resultats?', 'moyenne', 'progres', 'travail', 'travailler', 'calcul\\w*', 'methode', 'reponses?', 'chapitre', 'manuel', 'parcours',

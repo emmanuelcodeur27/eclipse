@@ -9,14 +9,15 @@
   <link rel="stylesheet" href="../assets/css/staff.css" />
   <link rel="stylesheet" href="../assets/css/commun.css" />
 </head>
-<body data-page="packs" data-title="Packs de matière" data-sub="Séries A et C : contenu installé et mises à jour">
+<body data-page="packs" data-title="Packs de matière" data-sub="Série C : contenu installé et mises à jour">
   <div class="bg-orbs" aria-hidden="true"><div class="orb orb-orange"></div><div class="orb orb-blue"></div></div>
   <div id="appRoot" class="relative z-10 max-w-md md:max-w-3xl lg:max-w-5xl mx-auto min-h-screen flex flex-col pb-24">
     <main class="flex-1 px-4 sm:px-6 pt-4 space-y-5">
-      <p class="text-xs text-slate-300">Complet : prêt pour les élèves. Réduit : peu d'exercices. Squelette : affiché « En préparation » et non cliquable côté élève. <span class="tag tag-simule">Simulé</span></p>
+      <p class="text-xs text-slate-300">Packs installés sur le serveur (commande importer_packs). Complet : prêt pour les élèves. Réduit : peu d'exercices. Squelette : affiché « En préparation » et non cliquable côté élève.</p>
       <div id="packsListe" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       <section class="card p-4 space-y-2">
-        <h2 class="font-bold">Graphe des compétences : Mathématiques</h2>
+        <h2 id="packGrapheTitre" class="font-bold">Graphe des compétences</h2>
+        <p class="text-[11px] text-slate-400">Une flèche va du prérequis vers la compétence qui en dépend.</p>
         <div class="card-in p-2 overflow-x-auto" id="packGraphe"></div>
       </section>
     </main>

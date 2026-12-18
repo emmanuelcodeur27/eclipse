@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pack SARAH : questions.json",
+  "type": "object",
+  "required": [
+    "questions"
+  ],
+  "properties": {
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "competence",
+          "type",
+          "difficulte",
+          "p_slip",
+          "p_guess",
+          "question",
+          "choix",
+          "reponse"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "competence": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}[0-9]{1,2}$"
+          },
+          "type": {
+            "enum": [
+              "qcm"
+            ]
+          },
+          "difficulte": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "p_slip": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.5
+          },
+          "p_guess": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.5
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "choix": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 2
+          },
+          "reponse": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "indice": {
+            "type": "string"
+          },
+          "explication_erreur": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

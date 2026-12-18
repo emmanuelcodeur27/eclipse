@@ -22,12 +22,18 @@
           </div>
           <div class="flex flex-wrap gap-2">
             <button id="btnCreerProf" type="button" class="btn-grad sm">+ Professeur</button>
+            <button id="btnCreerEleve" type="button" class="btn-grad sm">+ Élève</button>
             <button id="btnImporter" type="button" class="btn-outline sm">Importer des élèves</button>
             <button id="btnImprimerCodes" type="button" class="btn-outline sm">Imprimer les codes</button>
           </div>
         </div>
         <div class="overflow-x-auto"><table id="comptesTable" class="data-table"></table></div>
-        <p class="text-[11px] text-slate-400 no-print">Un élève active son compte sur la page « Activer mon compte » avec son code. Un nouveau code annule l'ancien mot de passe (élève qui l'a oublié).</p>
+        <p class="text-[11px] text-slate-400 no-print">Chaque compte reçoit un code d'activation personnel, valable 7 jours et utilisable une seule fois, sur la page « Activer mon compte ». Un nouveau code annule l'ancien mot de passe (compte qui l'a oublié).</p>
+      </section>
+      <section id="codesSection" class="card p-4 sm:p-5 space-y-3" style="display:none">
+        <h2 class="font-bold">Codes à remettre</h2>
+        <p class="text-[11px] text-slate-400 no-print">Les codes ne sont affichés qu'une fois (ils sont enregistrés hachés sur le serveur). Imprimez-les avant de quitter la page.</p>
+        <div class="overflow-x-auto"><table id="codesTable" class="data-table"></table></div>
       </section>
     </main>
   </div>

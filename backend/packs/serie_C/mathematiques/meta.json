@@ -1,0 +1,14 @@
+{
+  "matiere": "Mathématiques",
+  "serie": "C",
+  "niveau": "seconde",
+  "version": "1.0",
+  "chapitre": "Vecteurs",
+  "completude": "complet",
+  "langues": [
+    "fr"
+  ],
+  "auteurs": "Équipe NAWEIL",
+  "source": "Programme de mathématiques de seconde, chapitre Vecteurs (banque validée)",
+  "note": "Contenu pédagogique réel ; les élèves et les résultats de la démo sont simulés. Langues africaines : à ajouter après relecture par un locuteur (le français est affiché en attendant)."
+}

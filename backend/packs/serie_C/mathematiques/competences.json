@@ -1,0 +1,64 @@
+{
+  "competences": [
+    {
+      "code": "VE1",
+      "titre": "Notion de vecteur (direction, sens, longueur, égalité)",
+      "ordre": 1
+    },
+    {
+      "code": "VE2",
+      "titre": "Somme de vecteurs (relation de Chasles)",
+      "ordre": 2
+    },
+    {
+      "code": "VE3",
+      "titre": "Produit d'un vecteur par un réel",
+      "ordre": 3
+    },
+    {
+      "code": "VE4",
+      "titre": "Coordonnées d'un vecteur dans un repère",
+      "ordre": 4
+    },
+    {
+      "code": "VE5",
+      "titre": "Colinéarité de deux vecteurs",
+      "ordre": 5
+    },
+    {
+      "code": "VE6",
+      "titre": "Alignement de points et parallélisme de droites",
+      "ordre": 6
+    }
+  ],
+  "prerequis": [
+    [
+      "VE2",
+      "VE1"
+    ],
+    [
+      "VE3",
+      "VE1"
+    ],
+    [
+      "VE4",
+      "VE1"
+    ],
+    [
+      "VE5",
+      "VE3"
+    ],
+    [
+      "VE5",
+      "VE4"
+    ],
+    [
+      "VE6",
+      "VE5"
+    ],
+    [
+      "VE6",
+      "VE2"
+    ]
+  ]
+}

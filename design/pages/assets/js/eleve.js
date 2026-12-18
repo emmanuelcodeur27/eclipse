@@ -19,27 +19,27 @@ const STORAGE_KEY = 'sarah_eleve_v4:' + (student ? student.id : 'anonyme');
 
 /* Banque d'exercices (reprise de app.js, avec indice et explication d'erreur pour E6) */
 const EXERCISES_BANK = {
-  '14': { titre: 'Calculs & Fractions', comp: 'FR1', items: [
-    { q: 'Calcule : 2/5 + 1/5', choices: ['3/10', '3/5', '1/5'], answer: 1, hint: 'Le nombre du bas est le même : on ne le change pas.', erreur: 'On additionne seulement les numérateurs : 2 + 1 = 3. Le dénominateur reste 5.' },
-    { q: 'Calcule : 4/7 - 1/7', choices: ['3/7', '3/0', '5/7'], answer: 0, hint: 'On soustrait les nombres du haut.', erreur: '4 − 1 = 3 en haut, et 7 reste en bas : 3/7.' },
-    { q: 'Complète : 1/4 + ... = 3/4', choices: ['1/4', '2/4', '4/4'], answer: 1, hint: 'Combien faut-il ajouter à 1 pour faire 3 ?', erreur: '1 + 2 = 3, donc il manque 2/4.' },
-    { q: 'Calcule : 3/8 + 2/8', choices: ['5/16', '5/8', '1/8'], answer: 1, hint: 'Ne touche pas au 8.', erreur: 'Erreur fréquente : additionner aussi les 8. Le bon résultat est 5/8.' },
-    { q: 'Simplifie 4/8', choices: ['1/2', '2/3', '3/4'], answer: 0, hint: 'Divise le haut et le bas par le même nombre.', erreur: '4 et 8 se divisent par 4 : 4/8 = 1/2.' }
+  '14': { titre: 'Vecteurs : coordonnées', comp: 'VE4', items: [
+    { q: 'A(1 ; 2) et B(4 ; 7). Coordonnées du vecteur AB ?', choices: ['(5 ; 9)', '(3 ; 5)', '(−3 ; −5)'], answer: 1, hint: 'Arrivée moins départ : B moins A.', erreur: 'AB = (4 − 1 ; 7 − 2) = (3 ; 5).' },
+    { q: 'A(3 ; 6) et B(1 ; 2). Coordonnées du vecteur AB ?', choices: ['(−2 ; −4)', '(2 ; 4)', '(4 ; 8)'], answer: 0, hint: 'Toujours B moins A, même si c\'est négatif.', erreur: 'AB = (1 − 3 ; 2 − 6) = (−2 ; −4). A moins B donne le vecteur BA.' },
+    { q: 'u(1 ; 3) et v(2 ; −1). Coordonnées de u + v ?', choices: ['(2 ; −3)', '(3 ; 4)', '(3 ; 2)'], answer: 2, hint: 'Additionne les x entre eux, puis les y.', erreur: '1 + 2 = 3 et 3 + (−1) = 2 : (3 ; 2).' },
+    { q: 'A(1 ; 1) et AB(2 ; −3). Coordonnées de B ?', choices: ['(3 ; −2)', '(−1 ; 4)', '(1 ; −3)'], answer: 0, hint: 'xB − 1 = 2 et yB − 1 = −3.', erreur: 'xB = 3 et yB = −2 : B(3 ; −2).' },
+    { q: 'A(0 ; 0) et B(5 ; −2). Coordonnées du vecteur AB ?', choices: ['(−5 ; 2)', '(5 ; −2)', '(5 ; 2)'], answer: 1, hint: 'Quand A est l\'origine, AB a les coordonnées de B.', erreur: 'AB = (5 − 0 ; −2 − 0) = (5 ; −2).' }
   ] },
-  '12': { titre: 'Inégalités & Intervalles', comp: 'IN1', items: [
-    { q: 'Si x + 3 > 7, alors :', choices: ['x > 4', 'x < 4', 'x > 10'], answer: 0, hint: 'Enlève 3 des deux côtés.', erreur: 'x + 3 > 7 donne x > 7 − 3, donc x > 4.' },
-    { q: "L'intervalle ]1 ; 4] contient :", choices: ['1 mais pas 4', '4 mais pas 1', 'ni 1 ni 4'], answer: 1, hint: 'Regarde le sens des crochets.', erreur: 'Le crochet ] devant 1 l\'exclut ; le crochet ] après 4 l\'inclut.' },
-    { q: 'Si 2x <= 10, alors :', choices: ['x <= 5', 'x >= 5', 'x <= 20'], answer: 0, hint: 'Divise par 2 (nombre positif).', erreur: 'On divise par 2 sans changer le sens : x ≤ 5.' },
-    { q: 'Quel nombre appartient à [0 ; 3] ?', choices: ['-1', '2', '5'], answer: 1, hint: 'Entre 0 et 3.', erreur: 'Seul 2 est entre 0 et 3.' }
+  '12': { titre: 'Somme et produit par un réel', comp: 'VE2', items: [
+    { q: 'Vecteur AB + vecteur BC =', choices: ['le vecteur CA', 'le vecteur AC', 'le vecteur BA'], answer: 1, hint: 'Relation de Chasles.', erreur: 'La lettre du milieu disparaît : AB + BC = AC.' },
+    { q: 'Vecteur AB + vecteur BA =', choices: ['le vecteur nul', '2 fois le vecteur AB', 'le vecteur BA'], answer: 0, hint: 'On revient au point de départ.', erreur: 'AB + BA = AA : le vecteur nul.' },
+    { q: 'u(2 ; −1). Coordonnées de 3u ?', choices: ['(5 ; 2)', '(6 ; −1)', '(6 ; −3)'], answer: 2, hint: 'Multiplie chaque coordonnée par 3.', erreur: '3 × 2 = 6 et 3 × (−1) = −3 : (6 ; −3).' },
+    { q: 'u(4 ; 6). Coordonnées de (1/2)u ?', choices: ['(2 ; 3)', '(8 ; 12)', '(4,5 ; 6,5)'], answer: 0, hint: 'Multiplier par 1/2, c\'est diviser par 2.', erreur: '4 ÷ 2 = 2 et 6 ÷ 2 = 3 : (2 ; 3).' }
   ] },
-  '13': { titre: 'Équations linéaires', comp: 'EQ1', items: [
-    { q: 'Résous : x + 5 = 12', choices: ['x = 7', 'x = 17', 'x = 5'], answer: 0, hint: 'Enlève 5 des deux côtés.', erreur: 'x = 12 − 5 = 7.' },
-    { q: 'Résous : 3x = 15', choices: ['x = 3', 'x = 5', 'x = 45'], answer: 1, hint: 'Divise par 3.', erreur: 'x = 15 ÷ 3 = 5.' },
-    { q: 'Résous : 2x - 4 = 6', choices: ['x = 1', 'x = 5', 'x = 10'], answer: 1, hint: 'Ajoute 4, puis divise par 2.', erreur: '2x = 10, donc x = 5.' },
-    { q: 'Si x - 2 = 9, alors x vaut :', choices: ['7', '11', '18'], answer: 1, hint: 'Ajoute 2.', erreur: 'x = 9 + 2 = 11.' }
+  '13': { titre: 'Colinéarité et alignement', comp: 'VE5', items: [
+    { q: 'u(2 ; 3) et v(4 ; 6) sont-ils colinéaires ?', choices: ['Non', 'Oui, car v = 2u', 'On ne peut pas savoir'], answer: 1, hint: 'Compare : 4 = 2 × 2 et 6 = 2 × 3.', erreur: 'v = 2u : ils sont colinéaires.' },
+    { q: 'u(1 ; 2) et v(3 ; 5). Que vaut x·y′ − y·x′ ?', choices: ['1', '11', '−1'], answer: 2, hint: '1 × 5 − 2 × 3.', erreur: '5 − 6 = −1 ≠ 0 : u et v ne sont pas colinéaires.' },
+    { q: 'Pour quel k les vecteurs u(3 ; k) et v(6 ; 4) sont-ils colinéaires ?', choices: ['k = 2', 'k = 4', 'k = 8'], answer: 0, hint: 'Écris 3 × 4 − k × 6 = 0.', erreur: '12 − 6k = 0, donc k = 2.' },
+    { q: 'A(1 ; 2), B(3 ; 6), C(4 ; 8). Les points sont-ils alignés ?', choices: ['Non', 'Seulement si A est le milieu', 'Oui, AB et AC sont colinéaires'], answer: 2, hint: 'Calcule AB et AC, puis teste la colinéarité.', erreur: 'AB = (2 ; 4), AC = (3 ; 6) : 2 × 6 − 4 × 3 = 0, donc alignés.' }
   ] }
 };
-const SUJET_DE_COMP = { FR1: '14', FR2: '14', CL1: '13', EQ1: '13', IN1: '12' };
+const SUJET_DE_COMP = { VE1: '12', VE2: '12', VE3: '12', VE4: '14', VE5: '13', VE6: '13' };
 
 const INITIAL_STATE = {
   xp: 0, startMastery: 0, finishedExercises: 0, totalExercises: 12,
@@ -87,7 +87,7 @@ let state = loadState();
 
 /* Classe et série de l'élève (la série vient de son compte, il ne la choisit pas) */
 function maClasse() { return student && student.classId ? db.classes.find((c) => c.id === student.classId) : null; }
-function maSerie() { const c = maClasse(); return (c && c.serie) || 'A'; }
+function maSerie() { const c = maClasse(); return (c && c.serie) || 'C'; }
 
 /* ========================= AFFICHAGE COMMUN (repris de app.js) ========================= */
 function renderUI() {
@@ -139,7 +139,7 @@ function renderUI() {
     if (byId('badgeMat_' + k)) byId('badgeMat_' + k).textContent = pct === 100 ? 'Acquis' : pct > 0 ? 'En cours' : '0%';
   });
   const comps = { fractions: comp.s14Pct, equations: comp.s13Pct, inegalites: comp.s12Pct };
-  const labels = { fractions: 'Fractions (Base)', equations: 'Équations 1er d.', inegalites: 'Inégalités' };
+  const labels = { fractions: 'Coordonnées (VE4)', equations: 'Colinéarité (VE5)', inegalites: 'Somme et produit (VE2, VE3)' };
   Object.keys(comps).forEach((k) => {
     const pct = comps[k];
     if (byId('comp_' + k)) byId('comp_' + k).textContent = labels[k] + ' : ' + pct + '%';
@@ -350,9 +350,9 @@ PAGES.parcours = function () {
 
 /* Spec E5 : explication courte bilingue */
 PAGES.explication = function () {
-  const code = param('comp') || 'FR1';
+  const code = param('comp') || 'VE4';
   const c = SIM.comp(code) || SIM.competences[0];
-  const e = SIM.explications[code] || { titre: c.titre, fr: 'Explication validée à rédiger par l\'équipe pour cette compétence.', simple: 'Explication simplifiée à rédiger.', exemple: '', traduction: null, origine: 'banque', source: 'Banque validée', glossaire: [] };
+  let e = SIM.explications[code] || { titre: c.titre, fr: 'Explication validée à rédiger par l\'équipe pour cette compétence.', simple: 'Explication simplifiée à rédiger.', exemple: '', traduction: null, origine: 'banque', source: 'Banque validée', glossaire: [] };
   let simple = !!state.prefs.simplifie;
   function render() {
     const af = state.prefs.langue === 'af';
@@ -363,9 +363,24 @@ PAGES.explication = function () {
     $('#expOrigine').innerHTML = (e.origine === 'ia' ? '<span class="tag tag-ia">Généré par IA</span>' : e.origine === 'prof' ? '<span class="tag tag-prof">Rédigé par un enseignant</span>' : '<span class="tag tag-banque">Banque validée</span>') +
       ' <button type="button" class="link-discret" id="expSource" style="margin:0">Source</button>';
     $('#expSource').addEventListener('click', () => showToast('Source : ' + e.source));
+    if (e.validePar) $('#expOrigine').insertAdjacentHTML('beforeend', '<span class="muted" style="font-size:.78rem">Validé par ' + esc(e.validePar) + '</span>');
     $('#expGlossaire').innerHTML = '<tr><th>Français</th><th>' + esc(SIM.langueAfricaine.nom) + '</th></tr>' +
       e.glossaire.map((g) => '<tr><td>' + esc(g.fr) + '</td><td>' + (g.af ? esc(g.af) : '<span class="muted">à compléter</span>') + '</td></tr>').join('');
     if (iaMode() === 'aucun') $('#expModeIA').style.display = 'block';
+  }
+  /* Contenu réel du serveur (GET /api/explication/<code>/) : seulement ce qu'un prof a validé.
+     Sans réseau, on garde le texte enregistré dans la page. */
+  function chargerServeur() {
+    const langue = state.prefs.langue === 'af' ? SIM.langueAfricaine.code : 'fr';
+    Serveur.get('/api/explication/' + encodeURIComponent(code) + '/?langue=' + langue).then((r) => {
+      if (!r.ok || !r.data) return;
+      const d = r.data;
+      e = { titre: d.titre, fr: d.texte, simple: d.simple || d.texte, exemple: d.exemple || '',
+        traduction: d.traduction_disponible && d.langue !== 'fr' ? d.texte : null,
+        origine: 'banque', source: d.source + ' • validé par ' + d.valide_par, validePar: d.valide_par,
+        glossaire: (d.glossaire || []).filter((g) => g.langue === 'fr').map((g) => ({ fr: g.terme, af: '' })) };
+      render();
+    });
   }
   $('#btnAudioExp').addEventListener('click', () => speakText($('#expTexte').textContent));
   $('#btnCompris').addEventListener('click', () => { state.explicationsLues[code] = true; saveState(state); location.href = 'exercice.html?sujet=' + (SUJET_DE_COMP[code] || '14'); });
@@ -374,21 +389,24 @@ PAGES.explication = function () {
     mutate((d) => { d.signaux.push({ id: uid('sg_'), eleveId: student.id, eleve: student.name, type: 'pas_compris', comp: code, date: Date.now() }); });
     simple = true; render(); showToast('Ton professeur sera prévenu. Voici une explication plus simple.');
   });
-  window.addEventListener('sarah:langue', render);
+  window.addEventListener('sarah:langue', () => { render(); chargerServeur(); });
   render();
+  chargerServeur();
 };
 
 /* Spec E6 : exercice (le lecteur de questions de app.js, complété) */
 PAGES.exercice = function () {
   const sujet = param('sujet') || '14';
   const bank = EXERCISES_BANK[sujet] || EXERCISES_BANK['14'];
-  const list = bank.items;
+  let list = bank.items;
   let idx = sujet === '14' ? Math.min(state.s14Done, list.length - 1) : 0;
   let choix = null, reussis = 0, echecsSuite = 0, faits = 0;
   $('#exoTitre').textContent = bank.titre;
   function render() {
     const item = list[idx]; choix = null;
-    $('#exoCompteur').textContent = 'Exercice ' + (idx + 1) + ' sur ' + list.length;
+    $('#exoCompteur').innerHTML = 'Exercice ' + (idx + 1) + ' sur ' + list.length +
+      (item.source === 'ia' ? ' <span class="tag tag-ia">Généré par IA</span> <span style="font-size:.78rem">validé par ' + esc(item.validePar) + '</span>' + (item.simule ? ' <span class="tag tag-simule">Simulé</span>' : '') :
+        item.validePar ? ' <span style="font-size:.78rem">• banque validée</span>' : '');
     $('#exoQuestion').textContent = item.q;
     $('#exoFeedback').innerHTML = ''; $('#exoIndice').style.display = 'none';
     $('#btnValider').style.display = ''; $('#btnSuivantExo').style.display = 'none';
@@ -433,7 +451,18 @@ PAGES.exercice = function () {
     if (idx + 1 < list.length) { idx += 1; render(); }
     else location.href = 'fin-seance.html?sujet=' + sujet + '&ok=' + reussis + '&n=' + faits;
   });
-  render();
+  /* Exercices réels du serveur (GET /api/exercices/?competence=) : seulement ceux qu'un prof
+     a validés, y compris ceux de l'IA. Sans réseau, on garde les exercices de la page. */
+  const comps = Object.keys(SUJET_DE_COMP).filter((k) => SUJET_DE_COMP[k] === sujet);
+  $('#exoQuestion').textContent = 'Chargement des exercices…';
+  Promise.all(comps.map((c) => Serveur.get('/api/exercices/?competence=' + c))).then((reps) => {
+    if (reps.every((r) => r.ok)) {
+      const items = [].concat(...reps.map((r) => r.data)).map((x) => ({ q: x.question, choices: x.choix, answer: x.reponse,
+        hint: x.indice, erreur: x.explication_erreur, source: x.source, simule: x.simule, validePar: x.valide_par }));
+      if (items.length) { list = items; idx = sujet === '14' ? Math.min(state.s14Done, list.length - 1) : 0; }
+    }
+    render();
+  });
 };
 
 /* Spec E7 : fin de séance */

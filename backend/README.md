@@ -71,7 +71,7 @@ backend/
     ia/             les 3 moteurs d'IA (externe, Ollama, aucun)
     messagerie/     messages prof <-> élève modérés
     recherche/      simulations, coûts, équité, correctifs
-  packs/serie_A|C|D/  packs JSON (une matière = un dossier)
+  packs/serie_C/        packs JSON (une matière = un dossier)
   templates/ static/  pages et fichiers du frontend (intégration plus tard)
   tests/            tests du socle
 ```

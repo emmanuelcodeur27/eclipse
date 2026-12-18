@@ -2,6 +2,9 @@
    SARAH - Espace administrateur (ENTIÈREMENT AJOUTÉ : absent de codeexple)
    A1 accueil (synchro, modèle d'IA, sauvegardes, paramètres)
    A2 comptes, A3 packs de matière, R1 résultats, R2 équité.
+   BRANCHÉ SUR L'API (Emmanuelcodeur) : A2 en entier ; dans A1 les compteurs,
+   les sauvegardes, l'export et les paramètres. Synchronisation (Sarah) et
+   modèle d'IA (JD) restent simulés, avec l'étiquette « Simulé ».
    Même style que l'espace professeur (staff.css + Tailwind).
    R2 est aussi ouvert en LECTURE SEULE aux professeurs (?lecture=1).
    ===================================================================== */
@@ -20,8 +23,9 @@ if (PAGE === 'equite' && LECTURE) {
 }
 
 function loadParams() {
-  try { return Object.assign({ delaiValidation: 24, conservation: 7, donnees: 'simulees', sauvegardes: [] }, JSON.parse(localStorage.getItem(PARAMS_KEY)) || {}); }
-  catch (_) { return { delaiValidation: 24, conservation: 7, donnees: 'simulees', sauvegardes: [] }; }
+  /* Seul le choix « Données affichées » reste sur l'appareil ; délai et durée viennent du serveur. */
+  try { return Object.assign({ donnees: 'simulees' }, JSON.parse(localStorage.getItem(PARAMS_KEY)) || {}); }
+  catch (_) { return { donnees: 'simulees' }; }
 }
 function saveParams(p) { localStorage.setItem(PARAMS_KEY, JSON.stringify(p)); }
 const SIM_TAG = '<span class="tag tag-simule">Simulé</span>';
@@ -87,146 +91,242 @@ ADMIN_PAGES.accueil = function () {
   });
   renderIA();
 
-  // Sauvegardes
-  function renderSauvegardes() {
-    $('#sauvListe').innerHTML = p.sauvegardes.slice(-5).reverse().map((s) => '<li>' + fmtDate(s.date) + ' • ' + s.taille + '</li>').join('') || '<li class="text-slate-400">Aucune sauvegarde pour le moment.</li>';
+  // Sauvegardes (serveur : JSON vérifié) et export
+  async function renderSauvegardes() {
+    const r = await Serveur.get('/api/admin/sauvegardes/');
+    if (!r.ok) { $('#sauvListe').innerHTML = '<li class="text-rose-300">' + esc(Serveur.erreur(r, 'Liste indisponible.')) + '</li>'; return; }
+    $('#sauvListe').innerHTML = r.data.slice(0, 5).map((s) => '<li>' + fmtDate(s.cree_le) + ' • ' + (Math.round(s.taille / 1024 * 10) / 10) + ' Ko • ' +
+      (s.verifiee ? '<span class="text-emerald-300">vérifiée ✓</span>' : '<span class="text-amber-300">non vérifiée</span>') + '</li>').join('') || '<li class="text-slate-400">Aucune sauvegarde pour le moment.</li>';
   }
-  $('#btnSauver').addEventListener('click', () => {
-    const data = JSON.stringify(loadDB(), null, 2);
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
-    a.download = 'sarah-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json';
-    a.click();
-    p.sauvegardes.push({ date: Date.now(), taille: Math.round(data.length / 1024 * 10) / 10 + ' Ko' }); saveParams(p); renderSauvegardes();
-    showToast('Sauvegarde téléchargée.');
-  });
-  $('#fichierRestaurer').addEventListener('change', (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    const rd = new FileReader();
-    rd.onload = () => {
-      try {
-        const data = JSON.parse(rd.result);
-        openModal({ title: 'Restaurer la sauvegarde ?', body: '<p class="text-sm">Les données actuelles de cet appareil seront remplacées par celles du fichier « ' + esc(f.name) + ' ».</p>', confirmLabel: 'Restaurer',
-          onConfirm: () => { localStorage.setItem(DB_KEY, JSON.stringify(Object.assign(defaultDB(), data))); showToast('Sauvegarde restaurée.'); } });
-      } catch (_) { showToast('Fichier illisible : ce n\'est pas une sauvegarde Sarah.'); }
-    };
-    rd.readAsText(f);
+  $('#btnSauver').addEventListener('click', async () => {
+    $('#btnSauver').disabled = true;
+    const r = await Serveur.post('/api/admin/sauvegardes/');
+    $('#btnSauver').disabled = false;
+    if (!r.ok) return showToast(Serveur.erreur(r, 'Sauvegarde impossible.'));
+    showToast('Sauvegarde créée et vérifiée : ' + r.data.objets + ' objets.');
+    renderSauvegardes();
   });
   renderSauvegardes();
 
-  // Paramètres
-  $('#paramDelai').value = p.delaiValidation;
-  $('#paramConservation').value = p.conservation;
-  $('#paramDonnees').value = p.donnees;
-  $('#btnParams').addEventListener('click', () => {
-    p.delaiValidation = Number($('#paramDelai').value); p.conservation = Number($('#paramConservation').value); p.donnees = $('#paramDonnees').value;
-    saveParams(p); showToast('Paramètres enregistrés.');
+  // Paramètres (serveur) ; « Données affichées » reste local
+  const err = $('#paramErreur');
+  function choisir(sel, valeur) {
+    if (!Array.from(sel.options).some((o) => o.value === String(valeur))) sel.add(new Option(valeur + (sel.id === 'paramDelai' ? ' heures' : ' jours'), valeur));
+    sel.value = String(valeur);
+  }
+  Serveur.get('/api/admin/parametres/').then((r) => {
+    if (!r.ok) { err.textContent = Serveur.erreur(r, 'Paramètres indisponibles.'); err.classList.remove('hidden'); return; }
+    const v = {}; r.data.forEach((x) => { v[x.cle] = x.valeur; });
+    choisir($('#paramDelai'), v.delai_validation_h);
+    choisir($('#paramConservation'), v.blocage_refus_j);
   });
-  // Compteurs
-  db = loadDB();
-  $('#cntProfs').textContent = db.teachers.length;
-  $('#cntEleves').textContent = db.students.length;
-  $('#cntClasses').textContent = db.classes.length;
+  $('#paramDonnees').value = p.donnees;
+  $('#btnParams').addEventListener('click', async () => {
+    err.classList.add('hidden');
+    p.donnees = $('#paramDonnees').value; saveParams(p);
+    const r = await Serveur.put('/api/admin/parametres/', { delai_validation_h: Number($('#paramDelai').value), blocage_refus_j: Number($('#paramConservation').value) });
+    if (!r.ok) { err.textContent = Serveur.erreur(r, 'Enregistrement impossible.'); err.classList.remove('hidden'); return; }
+    showToast('Paramètres enregistrés.');
+  });
+
+  // Compteurs (serveur)
+  Serveur.get('/api/admin/comptes/').then((r) => {
+    if (!r.ok) return;
+    $('#cntProfs').textContent = r.data.filter((c) => c.role === 'enseignant').length;
+    $('#cntEleves').textContent = r.data.filter((c) => c.role === 'eleve').length;
+  });
+  Serveur.get('/api/admin/classes/').then((r) => { if (r.ok) $('#cntClasses').textContent = r.data.length; });
 };
 
 /* ========================= A2 : COMPTES ========================= */
 ADMIN_PAGES.comptes = function () {
   let onglet = 'eleves';
-  const code = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+  let comptes = [], classes = [];
+  const codes = []; // codes créés pendant cette visite : affichés une seule fois, à imprimer
+  const STATUT = { actif: 'Actif', en_attente: 'En attente d\'activation', desactive: 'Désactivé' };
+  const optionsClasses = () => classes.map((c) => '<option value="' + c.id + '">' + esc(c.nom) + ' (série ' + esc(c.serie) + ', ' + c.effectif + ' élèves)</option>').join('');
+
+  function garderCode(f) {
+    codes.push({ nom: f.nom_affichage, identifiant: f.identifiant, classe: f.classe, code: f.code_activation, expire: f.code_expire_le });
+    renderCodes();
+  }
+  function renderCodes() {
+    $('#codesSection').style.display = codes.length ? '' : 'none';
+    $('#comptesTable').closest('section').classList.toggle('no-print', codes.length > 0);
+    $('#codesTable').innerHTML = '<thead><tr><th>Nom</th><th>Identifiant</th><th>Classe</th><th>Code d\'activation</th><th>Valable jusqu\'au</th></tr></thead><tbody>' +
+      codes.map((c) => '<tr><td>' + esc(c.nom) + '</td><td>' + esc(c.identifiant) + '</td><td>' + esc(c.classe || '—') + '</td><td><strong class="text-amberbrand-400 text-base">' + esc(c.code) + '</strong></td><td>' + (c.expire ? fmtDate(c.expire) : '') + '</td></tr>').join('') + '</tbody>';
+  }
+
+  async function charger() {
+    const [r, rc] = await Promise.all([Serveur.get('/api/admin/comptes/'), Serveur.get('/api/admin/classes/')]);
+    if (!r.ok) { showToast(Serveur.erreur(r, 'Liste des comptes indisponible.')); return; }
+    comptes = r.data; classes = rc.ok ? rc.data : [];
+    render();
+  }
+
   function render() {
-    db = loadDB();
     $$('[data-onglet]').forEach((b) => b.classList.toggle('active', b.dataset.onglet === onglet));
     const t = $('#comptesTable');
+    const actions = (c) => '<td class="whitespace-nowrap"><button type="button" class="pill" data-code="' + c.id + '">Nouveau code</button> ' +
+      '<button type="button" class="pill" data-desac="' + c.id + '" data-etat="' + c.statut + '">' + (c.statut === 'desactive' ? 'Réactiver' : 'Désactiver') + '</button></td>';
+    const etat = (c) => STATUT[c.statut] + (c.statut === 'en_attente' && c.code_expire_le ? '<br><span class="text-[11px] text-slate-400">code valable jusqu\'au ' + fmtDate(c.code_expire_le) + '</span>' : '');
     if (onglet === 'eleves') {
-      t.innerHTML = '<thead><tr><th>Nom</th><th>Matricule</th><th>Classe</th><th>État</th><th></th></tr></thead><tbody>' + db.students.map((s) => {
-        const c = db.classes.find((x) => x.id === s.classId);
-        return '<tr><td>' + esc(s.name) + '</td><td>' + esc(s.matricule) + '</td><td>' + esc(c ? c.name : '—') + '</td><td>' + (s.desactive ? 'Désactivé' : s.claimed ? 'Actif' : 'Code : <strong>' + esc(s.activationCode || '—') + '</strong>') + '</td>' +
-          '<td class="whitespace-nowrap"><button type="button" class="pill" data-code="' + s.id + '">Nouveau code</button> <button type="button" class="pill" data-desac="' + s.id + '">' + (s.desactive ? 'Réactiver' : 'Désactiver') + '</button></td></tr>';
-      }).join('') + '</tbody>';
+      t.innerHTML = '<thead><tr><th>Nom</th><th>Matricule</th><th>Classe</th><th>État</th><th></th></tr></thead><tbody>' + comptes.filter((c) => c.role === 'eleve').map((c) =>
+        '<tr><td>' + esc(c.nom_affichage) + '</td><td>' + esc(c.identifiant) + '</td><td>' + esc(c.classe ? c.classe + ' (' + c.serie + ')' : '—') + '</td><td>' + etat(c) + '</td>' + actions(c) + '</tr>').join('') + '</tbody>';
     } else if (onglet === 'profs') {
-      t.innerHTML = '<thead><tr><th>Nom</th><th>Email</th><th>Classes</th><th>État</th></tr></thead><tbody>' + db.teachers.map((x) =>
-        '<tr><td>' + esc(x.name) + '</td><td>' + esc(x.email) + '</td><td>' + db.classes.filter((c) => c.teacherId === x.id).map((c) => esc(c.name)).join(', ') + '</td><td>' + (x.activationCode ? 'Code : <strong>' + esc(x.activationCode) + '</strong>' : 'Actif') + '</td></tr>').join('') + '</tbody>';
+      t.innerHTML = '<thead><tr><th>Nom</th><th>Email</th><th>État</th><th></th></tr></thead><tbody>' + comptes.filter((c) => c.role === 'enseignant').map((c) =>
+        '<tr><td>' + esc(c.nom_affichage) + '</td><td>' + esc(c.identifiant) + '</td><td>' + etat(c) + '</td>' + actions(c) + '</tr>').join('') + '</tbody>';
     } else {
-      t.innerHTML = '<thead><tr><th>Identifiant</th><th>Créé le</th></tr></thead><tbody>' + db.admins.map((a) => '<tr><td>' + esc(a.identifiant) + '</td><td>' + fmtDate(a.createdAt) + '</td></tr>').join('') + '</tbody>';
+      t.innerHTML = '<thead><tr><th>Identifiant</th><th>Note</th></tr></thead><tbody><tr><td>' + esc(admin.identifiant) + ' (vous)</td>' +
+        '<td class="text-slate-300">Les comptes administrateurs sont créés sur le serveur (commande createsuperuser) : ils ne se gèrent pas depuis cette page.</td></tr></tbody>';
     }
     if (!t.querySelector('tbody tr')) t.querySelector('tbody').innerHTML = '<tr><td colspan="5" class="text-slate-400">Aucun compte.</td></tr>';
     $$('[data-code]').forEach((b) => b.addEventListener('click', () => {
-      const c = code();
-      mutate((d) => { const s = d.students.find((x) => x.id === b.dataset.code); s.activationCode = c; s.claimed = false; s.passHash = null; });
-      render(); showToast('Nouveau code d\'activation : ' + c + ' (l\'ancien mot de passe ne marche plus).');
+      const c = comptes.find((x) => x.id === b.dataset.code);
+      openModal({ title: 'Nouveau code pour ' + c.nom_affichage + ' ?', confirmLabel: 'Créer le code',
+        body: '<p class="text-sm">L\'ancien code et l\'ancien mot de passe ne marcheront plus. Le compte repasse « en attente d\'activation ».</p>',
+        onConfirm: () => { Serveur.post('/api/admin/comptes/' + c.id + '/code/').then((r) => {
+          if (!r.ok) return showToast(Serveur.erreur(r, 'Opération impossible.'));
+          garderCode(r.data); charger(); showToast('Nouveau code : ' + r.data.code_activation);
+        }); } });
     }));
-    $$('[data-desac]').forEach((b) => b.addEventListener('click', () => { mutate((d) => { const s = d.students.find((x) => x.id === b.dataset.desac); s.desactive = !s.desactive; }); render(); }));
+    $$('[data-desac]').forEach((b) => b.addEventListener('click', async () => {
+      const action = b.dataset.etat === 'desactive' ? 'reactiver' : 'desactiver';
+      const r = await Serveur.post('/api/admin/comptes/' + b.dataset.desac + '/' + action + '/');
+      if (!r.ok) return showToast(Serveur.erreur(r, 'Opération impossible.'));
+      showToast(action === 'desactiver' ? 'Compte désactivé : il ne peut plus se connecter.' : 'Compte réactivé.');
+      charger();
+    }));
   }
   $$('[data-onglet]').forEach((b) => b.addEventListener('click', () => { onglet = b.dataset.onglet; render(); }));
+
+  /* La fenêtre reste ouverte (onConfirm renvoie false) tant que le serveur n'a pas
+     répondu ; en cas d'erreur, le message s'affiche dedans. */
+  function messageModal(t) { const e = $('#shModalErr'); e.textContent = t; e.style.display = 'block'; }
+  function creer(corps, b, ongletApres) {
+    const zone = { set textContent(t) { messageModal(t); } };
+    zone.textContent = 'Création en cours…';
+    Serveur.post('/api/admin/comptes/', corps).then((r) => {
+      if (!r.ok) { zone.textContent = Serveur.erreur(r, 'Création impossible.'); return; }
+      closeModal(); garderCode(r.data); onglet = ongletApres; charger();
+      showToast('Compte créé. Code d\'activation : ' + r.data.code_activation);
+    });
+    return false; // fermée par closeModal() après la réponse
+  }
   $('#btnCreerProf').addEventListener('click', () => openModal({
     title: 'Créer un compte professeur',
     body: '<input id="cpNom" class="inp" placeholder="Nom complet" /><input id="cpEmail" class="inp" placeholder="Email" />' +
       '<p class="text-[11px] text-slate-400">Un code d\'activation est créé. Le professeur choisit son mot de passe à la première connexion (spec PC3).</p>',
     confirmLabel: 'Créer',
-    onConfirm: (b) => {
-      const nom = $('#cpNom', b).value.trim(), email = $('#cpEmail', b).value.trim().toLowerCase();
-      if (nom.length < 3) return 'Nom trop court.';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Email invalide.';
-      const c = code();
-      const err = mutate((d) => {
-        if (d.teachers.some((t) => t.email === email)) return 'Cet email existe déjà.';
-        d.teachers.push({ id: uid('t_'), name: nom, email: email, passHash: null, activationCode: c, school: '', subject: '', settings: { bilingual: true, offline: true, ai: false }, createdAt: Date.now() });
-      });
-      if (err) return err;
-      onglet = 'profs'; render(); showToast('Compte créé. Code d\'activation : ' + c);
-    }
+    onConfirm: (b) => creer({ role: 'enseignant', nom_affichage: $('#cpNom', b).value.trim(), identifiant: $('#cpEmail', b).value.trim() }, b, 'profs')
   }));
-  $('#btnImporter').addEventListener('click', () => openModal({
-    title: 'Importer une liste d\'élèves', wide: true,
-    body: '<p class="text-xs text-slate-300">Une ligne par élève : <code>Nom ; Matricule</code>. Chaque élève reçoit un code d\'activation à imprimer.</p>' +
-      '<textarea id="impTexte" class="inp" rows="6" placeholder="Élève simulé 01 ; 26A0001&#10;Élève simulé 02 ; 26A0002"></textarea>',
-    confirmLabel: 'Importer',
-    onConfirm: (b) => {
-      const lignes = $('#impTexte', b).value.split('\n').map((l) => l.split(';').map((x) => x.trim())).filter((l) => l[0] && l[1]);
-      if (!lignes.length) return 'Aucune ligne valide (format : Nom ; Matricule).';
-      let n = 0;
-      mutate((d) => {
-        lignes.forEach(([nom, mat]) => {
-          mat = mat.toUpperCase();
-          if (d.students.some((s) => s.matricule === mat)) return;
-          d.students.push({ id: uid('s_'), matricule: mat, name: nom, passHash: null, claimed: false, activationCode: code(), teacherId: null, classId: null, startScore: null, score: 0, history: [], competences: {}, results: [], notes: [], createdAt: Date.now() });
-          n++;
+  $('#btnCreerEleve').addEventListener('click', () => {
+    if (!classes.length) return showToast('Aucune classe sur le serveur : créez d\'abord une classe.');
+    openModal({
+      title: 'Créer un compte élève',
+      body: '<input id="ceNom" class="inp" placeholder="Nom complet" /><input id="ceMat" class="inp" placeholder="Matricule (ex : 26C0101)" />' +
+        '<select id="ceClasse" class="inp">' + optionsClasses() + '</select>' +
+        '<p class="text-[11px] text-slate-400">Un code d\'activation est créé. L\'élève choisit son mot de passe à la première connexion.</p>',
+      confirmLabel: 'Créer',
+      onConfirm: (b) => creer({ role: 'eleve', nom_affichage: $('#ceNom', b).value.trim(), identifiant: $('#ceMat', b).value.trim(), classe_id: $('#ceClasse', b).value }, b, 'eleves')
+    });
+  });
+  $('#btnImporter').addEventListener('click', () => {
+    if (!classes.length) return showToast('Aucune classe sur le serveur : créez d\'abord une classe.');
+    let apercu = null;
+    openModal({
+      title: 'Importer une liste d\'élèves', wide: true,
+      body: '<select id="impClasse" class="inp">' + optionsClasses() + '</select>' +
+        '<p class="text-xs text-slate-300">Une ligne par élève : <code>Nom ; Matricule</code> (80 au maximum). Chaque élève reçoit un code d\'activation à imprimer.</p>' +
+        '<textarea id="impTexte" class="inp" rows="6" placeholder="Élève simulé 01 ; 26C0101&#10;Élève simulé 02 ; 26C0102"></textarea>' +
+        '<div id="impApercu" class="text-xs space-y-1"></div>',
+      confirmLabel: 'Vérifier la liste',
+      onConfirm: (b) => {
+        const corps = { classe_id: $('#impClasse', b).value, csv: $('#impTexte', b).value };
+        const zone = $('#impApercu', b);
+        const bouton = $('#shModalOk');
+        if (!apercu || apercu.csv !== corps.csv || apercu.classe_id !== corps.classe_id) {
+          zone.textContent = 'Vérification…';
+          Serveur.post('/api/admin/comptes/import/', corps).then((r) => {
+            if (!r.ok) { zone.innerHTML = '<p class="text-rose-300">' + esc(Serveur.erreur(r, 'Liste refusée.')) + '</p>'; return; }
+            apercu = corps;
+            zone.innerHTML = '<p class="text-emerald-300 font-bold">' + r.data.valides.length + ' élève(s) prêts à créer dans ' + esc(r.data.classe) + '.</p>' +
+              (r.data.erreurs.length ? '<p class="text-amber-300 font-bold">' + r.data.erreurs.length + ' ligne(s) ignorée(s) :</p>' + r.data.erreurs.map((e) => '<p>Ligne ' + e.ligne + ' : ' + esc(e.motif) + ' <span class="text-slate-400">(' + esc(e.texte) + ')</span></p>').join('') : '') +
+              (r.data.valides.length ? '<p>Cliquez à nouveau pour créer les comptes.</p>' : '');
+            if (bouton && r.data.valides.length) bouton.textContent = 'Créer les comptes';
+          });
+          return false;
+        }
+        zone.textContent = 'Création des comptes…';
+        Serveur.post('/api/admin/comptes/import/', Object.assign({ confirmer: true }, corps)).then((r) => {
+          if (!r.ok) { zone.innerHTML = '<p class="text-rose-300">' + esc(Serveur.erreur(r, 'Import impossible.')) + '</p>'; return; }
+          closeModal(); r.data.crees.forEach(garderCode); onglet = 'eleves'; charger();
+          showToast(r.data.crees.length + ' élève(s) importé(s). Leurs codes sont en bas de la page.');
         });
-      });
-      onglet = 'eleves'; render(); showToast(n + ' élève(s) importé(s).');
-    }
-  }));
-  $('#btnImprimerCodes').addEventListener('click', () => window.print());
-  render();
+        return false;
+      }
+    });
+  });
+  $('#btnImprimerCodes').addEventListener('click', () => {
+    if (!codes.length) return showToast('Aucun code à imprimer : les codes ne sont affichés qu\'à leur création (créez un compte ou demandez un nouveau code).');
+    window.print();
+  });
+  charger();
 };
 
 /* ========================= A3 : PACKS DE MATIÈRE ========================= */
 ADMIN_PAGES.packs = function () {
-  const comp = { complet: ['Complet', 'tag-banque'], reduit: ['Réduit', 'tag-retard'], squelette: ['Squelette (en préparation)', 'tag-contest'] };
-  $('#packsListe').innerHTML = SIM.series.map((s) =>
-    '<div class="card p-4 space-y-2"><div class="sec-title">Série ' + s + '</div>' + SIM.packsDeSerie(s).map((p) =>
-      '<div class="card-in p-3 flex flex-wrap justify-between items-center gap-2"><div><div class="text-sm font-bold">' + p.icone + ' ' + esc(p.matiere) + ' <span class="tag ' + comp[p.completude][1] + '">' + comp[p.completude][0] + '</span></div>' +
-      '<div class="text-[11px] text-slate-300">v' + p.version + ' • ' + p.competences + ' compétences • ' + p.exercices + ' exercices • ' + p.taille + '</div></div>' +
-      '<div class="flex gap-2">' + (p.dispo ? '<button type="button" class="btn-grad sm" data-maj="' + p.id + '">Mettre à jour (v' + p.dispo + ')</button>' : '<span class="text-[11px] text-emerald-300">À jour</span>') +
-      '<button type="button" class="btn-outline sm" data-verif="' + p.id + '">Vérifier</button></div></div>').join('') + '</div>').join('');
-  $$('[data-maj]').forEach((b) => b.addEventListener('click', () => {
-    const p = SIM.packs.find((x) => x.id === b.dataset.maj);
-    openModal({ title: 'Mettre à jour ' + p.matiere + ' (série ' + p.serie + ')', body: '<p class="text-sm">v' + p.version + ' → v' + p.dispo + '. Les progrès des élèves sont conservés : seules les compétences modifiées sont recalculées. Les appareils recevront le pack à leur prochaine synchronisation.</p>',
-      confirmLabel: 'Installer', onConfirm: () => { p.version = p.dispo; p.dispo = null; ADMIN_PAGES.packs(); showToast('Pack mis à jour.'); } });
-  }));
-  $$('[data-verif]').forEach((b) => b.addEventListener('click', () => {
-    const p = SIM.packs.find((x) => x.id === b.dataset.verif);
-    const ok = (t, v) => '<div class="flex justify-between text-xs py-1"><span>' + t + '</span><span class="' + (v ? 'text-emerald-300' : 'text-amber-300') + '">' + (v ? '✓ OK' : '⚠ à faire') + '</span></div>';
-    openModal({ title: 'Vérification du pack ' + p.id, hideConfirm: true, cancelLabel: 'Fermer',
-      body: ok('Fichier conforme au schéma JSON', true) + ok('Graphe sans cycle (prérequis)', p.completude !== 'squelette') + ok('Chaque compétence a au moins 3 exercices', p.completude === 'complet') +
-        ok('Explication dans la langue africaine relue par un locuteur', false) + ok('Sources renseignées pour chaque explication', p.completude === 'complet') });
-  }));
-  // Graphe du pack Mathématiques (même dessin que T10)
+  /* Packs réels du serveur (GET /api/admin/packs/, partie de Raphaël). */
+  const comp = { complet: 'tag-banque', reduit: 'tag-retard', squelette: 'tag-contest' };
   const W = 160, H = 50;
-  $('#packGraphe').innerHTML = '<svg viewBox="0 0 660 190" class="graph-svg"><defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C8BD6"/></marker></defs>' +
-    SIM.prerequis.map(([c, p]) => { const a = SIM.comp(p), b = SIM.comp(c); return '<line x1="' + (a.x + W) + '" y1="' + (a.y + H / 2) + '" x2="' + b.x + '" y2="' + (b.y + H / 2) + '" stroke="#7C8BD6" stroke-width="2" marker-end="url(#fa)"/>'; }).join('') +
-    SIM.competences.map((c) => '<g><rect x="' + c.x + '" y="' + c.y + '" width="' + W + '" height="' + H + '" rx="12" fill="rgba(40,55,130,.5)" stroke="#7C8BD6"/><text x="' + (c.x + 10) + '" y="' + (c.y + 22) + '" fill="#fff" font-size="12" font-weight="700">' + c.code + '</text>' +
-      '<text x="' + (c.x + 10) + '" y="' + (c.y + 38) + '" fill="#cbd5f5" font-size="10">' + esc(c.titre.slice(0, 26)) + '</text></g>').join('') + '</svg>';
+  /* Position des compétences : celle du design si elle existe (SIM.comp), sinon par
+     profondeur dans le graphe (une colonne par niveau de prérequis). */
+  function positions(comps) {
+    const prof = {};
+    const calc = (c) => { if (prof[c.code] === undefined) { prof[c.code] = 0; prof[c.code] = Math.max(0, ...c.prerequis.map((p) => calc(comps.find((x) => x.code === p)) + 1)); } return prof[c.code]; };
+    comps.forEach(calc);
+    const ligne = {};
+    const pos = {};
+    comps.forEach((c) => {
+      const s = typeof SIM !== 'undefined' && SIM.comp(c.code);
+      if (s) { pos[c.code] = { x: s.x, y: s.y }; return; }
+      const col = prof[c.code]; ligne[col] = (ligne[col] || 0) + 1;
+      pos[c.code] = { x: 10 + col * 220, y: 5 + (ligne[col] - 1) * 70 };
+    });
+    return pos;
+  }
+  function dessiner(p) {
+    if (!p || !p.competences.length) { $('#packGraphe').innerHTML = '<p class="text-xs text-slate-400 p-2">Aucune compétence dans ce pack.</p>'; return; }
+    const pos = positions(p.competences);
+    const larg = Math.max(...Object.values(pos).map((q) => q.x)) + W + 10, haut = Math.max(...Object.values(pos).map((q) => q.y)) + H + 10;
+    $('#packGrapheTitre').textContent = 'Graphe des compétences : ' + p.matiere + ' (série ' + p.serie + ', v' + p.version + ')';
+    $('#packGraphe').innerHTML = '<svg viewBox="0 0 ' + larg + ' ' + haut + '" class="graph-svg"><defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C8BD6"/></marker></defs>' +
+      p.competences.map((c) => c.prerequis.map((pr) => { const a = pos[pr], b = pos[c.code]; return '<line x1="' + (a.x + W) + '" y1="' + (a.y + H / 2) + '" x2="' + b.x + '" y2="' + (b.y + H / 2) + '" stroke="#7C8BD6" stroke-width="2" marker-end="url(#fa)"/>'; }).join('')).join('') +
+      p.competences.map((c) => { const q = pos[c.code]; return '<g><rect x="' + q.x + '" y="' + q.y + '" width="' + W + '" height="' + H + '" rx="12" fill="rgba(40,55,130,.5)" stroke="#7C8BD6"/><text x="' + (q.x + 10) + '" y="' + (q.y + 22) + '" fill="#fff" font-size="12" font-weight="700">' + esc(c.code) + '</text>' +
+        '<text x="' + (q.x + 10) + '" y="' + (q.y + 38) + '" fill="#cbd5f5" font-size="10">' + esc(c.titre.length > 27 ? c.titre.slice(0, 26) + '…' : c.titre) + '</text></g>'; }).join('') + '</svg>';
+  }
+  Serveur.get('/api/admin/packs/').then((r) => {
+    if (!r.ok) { $('#packsListe').innerHTML = '<p class="text-sm text-rose-300">' + esc(Serveur.erreur(r, 'Packs indisponibles.')) + '</p>'; return; }
+    const packs = r.data;
+    if (!packs.length) { $('#packsListe').innerHTML = '<p class="text-sm text-slate-300">Aucun pack installé. Lancez : <code>python manage.py importer_packs --valide-par &lt;enseignant&gt;</code></p>'; dessiner(null); return; }
+    const series = [...new Set(packs.map((p) => p.serie))];
+    $('#packsListe').innerHTML = series.map((s) =>
+      '<div class="card p-4 space-y-2"><div class="sec-title">Série ' + esc(s) + '</div>' + packs.filter((p) => p.serie === s).map((p) =>
+        '<div class="card-in p-3 flex flex-wrap justify-between items-center gap-2"><div><div class="text-sm font-bold">' + esc(p.matiere) + ' <span class="tag ' + comp[p.completude] + '">' + esc(p.completude_libelle) + '</span></div>' +
+        '<div class="text-[11px] text-slate-300">v' + esc(p.version) + ' • ' + p.nb_competences + ' compétences • ' + p.nb_exercices + ' exercices validés • langues : ' + esc(p.langues.join(', ')) + '</div></div>' +
+        '<div class="flex gap-2"><button type="button" class="btn-outline sm" data-graphe="' + p.id + '">Graphe</button><button type="button" class="btn-outline sm" data-verif="' + p.id + '">Vérifier</button></div></div>').join('') + '</div>').join('');
+    $$('[data-graphe]').forEach((b) => b.addEventListener('click', () => dessiner(packs.find((p) => p.id === b.dataset.graphe))));
+    $$('[data-verif]').forEach((b) => b.addEventListener('click', () => {
+      const p = packs.find((x) => x.id === b.dataset.verif);
+      const ok = (t, v, note) => '<div class="flex justify-between text-xs py-1"><span>' + t + '</span><span class="' + (v ? 'text-emerald-300' : 'text-amber-300') + '">' + (v ? '✓ OK' : '⚠ ' + (note || 'à faire')) + '</span></div>';
+      openModal({ title: 'Vérification : ' + p.matiere + ' série ' + p.serie + ' v' + p.version, hideConfirm: true, cancelLabel: 'Fermer',
+        body: ok('Fichiers conformes aux schémas JSON (vérifié à l\'import)', true) + ok('Graphe sans cycle (vérifié à l\'import)', true) +
+          ok('Au moins 3 exercices par compétence', p.nb_competences > 0 && p.nb_exercices >= 3 * p.nb_competences) +
+          ok('Explications en langue africaine relues par un locuteur', p.langues.some((l) => l !== 'fr'), 'non : le français est affiché') +
+          '<p class="text-[11px] text-slate-400 mt-2">Mise à jour : déposer la nouvelle version dans packs/ puis relancer importer_packs (les progrès des élèves sont conservés).</p>' });
+    }));
+    dessiner(packs.find((p) => p.completude !== 'squelette' && p.nb_competences) || packs[0]);
+  });
 };
 
 /* ========================= R1 : RÉSULTATS ET COÛTS ========================= */
@@ -273,7 +373,7 @@ ADMIN_PAGES.resultats = function () {
 /* ========================= R2 : ÉQUITÉ ========================= */
 ADMIN_PAGES.equite = function () {
   const e = SIM.equite;
-  const DIM = { serie: 'Série', langue: 'Langue choisie', lecture: 'Niveau de lecture', equipement: 'Équipement' };
+  const DIM = { langue: 'Langue choisie', lecture: 'Niveau de lecture', equipement: 'Équipement' };
   const IND = [['progression', 'Progression (pts)', false], ['validees', 'Recommandations validées (%)', false], ['refus', 'Recommandations refusées (%)', true], ['pasCompris', '« Je n\'ai pas compris » (%)', true]];
   let dim = 'langue';
   $('#eqDims').innerHTML = Object.keys(DIM).map((k) => '<button type="button" class="pill' + (k === dim ? ' active' : '') + '" data-dim="' + k + '">' + DIM[k] + '</button>').join('');

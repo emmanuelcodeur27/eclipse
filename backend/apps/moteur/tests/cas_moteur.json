@@ -1,0 +1,289 @@
+{
+  "_note": "Cas partagés par le moteur Python (serveur) et sa copie JavaScript (PWA, hors ligne) : mêmes entrées, mêmes sorties.",
+  "maj_maitrise": [
+    {
+      "nom": "juste, maîtrise faible",
+      "p_avant": 0.3,
+      "correct": true,
+      "p_slip": 0.1,
+      "p_guess": 0.2,
+      "p_apprentissage": 0.1,
+      "attendu": 0.6927
+    },
+    {
+      "nom": "fausse, maîtrise faible",
+      "p_avant": 0.3,
+      "correct": false,
+      "p_slip": 0.1,
+      "p_guess": 0.2,
+      "p_apprentissage": 0.1,
+      "attendu": 0.1458
+    },
+    {
+      "nom": "juste, maîtrise moyenne, QCM à 3 choix",
+      "p_avant": 0.5,
+      "correct": true,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "p_apprentissage": 0.1,
+      "attendu": 0.7585
+    },
+    {
+      "nom": "fausse, maîtrise forte (étourderie possible)",
+      "p_avant": 0.9,
+      "correct": false,
+      "p_slip": 0.1,
+      "p_guess": 0.33,
+      "p_apprentissage": 0.1,
+      "attendu": 0.6159
+    },
+    {
+      "nom": "sans apprentissage",
+      "p_avant": 0.6,
+      "correct": true,
+      "p_slip": 0.15,
+      "p_guess": 0.25,
+      "p_apprentissage": 0.0,
+      "attendu": 0.8361
+    },
+    {
+      "nom": "maîtrise nulle, réponse fausse",
+      "p_avant": 0.0,
+      "correct": false,
+      "p_slip": 0.1,
+      "p_guess": 0.2,
+      "p_apprentissage": 0.1,
+      "attendu": 0.1
+    }
+  ],
+  "trouver_lacune": [
+    {
+      "nom": "VE6 ratée mais la vraie lacune est VE4 (coordonnées)",
+      "prerequis": [
+        [
+          "VE2",
+          "VE1"
+        ],
+        [
+          "VE3",
+          "VE1"
+        ],
+        [
+          "VE4",
+          "VE1"
+        ],
+        [
+          "VE5",
+          "VE3"
+        ],
+        [
+          "VE5",
+          "VE4"
+        ],
+        [
+          "VE6",
+          "VE5"
+        ],
+        [
+          "VE6",
+          "VE2"
+        ]
+      ],
+      "maitrises": {
+        "VE1": 0.9,
+        "VE2": 0.8,
+        "VE3": 0.7,
+        "VE4": 0.3,
+        "VE5": 0.2,
+        "VE6": 0.1
+      },
+      "seuil": 0.5,
+      "attendu": {
+        "competence": "VE4",
+        "confiance": 0.7
+      }
+    },
+    {
+      "nom": "la base n'est pas acquise : VE1",
+      "prerequis": [
+        [
+          "VE2",
+          "VE1"
+        ],
+        [
+          "VE3",
+          "VE1"
+        ],
+        [
+          "VE4",
+          "VE1"
+        ],
+        [
+          "VE5",
+          "VE3"
+        ],
+        [
+          "VE5",
+          "VE4"
+        ],
+        [
+          "VE6",
+          "VE5"
+        ],
+        [
+          "VE6",
+          "VE2"
+        ]
+      ],
+      "maitrises": {
+        "VE1": 0.4,
+        "VE2": 0.2,
+        "VE3": 0.1,
+        "VE4": 0.1,
+        "VE5": 0.1,
+        "VE6": 0.0
+      },
+      "seuil": 0.5,
+      "attendu": {
+        "competence": "VE1",
+        "confiance": 0.6
+      }
+    },
+    {
+      "nom": "deux candidates à la même profondeur : la plus faible",
+      "prerequis": [
+        [
+          "VE2",
+          "VE1"
+        ],
+        [
+          "VE3",
+          "VE1"
+        ],
+        [
+          "VE4",
+          "VE1"
+        ],
+        [
+          "VE5",
+          "VE3"
+        ],
+        [
+          "VE5",
+          "VE4"
+        ],
+        [
+          "VE6",
+          "VE5"
+        ],
+        [
+          "VE6",
+          "VE2"
+        ]
+      ],
+      "maitrises": {
+        "VE1": 0.9,
+        "VE2": 0.45,
+        "VE3": 0.8,
+        "VE4": 0.2,
+        "VE5": 0.3,
+        "VE6": 0.1
+      },
+      "seuil": 0.5,
+      "attendu": {
+        "competence": "VE4",
+        "confiance": 0.8
+      }
+    },
+    {
+      "nom": "tout est maîtrisé",
+      "prerequis": [
+        [
+          "VE2",
+          "VE1"
+        ],
+        [
+          "VE3",
+          "VE1"
+        ],
+        [
+          "VE4",
+          "VE1"
+        ],
+        [
+          "VE5",
+          "VE3"
+        ],
+        [
+          "VE5",
+          "VE4"
+        ],
+        [
+          "VE6",
+          "VE5"
+        ],
+        [
+          "VE6",
+          "VE2"
+        ]
+      ],
+      "maitrises": {
+        "VE1": 0.9,
+        "VE2": 0.8,
+        "VE3": 0.9,
+        "VE4": 0.7,
+        "VE5": 0.6,
+        "VE6": 0.55
+      },
+      "seuil": 0.5,
+      "attendu": {
+        "competence": null,
+        "confiance": 1.0
+      }
+    },
+    {
+      "nom": "compétence jamais testée, prérequis maîtrisés",
+      "prerequis": [
+        [
+          "VE2",
+          "VE1"
+        ],
+        [
+          "VE3",
+          "VE1"
+        ],
+        [
+          "VE4",
+          "VE1"
+        ],
+        [
+          "VE5",
+          "VE3"
+        ],
+        [
+          "VE5",
+          "VE4"
+        ],
+        [
+          "VE6",
+          "VE5"
+        ],
+        [
+          "VE6",
+          "VE2"
+        ]
+      ],
+      "maitrises": {
+        "VE1": 0.9,
+        "VE2": 0.8,
+        "VE3": 0.9,
+        "VE4": 0.8
+      },
+      "seuil": 0.5,
+      "attendu": {
+        "competence": "VE5",
+        "confiance": 0.3
+      }
+    }
+  ]
+}
