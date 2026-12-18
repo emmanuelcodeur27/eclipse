@@ -43,7 +43,10 @@ def _a_verifier(u):
 def test_charger_demo_cree_deux_contenus_ia_a_relire(demo):
     liste = _a_verifier(demo["prof"])
     assert [(c["type"], c["competence"], c["source"], c["simule"]) for c in liste] == [
-        ("exercice", "VE4", "ia", True), ("explication", "VE4", "ia", True)]
+        ("exercice", "VE4", "ia", False), ("explication", "VE4", "ia", False)]
+    # vraies sorties de qwen2.5, avec leurs vraies erreurs (scénario 5)
+    exo = liste[0]["contenu"]
+    assert exo["verification"] == "faux" and exo["calcul_attendu"] == "(4 ; −4)" and exo["enregistre"]
     assert all(c["statut"] == "brouillon" and c["version"] == 1 for c in liste)
     call_command("charger_demo", stdout=io.StringIO())  # relancer : pas de doublon
     assert len(_a_verifier(demo["prof"])) == 2
@@ -70,16 +73,16 @@ def test_exercice_ia_non_valide_invisible_pour_l_eleve(demo):
 
 def test_rejeter_l_explication_fausse(demo):
     expl = next(c for c in _a_verifier(demo["prof"]) if c["type"] == "explication")
-    assert "A moins B" in expl["contenu"]["texte"]
+    assert "tu adds" in expl["contenu"]["texte"]
     r = _api(demo["prof"]).post(f"/api/contenus/{expl['id']}/decision/",
-                                {"decision": "rejeter", "version": 1, "motif": "Erreur mathématique"}, format="json")
+                                {"decision": "rejeter", "version": 1, "motif": "Mot anglais dans le texte"}, format="json")
     assert r.status_code == 200 and r.json()["statut"] == "rejete"
     t = ContenuTexte.objects.get(pk=expl["id"])
     assert t.statut == "rejete" and t.valide_par is None
-    assert JournalAction.objects.get(action="contenu_rejete").details["motif"] == "Erreur mathématique"
+    assert JournalAction.objects.get(action="contenu_rejete").details["motif"] == "Mot anglais dans le texte"
     # L'élève reçoit toujours l'explication validée de la banque, jamais celle de l'IA.
     r = _api(demo["eleve"]).get("/api/explication/VE4/").json()
-    assert "A moins B" not in r["texte"] and r["titre"] == "Les coordonnées d'un vecteur"
+    assert "tu adds" not in r["texte"] and r["titre"] == "Les coordonnées d'un vecteur"
 
 
 def test_deux_profs_en_meme_temps_conflit_409(demo):
@@ -149,8 +152,9 @@ def test_exercice_ia_valide_arrive_chez_l_eleve(demo):
     exo = next(c for c in _a_verifier(demo["prof"]) if c["type"] == "exercice")
     _api(demo["prof"]).post(f"/api/contenus/{exo['id']}/decision/", {"decision": "valider", "version": 1}, format="json")
     dernier = _exos(demo["eleve"]).json()[-1]
-    assert dernier["id"] == exo["id"] and dernier["source"] == "ia" and dernier["simule"] is True
-    assert dernier["question"].startswith("A(2 ; 5)") and dernier["choix"][dernier["reponse"]] == "(4 ; 3)"
+    assert dernier["id"] == exo["id"] and dernier["source"] == "ia" and dernier["simule"] is False
+    assert dernier["question"].startswith("A(2 ; 5)") and "(4 ; 2)" in dernier["choix"]
+    assert "reponse" not in dernier  # la bonne réponse ne part jamais chez l'élève (le serveur corrige)
 
 
 def test_exercice_rejete_jamais_chez_l_eleve(demo):

@@ -47,7 +47,7 @@ function grapheSVG(selected) {
 function openGraphe(selected) {
   openModal({
     title: 'Graphe des compétences (T10)', wide: true, hideConfirm: true, cancelLabel: 'Fermer',
-    body: '<p class="muted text-xs">Une flèche va du prérequis vers la compétence qui en dépend. Couleur = maîtrise moyenne de la classe. <span class="tag tag-simule">Simulé</span></p>' +
+    body: '<p class="muted text-xs">Une flèche va du prérequis vers la compétence qui en dépend. Couleur = maîtrise moyenne de la classe.' + (SIM.classe.eleves.some((e) => String(e.id).startsWith('sim')) ? ' <span class="tag tag-simule">Simulé</span>' : ' (calculée par le serveur)') + '</p>' +
       '<div class="card-in p-2 overflow-x-auto">' + grapheSVG(selected) + '</div><div id="grapheDetail" class="card-in p-3 text-xs"></div>'
   });
   const detail = (code) => {
@@ -56,7 +56,7 @@ function openGraphe(selected) {
     $('#grapheDetail').innerHTML = '<div class="font-bold text-sm mb-1">' + esc(c.titre) + ' ' + niveauHTML(m) + '</div>' +
       '<div>Prérequis : ' + (SIM.prerequisDe(code).map((p) => esc(SIM.comp(p).titre)).join(', ') || 'aucun') + '</div>' +
       '<div>Débloque : ' + (SIM.dependantsDe(code).map((p) => esc(SIM.comp(p).titre)).join(', ') || 'rien') + '</div>' +
-      '<div class="mt-1">' + nbRevoir + ' élève(s) à revoir sur cette compétence. <a class="text-amberbrand-400 font-semibold" href="groupes.html?comp=' + code + '">Former un groupe →</a></div>';
+      '<div class="mt-1">' + nbRevoir + ' élève(s) à revoir sur cette compétence.</div>';
     $$('#shModalBody .graph-node').forEach((g) => g.classList.toggle('selected', g.dataset.code === code));
   };
   $$('#shModalBody .graph-node').forEach((g) => {
@@ -67,7 +67,23 @@ function openGraphe(selected) {
 }
 
 /* ========================= T2 : TABLEAU DE BORD DE LA CLASSE ========================= */
+/* T2 branché sur le serveur : GET /api/classes/ puis /api/classes/<id>/maitrises/
+   (maîtrise calculée par le moteur BKT à partir des vraies réponses). Les élèves
+   simulés de la maquette ne sont plus affichés. */
 PROF_PAGES.classe = function () {
+  $('#classeTitre').textContent = 'Chargement…';
+  Serveur.get('/api/classes/').then((r) => {
+    const c = r.ok && r.data[0];
+    if (!c) { $('#classeTitre').textContent = r.ok ? 'Aucune classe ne vous est affectée.' : Serveur.erreur(r, 'Classe indisponible.'); return; }
+    return Serveur.get('/api/classes/' + c.id + '/maitrises/').then((m) => {
+      if (!m.ok) { $('#classeTitre').textContent = Serveur.erreur(m, 'Classe indisponible.'); return; }
+      SIM.classe = { nom: m.data.classe.nom, serie: m.data.classe.serie, matiere: m.data.classe.matiere,
+        effectif: m.data.eleves.length, eleves: m.data.eleves };
+      tableauClasse();
+    });
+  });
+};
+function tableauClasse() {
   const classe = SIM.classe;
   let tri = null, sens = 1, seulementRevoir = false;
   $('#classeTitre').textContent = classe.nom + ' • Série ' + classe.serie + ' • ' + classe.matiere;
@@ -89,14 +105,14 @@ PROF_PAGES.classe = function () {
       SIM.competences.map((c) => '<th data-tri="' + c.code + '" title="' + esc(c.titre) + '">' + c.code + ' ' + (tri === c.code ? (sens > 0 ? '▲' : '▼') : '') + '</th>').join('') + '<th>Dernière activité</th></tr></thead>' +
       '<tbody>' + rows.map((e) => '<tr><th data-eleve="' + e.id + '">' + esc(e.nom) + '</th>' +
         SIM.competences.map((c) => { const p = e.maitrise[c.code], n = SIM.niveau(p); return '<td><span class="hm-cell hm-' + n + '" title="' + SIM.niveauMot[n] + ' (' + p + '%)">' + sym[n] + '</span></td>'; }).join('') +
-        '<td class="text-slate-300">' + (e.derniere === 0 ? 'aujourd\'hui' : 'il y a ' + e.derniere + ' j') + '</td></tr>').join('') + '</tbody>';
+        '<td class="text-slate-300">' + (e.derniere == null ? 'jamais' : e.derniere === 0 ? 'aujourd\'hui' : 'il y a ' + e.derniere + ' j') + '</td></tr>').join('') + '</tbody>';
     $$('#heatmap [data-tri]').forEach((th) => th.addEventListener('click', () => { if (tri === th.dataset.tri) sens = -sens; else { tri = th.dataset.tri; sens = 1; } render(); }));
     $$('#heatmap [data-eleve]').forEach((th) => th.addEventListener('click', () => {
       const e = classe.eleves.find((x) => x.id === th.dataset.eleve);
       openModal({
-        title: e.nom + ' (simulé)', hideConfirm: true, cancelLabel: 'Fermer',
+        title: e.nom, hideConfirm: true, cancelLabel: 'Fermer',
         body: SIM.competences.map((c) => '<div class="flex justify-between items-center gap-2 text-xs py-1"><span>' + esc(c.titre) + '</span>' + niveauHTML(e.maitrise[c.code]) + '</div>').join('') +
-          '<p class="muted text-xs mt-2">Pour un élève réel, ce clic ouvre sa fiche (T3) : eleves.html?eleve=…</p>'
+          '<p class="muted text-xs mt-2">Maîtrise calculée par le serveur à partir des réponses de l\'élève (0 % = pas encore travaillé).</p>'
       });
     }));
   }
@@ -197,9 +213,10 @@ PROF_PAGES['a-suivre'] = function () {
   db = loadDB();
   const reels = db.signaux.map((s) => ({ id: s.id, eleve: s.eleve, risque: s.type === 'difficulte_persistante' ? 'élevé' : 'moyen', confiance: 1,
     signaux: [s.type === 'pas_compris' ? '« Je n\'ai pas compris » sur ' + (SIM.comp(s.comp) || {}).titre : '3 échecs de suite sur ' + (SIM.comp(s.comp) || {}).titre], action: 'Échange de 5 minutes', reel: true }));
-  const liste = reels.concat(SIM.signaux.map((s, i) => Object.assign({ id: 'sg' + i }, s)));
+  const liste = reels; // seulement les vrais signaux (les élèves simulés de la maquette sont retirés)
   const a = SIM.alerteEquite;
-  $('#alerteEquite').innerHTML = '<div class="flex items-start gap-3"><span class="text-amberbrand-400">' + icon('warn', 'w-5 h-5') + '</span><div class="text-xs">' +
+  $('#alerteEquite').hidden = true; // analyse d'équité encore simulée (P2) : masquée
+  if (false) $('#alerteEquite').innerHTML = '<div class="flex items-start gap-3"><span class="text-amberbrand-400">' + icon('warn', 'w-5 h-5') + '</span><div class="text-xs">' +
     '<div class="font-bold text-sm text-amberbrand-300">Écart possible entre groupes <span class="tag tag-simule">Simulé</span></div>' +
     'Les ' + esc(a.profilA) + ' ont ' + a.ecart + ' points de moins en ' + esc(a.indicateur) + ' que les ' + esc(a.profilB) + '. Ce n\'est pas une preuve : à vérifier. ' +
     '<a href="../administrateur/equite.html?lecture=1" class="text-tealbrand-400 font-semibold">Voir l\'analyse d\'équité →</a></div></div>';
@@ -299,7 +316,7 @@ PROF_PAGES['modifier-activite'] = function () {
     if (!exos.length) { showToast('Gardez au moins un exercice.'); return; }
     if (r) { const etat = loadEtat(); etat.recos[r.id] = { statut: 'modifiee', version: r.version + 1, date: Date.now(), motif: 'Activité modifiée (' + exos.length + ' exercices)' }; saveEtat(etat); }
     showToast('Activité enregistrée (nouvelle version). Envoi à la prochaine synchronisation.');
-    setTimeout(() => { location.href = r ? 'recommandations.html' : 'groupes.html'; }, 900);
+    setTimeout(() => { location.href = r ? 'recommandations.html' : 'classe.html'; }, 900);
   });
   render();
 };
@@ -394,7 +411,7 @@ PROF_PAGES['contenus-a-verifier'] = function () {
     const c = liste.find((x) => x.id === actif), d = decisions[c.id];
     $('#cavDetail').innerHTML =
       '<div class="flex flex-wrap justify-between gap-2"><div><div class="text-xs text-tealbrand-400 font-semibold uppercase">' + esc(c.type) + ' • ' + esc(c.titre_competence || '') + '</div>' +
-      '<div class="text-xs text-slate-300">' + (c.source === 'ia' ? 'Modèle : ' + esc(c.modele || '?') + ' ' + ORIGINE_TAG.ia + (c.contenu.duree_s ? ' • généré en ' + Math.round(c.contenu.duree_s) + ' s' : '') : 'Rédigé par un enseignant') + ' • version ' + c.version + '</div></div>' + (c.simule ? '<span class="tag tag-simule" title="Exemple de démonstration : la génération par l\'IA n\'est pas encore branchée">Simulé</span>' : '') + '</div>' +
+      '<div class="text-xs text-slate-300">' + (c.source === 'ia' ? 'Modèle : ' + esc(c.modele || '?') + ' ' + ORIGINE_TAG.ia + (c.contenu.duree_s ? ' • généré en ' + Math.round(c.contenu.duree_s) + ' s' : '') + (c.contenu.enregistre ? '<div class="text-[11px] text-slate-400 mt-0.5">' + esc(c.contenu.enregistre) + '</div>' : '') : 'Rédigé par un enseignant') + ' • version ' + c.version + '</div></div>' + (c.simule ? '<span class="tag tag-simule" title="Exemple de démonstration : la génération par l\'IA n\'est pas encore branchée">Simulé</span>' : '') + '</div>' +
       (c.contenu.titre ? '<div class="text-sm font-bold">' + esc(c.contenu.titre) + '</div>' : '') +
       '<p class="text-xs text-slate-300">Chaque affirmation est reliée à sa source dans la banque validée. Une affirmation sans source est signalée : à vérifier en priorité.</p>' +
       affirmationsDe(c).map((a) => '<div class="card-in p-3 text-sm ' + (!a.source && !a.neutre && !a.terme ? 'border-rose-400/60' : '') + '"><div>' + esc(a.texte) + '</div>' +

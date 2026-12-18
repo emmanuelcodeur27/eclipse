@@ -14,8 +14,12 @@ Routes à écrire (spécification, section 9.7 du modèle de données) :
 """
 from django.urls import path  # noqa: F401
 
+from . import views
+
 app_name = "suivi"
 
 urlpatterns = [
-    # path("...", views.MaVue.as_view(), name="..."),
+    path("reponses/", views.repondre, name="repondre"),
+    path("progression/", views.progression, name="progression"),
+    path("classes/<uuid:pk>/maitrises/", views.maitrises_classe, name="maitrises_classe"),
 ]

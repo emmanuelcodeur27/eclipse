@@ -102,8 +102,9 @@ def explication(request, code):
 def exercices(request):
     """GET /api/exercices/?competence=VE4 (E6) : exercices VALIDÉS seulement (règle 3).
 
-    Un élève ne reçoit que ceux de sa série (règle 4). La bonne réponse est envoyée
-    pour que la page corrige tout de suite, même sans réseau (limite connue du MVP).
+    Un élève ne reçoit que ceux de sa série (règle 4). La bonne réponse n'est PAS
+    envoyée : c'est le serveur qui corrige (POST /api/reponses/), l'élève ne peut donc
+    ni la lire ni modifier son niveau.
     Ordre : ceux de la banque du pack, puis ceux de l'IA validés par un prof.
     """
     code = (request.query_params.get("competence") or "").upper()
@@ -117,7 +118,7 @@ def exercices(request):
     return Response([{
         "id": str(e.id), "competence": e.competence.code, "titre_competence": e.competence.titre,
         "question": e.enonce.get("question"), "choix": e.enonce.get("choix", []),
-        "reponse": e.reponse_attendue.get("index"), "indice": e.enonce.get("indice", ""),
+        "indice": e.enonce.get("indice", ""),
         "explication_erreur": e.enonce.get("explication_erreur", ""), "difficulte": e.difficulte,
         "source": e.source, "modele": e.enonce.get("modele"), "simule": bool(e.enonce.get("simule")),
         "valide_par": e.valide_par.nom_affichage,

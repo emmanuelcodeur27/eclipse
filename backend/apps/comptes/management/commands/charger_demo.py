@@ -94,39 +94,51 @@ class Command(BaseCommand):
         self._contenus_ia_demo(pack)
 
     def _contenus_ia_demo(self, pack):
-        """Deux contenus « générés par IA » à relire (T8), marqués simule=True.
+        """Deux VRAIES sorties de qwen2.5:3b (Ollama), enregistrées le 18/12/2026, à relire en T8.
 
-        La génération par l'IA (partie de JD) n'existe pas encore : ces exemples,
-        construits à la main, permettent de montrer la relecture par le prof.
-        Un exercice juste, une explication fausse (« A moins B »). Jamais montrés
-        à l'élève tant qu'un prof ne les a pas validés (règle 3).
+        Rejouées telles quelles pour que la démo n'attende pas 2 minutes de génération ;
+        la génération en direct reste possible (bouton « Demander un exercice à l'IA »).
+        Toutes deux contiennent une vraie erreur de l'IA (scénario 5) :
+        - un exercice dont la réponse est FAUSSE (le calcul automatique le détecte) ;
+        - une explication avec un mot anglais (« tu adds »), à rejeter par le prof.
+        Jamais montrées à l'élève tant qu'un prof ne les a pas validées (règle 3).
         """
+        from apps.ia.verification import verifier_exercice
         comp = pack.competences.filter(code="VE4").first()
         if comp is None:
             return
-        if not Exercice.objects.filter(competence=comp, enonce__id="IA-DEMO-VE4-1").exists():
+        # anciens exemples écrits à la main (« Simulé ») : remplacés par les vraies sorties
+        Exercice.objects.filter(competence=comp, enonce__id="IA-DEMO-VE4-1", reponse__isnull=True).delete()
+        ContenuTexte.objects.filter(competence=comp, texte__contains="IA-DEMO-VE4-2").delete()
+        enregistre = "Sortie réelle de qwen2.5:3b (Ollama, sur ce PC), enregistrée le 18/12/2026 et rejouée pour la démo."
+        if not Exercice.objects.filter(competence=comp, enonce__id="IA-ENREG-VE4-1").exists():
+            ex = {"question": "A(2 ; 5) et B(6 ; 1). Coordonnées du vecteur AB ?", "choix": ["(4 ; 2)", "(−4 ; −2)", "(−2 ; 4)"],
+                  "reponse": 0, "indice": "Utilise les formules d'addition des coordonnées",
+                  "explication_erreur": "La réponse correcte est obtenue en soustrayant les x de B de ceux de A et les y de B de ceux de A"}
+            v = verifier_exercice(ex)
             Exercice.objects.create(
                 competence=comp, type=Exercice.Type.QCM, difficulte=2, p_slip=0.1, p_guess=0.33,
                 source=Source.IA, enonce={
-                    "id": "IA-DEMO-VE4-1", "simule": True, "modele": "qwen2.5:3b",
-                    "question": "A(2 ; 5) et B(6 ; 8). Quelles sont les coordonnées du vecteur AB ?",
-                    "choix": ["(4 ; 3)", "(−4 ; −3)", "(8 ; 13)"],
-                    "indice": "Arrivée moins départ : B moins A.",
-                    "explication_erreur": "AB = (6 − 2 ; 8 − 5) = (4 ; 3).",
-                    "affirmations": [{"texte": "A(2 ; 5) et B(6 ; 8) : coordonnées de AB ? Réponse attendue : (4 ; 3).",
-                                      "source": "Banque validée VE4, question 1 (même structure)."}]},
-                reponse_attendue={"index": 0, "texte": "(4 ; 3)"})
-            self.stdout.write("  contenu IA de démo créé : exercice VE4 (juste, à valider)")
-        if not ContenuTexte.objects.filter(competence=comp, texte__contains="IA-DEMO-VE4-2").exists():
+                    "id": "IA-ENREG-VE4-1", "modele": "qwen2.5:3b", "duree_s": 109.5, "enregistre": enregistre,
+                    "question": ex["question"], "choix": ex["choix"], "indice": ex["indice"],
+                    "explication_erreur": ex["explication_erreur"], "verification": v["statut"],
+                    "calcul_attendu": v["attendu"], "affirmations": v["affirmations"]},
+                reponse_attendue={"index": 0, "texte": "(4 ; 2)"})
+            self.stdout.write("  contenu IA réel enregistré : exercice VE4 (calcul faux, à rejeter)")
+        if not ContenuTexte.objects.filter(competence=comp, texte__contains="IA-ENREG-VE4-2").exists():
+            texte = ("Dans un repère, pour trouver les coordonnées du vecteur AB, tu fais la différence entre l'arrivée (xB) "
+                     "et le départ (xA) pour l'axe des x, et la différence entre l'arrivée (yB) et le départ (yA) pour l'axe "
+                     "des y : AB = (xB − xA ; yB − yA). Pour additionner deux vecteurs, tu fais la même chose : tu adds les x "
+                     "de chaque vecteur ensemble et tu adds les y de chaque vecteur ensemble.")
             ContenuTexte.objects.create(
                 pack=pack, competence=comp, type=ContenuTexte.Type.EXPLICATION, langue="fr", source=Source.IA,
                 statut=ContenuTexte.StatutTexte.GENERE_IA, texte=json.dumps({
-                    "id": "IA-DEMO-VE4-2", "simule": True, "modele": "llama3.2:3b",
-                    "titre": "Les coordonnées d'un vecteur (proposition de l'IA)",
-                    "texte": "Pour trouver le vecteur AB, il faut faire A moins B : AB = (xA − xB ; yA − yB).",
+                    "id": "IA-ENREG-VE4-2", "modele": "qwen2.5:3b", "enregistre": enregistre,
+                    "titre": "Les coordonnées d'un vecteur (reformulée par l'IA)", "texte": texte,
                     "affirmations": [
-                        {"texte": "Tu as essayé de calculer les coordonnées du vecteur, mais il y a une petite erreur.",
-                         "source": None, "neutre": True},
-                        {"texte": "Pour trouver le vecteur AB, il faut faire A moins B.", "source": None},
+                        {"texte": "AB = (xB − xA ; yB − yA) : arrivée moins départ.",
+                         "source": "Banque validée VE4 : « AB = (xB − xA ; yB − yA) »."},
+                        {"texte": "« tu adds les x de chaque vecteur ensemble »", "source": None,
+                         "verification": "⚠ Mot anglais (« adds ») dans un texte pour l'élève : à corriger ou rejeter."},
                     ]}, ensure_ascii=False))
-            self.stdout.write("  contenu IA de démo créé : explication VE4 (fausse, à rejeter)")
+            self.stdout.write("  contenu IA réel enregistré : explication VE4 (mot anglais, à rejeter)")

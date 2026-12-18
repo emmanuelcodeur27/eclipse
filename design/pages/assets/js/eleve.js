@@ -73,6 +73,9 @@ function recomputeAll(st) {
   st.completedSubjects = (st.s14Done >= 5 ? 1 : 0) + (st.s12Done ? 1 : 0) + (st.s13Done ? 1 : 0);
   const subjectAvg = Math.round((s14Pct + s12Pct + s13Pct) / 3);
   const xpPct = Math.min(100, Math.round((st.xp / 100) * 100));
+  if (typeof PROGRESSION !== 'undefined' && PROGRESSION) {
+    return { s14Pct: s14Pct, s12Pct: s12Pct, s13Pct: s13Pct, mastery: Math.round(PROGRESSION.maitrise_globale * 100) };
+  }
   return { s14Pct: s14Pct, s12Pct: s12Pct, s13Pct: s13Pct, mastery: Math.max(subjectAvg, xpPct) };
 }
 function speakText(text) {
@@ -139,6 +142,10 @@ function renderUI() {
     if (byId('badgeMat_' + k)) byId('badgeMat_' + k).textContent = pct === 100 ? 'Acquis' : pct > 0 ? 'En cours' : '0%';
   });
   const comps = { fractions: comp.s14Pct, equations: comp.s13Pct, inegalites: comp.s12Pct };
+  if (typeof PROGRESSION !== 'undefined' && PROGRESSION) {   // maîtrise calculée par le serveur
+    const pc = (c) => { const m = PROGRESSION.maitrises.find((x) => x.competence === c); return m && m.p_maitrise != null ? Math.round(m.p_maitrise * 100) : 0; };
+    comps.fractions = pc('VE4'); comps.equations = pc('VE5'); comps.inegalites = Math.round((pc('VE2') + pc('VE3')) / 2);
+  }
   const labels = { fractions: 'Coordonnées (VE4)', equations: 'Colinéarité (VE5)', inegalites: 'Somme et produit (VE2, VE3)' };
   Object.keys(comps).forEach((k) => {
     const pct = comps[k];
@@ -221,16 +228,8 @@ const PAGES = {};
 
 /* E1 du code : accueil élève */
 PAGES.accueil = function () {
-  const btnSimExo = $('#btnSimExo');
-  if (btnSimExo) btnSimExo.addEventListener('click', () => {
-    state.xp += 10; state.finishedExercises += 1; if (state.s14Done < 5) state.s14Done += 1;
-    saveState(state); renderUI(); showToast('+10 XP • ' + computeLevelInfo(state.xp).label);
-  });
-  const btnReset = $('#btnResetZero');
-  if (btnReset) btnReset.addEventListener('click', () => {
-    const prefs = state.prefs; state = JSON.parse(JSON.stringify(INITIAL_STATE)); state.prefs = prefs;
-    saveState(state); renderUI(); showToast('Toutes les valeurs remises à 0.');
-  });
+  /* Les boutons « +1 Exercice réussi » et « Remettre à 0% » de la maquette sont retirés :
+     le niveau ne bouge qu'en répondant aux exercices. */
   const close = $('#closeHeroBanner');
   if (close) close.addEventListener('click', () => { close.closest('.card-hero').style.display = 'none'; });
 };
@@ -302,21 +301,34 @@ PAGES['test-depart'] = function () {
 };
 
 /* Spec E3 : résultat du diagnostic (complète la page diagnostic du code) */
+/* Diagnostic venant du serveur : maîtrise (0-100) par compétence et lacune trouvée par le moteur. */
+function diagServeur() {
+  if (!PROGRESSION || !PROGRESSION.reponses) return null;
+  const maitrise = {};
+  PROGRESSION.maitrises.forEach((m) => { maitrise[m.competence] = m.p_maitrise == null ? 0 : Math.round(m.p_maitrise * 100); });
+  const lac = PROGRESSION.lacune;
+  const c = lac ? lac.confiance : 1;
+  return { maitrise: maitrise, lacune: lac && lac.competence, confiance: c >= 0.75 ? 3 : c >= 0.5 ? 2 : 1, raison: lac && lac.facteurs && lac.facteurs.raison };
+}
 PAGES.diagnostic = function () {
   $('#btnContest').addEventListener('click', () => openContestation('diagnostic'));
+  window.addEventListener('sarah:progression', dessinerDiagnostic);
+  dessinerDiagnostic();
+};
+function dessinerDiagnostic() {
   const box = $('#diagBlocks');
-  if (!state.diag) {
-    box.innerHTML ='<section class="card"><p class="muted">Tu n\'as pas encore passé de test de départ.</p><a href="matieres.html" class="btn btn-primary" style="margin-top:10px">Choisir une matière</a></section>';
+  const d = diagServeur();
+  if (!d) {
+    box.innerHTML = '<section class="card"><p class="muted">Pas encore de résultat : réponds à quelques exercices, le diagnostic se calcule à partir de tes réponses.</p><a href="exercices.html" class="btn btn-primary" style="margin-top:10px">Mes exercices →</a></section>';
     return;
   }
-  const d = state.diag;
   const ligne = (c) => { const p = d.maitrise[c.code]; const n = SIM.niveau(p); return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;font-size:.84rem"><span>' + esc(c.titre) + '</span><span class="m-level m-' + n + '">' + SIM.niveauMot[n] + '</span></div>'; };
   const ok = SIM.competences.filter((c) => d.maitrise[c.code] >= 75);
   const ko = SIM.competences.filter((c) => d.maitrise[c.code] < 75);
   const lac = d.lacune ? SIM.comp(d.lacune) : null;
   const dep = lac ? SIM.dependantsDe(lac.code).map((x) => SIM.comp(x).titre) : [];
   box.innerHTML =
-    '<section class="card"><h2 class="card-title">Voici où tu en es <span class="tag tag-simule">Simulé</span></h2>' +
+    '<section class="card"><h2 class="card-title">Voici où tu en es</h2>' +
     (lac ? '<p style="font-size:.9rem;line-height:1.45;margin-bottom:10px">Le point qui bloque : <strong>' + esc(lac.titre) + '</strong>' + (dep.length ? ', qui est nécessaire pour « ' + esc(dep[0]) + ' ».' : '.') + '</p>' : '<p style="margin-bottom:10px">Bravo, aucune lacune bloquante trouvée.</p>') +
     '<div class="conf" data-level="' + d.confiance + '">Confiance du résultat : ' + SIM.confMot[d.confiance] + ' <span class="conf-bar"><span></span><span></span><span></span></span></div></section>' +
     '<section class="card"><h3 class="card-title">Ce que tu maîtrises</h3>' + (ok.map(ligne).join('') || '<p class="muted">Pas encore de compétence maîtrisée.</p>') + '</section>' +
@@ -324,15 +336,21 @@ PAGES.diagnostic = function () {
     '<section class="card" style="border-color:rgba(31,200,255,.45)"><p style="font-size:.84rem">Ton professeur vérifie ton parcours. En attendant, voici des exercices de révision.</p></section>' +
     (lac ? '<a href="explication.html?comp=' + lac.code + '" class="btn btn-primary" style="margin-bottom:10px">Commencer la révision →</a>' : '') +
     '<div class="btn-row" style="margin-bottom:10px"><a href="parcours.html" class="btn btn-secondary">Voir mon parcours</a><button type="button" class="btn btn-secondary" id="btnEcouter">🔊 Écouter ce résultat</button></div>';
+  if (d.raison) box.querySelector('.conf').insertAdjacentHTML('afterend', '<p class="muted" style="font-size:.78rem;margin-top:6px">Pourquoi : ' + esc(d.raison) + ' (calculé à partir de tes ' + PROGRESSION.reponses + ' réponses)</p>');
   $('#btnEcouter').addEventListener('click', () => speakText(lac ? 'Le point qui bloque est : ' + lac.titre : 'Aucune lacune bloquante.'));
-};
+}
 
 /* Spec E4 : mon parcours (prérequis d'abord) */
 PAGES.parcours = function () {
   const packs = SIM.packsDeSerie(maSerie()).filter((p) => p.completude !== 'squelette');
   $('#parcoursTabs').innerHTML = packs.map((p, i) => '<button type="button" class="pill' + (i === 0 ? ' active' : '') + '">' + esc(p.matiere) + '</button>').join('');
-  const m = state.diag ? state.diag.maitrise : {};
-  const lacune = state.diag ? state.diag.lacune : SIM.competences[0].code;
+  window.addEventListener('sarah:progression', dessinerParcours, { once: true });
+  dessinerParcours();
+};
+function dessinerParcours() {
+  const d = diagServeur();
+  const m = d ? d.maitrise : {};
+  const lacune = d && d.lacune ? d.lacune : SIM.competences[0].code;
   $('#parcoursSteps').innerHTML = SIM.competences.map((c, i) => {
     const p = m[c.code] || 0;
     const maitrise = p >= 75;
@@ -342,11 +360,11 @@ PAGES.parcours = function () {
     const href = locked ? '#' : current && !state.explicationsLues[c.code] ? 'explication.html?comp=' + c.code : 'exercice.html?sujet=' + (SUJET_DE_COMP[c.code] || '14');
     return '<div><a href="' + href + '" class="step' + (current ? ' current' : '') + (locked ? ' locked' : '') + '">' +
       '<span class="step-num">' + (maitrise ? '✓' : locked ? '🔒' : i + 1) + '</span><span style="flex:1"><span class="list-item-title">' + esc(c.titre) + '</span><br><span class="muted">' + etat +
-      (current && state.diag ? ' • Choisi par ton professeur (en attente de validation)' : '') + '</span></span></a>' +
+      (current && d ? ' • Point qui bloque, trouvé à partir de tes réponses' : '') + '</span></span></a>' +
       '<button type="button" class="link-discret" data-contest="' + c.code + '" style="margin:-4px 0 8px 6px">Cette étape ne me semble pas juste</button></div>';
   }).join('');
   $$('[data-contest]').forEach((b) => b.addEventListener('click', () => openContestation('etape:' + b.dataset.contest)));
-};
+}
 
 /* Spec E5 : explication courte bilingue */
 PAGES.explication = function () {
@@ -438,18 +456,24 @@ PAGES.exercice = function () {
       $('#exoChoices').appendChild(b);
     });
   }
-  function apresReponse(ok) {
+  function apresReponse(ok, d) {
     const item = list[idx]; faits += 1;
+    if (d) {
+      appliquerProgression(d.progression);
+      $$('#exoChoices .choice-btn').forEach((b, i) => { b.disabled = true; if (i === d.bonne_reponse) b.classList.add('correct'); });
+      if (d.explication_erreur) item.erreur = d.explication_erreur;
+    }
     if (ok) {
       reussis += 1; echecsSuite = 0;
-      state.xp += 10; state.finishedExercises += 1;
       if (sujet === '14' && state.s14Done < 5) state.s14Done += 1;
       if (sujet === '12' && idx === list.length - 1) state.s12Done = true;
       if (sujet === '13' && idx === list.length - 1) state.s13Done = true;
-      $('#exoFeedback').innerHTML = '<div class="feedback ok">Juste ! +10 XP • ' + esc(computeLevelInfo(state.xp).label) + '</div>';
+      $('#exoFeedback').innerHTML = '<div class="feedback ok">Juste ! +10 XP • ' + esc(computeLevelInfo(state.xp).label) + '</div>' +
+        (d ? '<div class="muted" style="font-size:.8rem;margin-top:4px">Maîtrise ' + esc(d.competence) + ' : ' + Math.round(d.maitrise_avant * 100) + '% → ' + Math.round(d.maitrise * 100) + '%</div>' : '');
     } else {
       echecsSuite += 1;
-      $('#exoFeedback').innerHTML = '<div class="feedback ko">' + esc(item.erreur) + '</div>';
+      $('#exoFeedback').innerHTML = '<div class="feedback ko">' + esc(item.erreur) + '</div>' +
+        (d ? '<div class="muted" style="font-size:.8rem;margin-top:4px">Maîtrise ' + esc(d.competence) + ' : ' + Math.round(d.maitrise_avant * 100) + '% → ' + Math.round(d.maitrise * 100) + '%</div>' : '');
       if (echecsSuite >= 3) {
         // 3 échecs de suite : retour au prérequis + signal « difficulté persistante » (T5)
         const pre = SIM.prerequisDe(bank.comp)[0] || bank.comp;
@@ -460,12 +484,25 @@ PAGES.exercice = function () {
     saveState(state); renderUI();
     $('#btnValider').style.display = 'none'; $('#btnSuivantExo').style.display = '';
   }
+  /* POST /api/reponses/ : on envoie le CHOIX, le serveur dit juste ou faux et met à jour
+     la maîtrise (moteur BKT). Sans serveur, la réponse n'est pas comptée. */
+  let envoi = false;
+  function envoyer(c) {
+    const item = list[idx];
+    if (envoi) return;
+    if (!item.id) { showToast('Connexion nécessaire : cette réponse ne peut pas être corrigée hors ligne.', 5000); return; }
+    envoi = true; $('#btnValider').disabled = true;
+    Serveur.post('/api/reponses/', { exercice: item.id, choix: c, appareil_id: 'web' }).then((r) => {
+      envoi = false; $('#btnValider').disabled = false;
+      if (!r.ok) { showToast(r.status === 0 ? 'Serveur injoignable : réponse non enregistrée, réessaie.' : Serveur.erreur(r, 'Réponse refusée.'), 5000); return; }
+      apresReponse(r.data.correct, r.data);
+    });
+  }
   $('#btnValider').addEventListener('click', () => {
-    if (choix === null && SARAH_SIMULATION) { apresReponse(true); return; } // simulation : compté juste, on avance
     if (choix === null) { showToast('Choisis une réponse.'); return; }
-    apresReponse(choix === list[idx].answer);
+    envoyer(choix);
   });
-  $('#btnPasser').addEventListener('click', () => { apresReponse(false); });
+  $('#btnPasser').addEventListener('click', () => { envoyer(null); });
   $('#btnIndice').addEventListener('click', () => { $('#exoIndice').textContent = '💡 ' + list[idx].hint; $('#exoIndice').style.display = 'block'; });
   $('#btnAudioExo').addEventListener('click', () => speakText(list[idx].q + '. Choix : ' + list[idx].choices.join(', ')));
   $('#btnSuivantExo').addEventListener('click', () => {
@@ -478,7 +515,7 @@ PAGES.exercice = function () {
   $('#exoQuestion').textContent = 'Chargement des exercices…';
   Promise.all(comps.map((c) => Serveur.get('/api/exercices/?competence=' + c))).then((reps) => {
     if (reps.every((r) => r.ok)) {
-      const items = [].concat(...reps.map((r) => r.data)).map((x) => ({ q: x.question, choices: x.choix, answer: x.reponse,
+      const items = [].concat(...reps.map((r) => r.data)).map((x) => ({ id: x.id, q: x.question, choices: x.choix,
         hint: x.indice, erreur: x.explication_erreur, source: x.source, simule: x.simule, validePar: x.valide_par }));
       if (items.length) { list = items; idx = sujet === '14' ? Math.min(state.s14Done, list.length - 1) : 0; }
     }
@@ -602,6 +639,19 @@ PAGES.sujets = function () {
   }).join('') : '<section class="card"><p class="muted">Aucun sujet reçu pour le moment.</p></section>';
 };
 
+/* Le niveau vient du SERVEUR (GET /api/progression/) : points = 10 par réponse juste,
+   corrigée par le serveur. Le navigateur ne fait que l'afficher (correction B, 18/12). */
+let PROGRESSION = null;
+function appliquerProgression(pr) {
+  PROGRESSION = pr;
+  state.xp = pr.points; state.finishedExercises = pr.reponses_justes;
+  saveState(state); renderUI();
+  window.dispatchEvent(new Event('sarah:progression'));
+}
+function chargerProgression() {
+  return Serveur.get('/api/progression/').then((r) => { if (r.ok) appliquerProgression(r.data); return r; });
+}
+
 /* ========================= INITIALISATION ========================= */
 document.addEventListener('DOMContentLoaded', () => {
   if (PROTECTED && !student) return;
@@ -618,6 +668,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
   const page = document.body.dataset.page;
   if (PAGES[page]) PAGES[page]();
+  if (!SARAH_SIMULATION && student) chargerProgression();
   window.addEventListener('online', renderUI);
   window.addEventListener('offline', renderUI);
 });

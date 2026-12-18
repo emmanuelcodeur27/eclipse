@@ -42,11 +42,12 @@ function buildAdminShell() {
   root.prepend(header);
   if ($('#adminLogout')) $('#adminLogout').addEventListener('click', () => logout('../index.html'));
   if (LECTURE) return;
-  const tabs = [['accueil', 'acceuil.html', 'home', 'Accueil'], ['comptes', 'comptes.html', 'users', 'Comptes'], ['packs', 'packs.html', 'book', 'Packs'], ['resultats', 'resultats.html', 'board', 'Résultats'], ['equite', 'equite.html', 'grid', 'Équité']];
+  const tabs = [['accueil', 'acceuil.html', 'home', 'Accueil'], ['comptes', 'comptes.html', 'users', 'Comptes'], ['packs', 'packs.html', 'book', 'Packs']];
+  /* R1 (résultats) et R2 (équité) retirés du menu : encore simulés (partie P2 non faite). */
   const nav = document.createElement('nav');
   nav.className = 'fixed bottom-0 inset-x-0 z-40 backdrop-blur-xl bg-[#030718]/90 border-t border-indigo-400/15 no-print';
   nav.setAttribute('aria-label', 'Navigation administrateur');
-  nav.innerHTML = '<div class="max-w-md md:max-w-3xl lg:max-w-5xl mx-auto grid grid-cols-5 px-2 py-1.5">' + tabs.map((t) =>
+  nav.innerHTML = '<div class="max-w-md md:max-w-3xl lg:max-w-5xl mx-auto grid grid-cols-3 px-2 py-1.5">' + tabs.map((t) =>
     '<a href="' + t[1] + '" class="nav-btn ' + (PAGE === t[0] ? 'active' : '') + ' flex flex-col items-center justify-center py-2 px-1 rounded-2xl">' + icon(t[2], 'w-5 h-5 mb-0.5') + '<span class="text-[11px] font-semibold">' + t[3] + '</span></a>').join('') + '</div>';
   root.appendChild(nav);
 }

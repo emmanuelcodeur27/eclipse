@@ -99,7 +99,7 @@ const MENU_PLUS = [
   ['suivi.html', 'send', tr('menu.suivi', 'Suivi des envois')],
   ['classe.html', 'grid', tr('menu.classe', 'Tableau de bord de la classe') + ' (T2)'],
   ['a-suivre.html', 'warn', tr('menu.asuivre', 'Élèves à suivre') + ' (T5)'],
-  ['groupes.html', 'users', tr('menu.groupes', 'Groupes et activités') + ' (T6)'],
+  /* T6 Groupes retiré du menu : encore simulé (partie de Sarah). */
   ['contenus-a-verifier.html', 'spark', tr('menu.contenus', 'Contenus à vérifier') + ' (T8)'],
   ['banque.html', 'book', tr('menu.banque', 'Banque de contenu validé') + ' (T9)']
   /* Pas de lien vers l'équité ici : la spec (R2) prévoit l'accès du prof
