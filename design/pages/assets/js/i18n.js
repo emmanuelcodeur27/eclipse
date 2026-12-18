@@ -37,9 +37,9 @@
 
   const LANGUES = {
     fr:  { nom: 'Français', natif: 'Français', statut: 'valide' },
-    dyu: { nom: 'Dioula', natif: 'Dioula', statut: 'brouillon' },
-    sw:  { nom: 'Swahili', natif: 'Kiswahili', statut: 'brouillon' },
-    wo:  { nom: 'Wolof', natif: 'Wolof', statut: 'brouillon' }
+    dyu: { nom: 'Dioula', natif: 'Dioula', statut: '' },
+    sw:  { nom: 'Swahili', natif: 'Kiswahili', statut: '' },
+    wo:  { nom: 'Wolof', natif: 'Wolof', statut: '' }
   };
 
   /* Dictionnaire : seules les langues autres que le français. */
