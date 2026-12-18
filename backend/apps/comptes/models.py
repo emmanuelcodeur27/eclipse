@@ -46,6 +46,10 @@ class Utilisateur(ModeleUUID, AbstractBaseUser, PermissionsMixin):
     actif = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)  # accès à /admin/ de Django
     cree_le = models.DateTimeField(auto_now_add=True)
+    # Activation par code personnel (page PC3, codes créés en A2) : code stocké
+    # haché (HMAC-SHA256), à usage unique, valable 7 jours. Voir activation.py.
+    code_activation_hash = models.CharField(max_length=64, null=True, blank=True, unique=True)
+    code_expire_le = models.DateTimeField(null=True, blank=True)
 
     USERNAME_FIELD = "identifiant"
     REQUIRED_FIELDS = ["nom_affichage"]

@@ -12,9 +12,13 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
 from apps.communs.permissions import EstEnseignant
+from apps.systeme.journal import journaliser
+
+from .activation import compte_pour_code
 
 from .models import Affectation, Utilisateur
 from .serializers import (
+    ActivationSerializer,
     ClasseProfSerializer,
     ConnexionEleveSerializer,
     ConnexionStaffSerializer,
@@ -104,3 +108,30 @@ def mes_classes(request):
         if a.pack.matiere not in c["matieres"]:
             c["matieres"].append(a.pack.matiere)
     return Response(ClasseProfSerializer(list(classes.values()), many=True).data)
+
+
+MSG_CODE = "Code invalide ou expiré. Vérifiez-le avec votre professeur ou l'administrateur."
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def activer(request):
+    """POST /api/auth/activer/ {code, password, confirm, langue} (page PC3).
+
+    Code inconnu, expiré ou déjà utilisé : un seul message. Sinon le mot de
+    passe est enregistré, le code effacé (usage unique), la langue retenue,
+    la personne connectée et l'activation journalisée.
+    """
+    s = ActivationSerializer(data=request.data)
+    s.is_valid(raise_exception=True)
+    u = compte_pour_code(s.validated_data["code"])
+    if u is None:
+        return Response({"erreur": "code_invalide", "message": MSG_CODE}, status=status.HTTP_400_BAD_REQUEST)
+    u.set_password(s.validated_data["password"])
+    u.code_activation_hash = None
+    u.code_expire_le = None
+    u.langue_ui = s.validated_data["langue"]
+    u.save(update_fields=["password", "code_activation_hash", "code_expire_le", "langue_ui"])
+    login(request, u, backend="django.contrib.auth.backends.ModelBackend")
+    journaliser(u, "activation_compte", u, {"langue": u.langue_ui})
+    return Response(UtilisateurSerializer(u).data)

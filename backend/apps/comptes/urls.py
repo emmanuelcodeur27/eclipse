@@ -20,6 +20,7 @@ urlpatterns = [
     path("auth/csrf/", views.csrf, name="csrf"),
     path("auth/eleve/", views.connexion_eleve, name="connexion_eleve"),
     path("auth/staff/", views.connexion_staff, name="connexion_staff"),
+    path("auth/activer/", views.activer, name="activer"),
     path("auth/deconnexion/", views.deconnexion, name="deconnexion"),
     path("moi/", views.moi, name="moi"),
     path("classes/", views.mes_classes, name="mes_classes"),

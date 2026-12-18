@@ -38,3 +38,21 @@ class ClasseProfSerializer(serializers.Serializer):
     annee_scolaire = serializers.CharField()
     effectif = serializers.IntegerField()
     matieres = serializers.ListField(child=serializers.CharField())
+
+
+class ActivationSerializer(serializers.Serializer):
+    """POST /api/auth/activer/ : mêmes noms de champs que le formulaire PC3."""
+
+    LANGUES = ["fr", "dyu", "sw", "wo"]
+
+    code = serializers.CharField(max_length=20)
+    password = serializers.CharField(max_length=128, trim_whitespace=False)
+    confirm = serializers.CharField(max_length=128, trim_whitespace=False)
+    langue = serializers.ChoiceField(choices=LANGUES, default="fr")
+
+    def validate(self, data):
+        if data["password"] != data["confirm"]:
+            raise serializers.ValidationError({"confirm": "Les mots de passe ne correspondent pas."})
+        if len(data["password"]) < 6:
+            raise serializers.ValidationError({"password": "Le mot de passe doit contenir au moins 6 caractères."})
+        return data

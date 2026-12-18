@@ -12,19 +12,19 @@ def test_cree_les_comptes_et_la_classe():
     call_command("charger_demo")
     assert set(Utilisateur.objects.values_list("identifiant", "role")) == {
         ("prof@dave.demo", "enseignant"), ("admin", "admin"),
-        ("26C0001", "eleve"), ("26C0002", "eleve"),
+        ("26C0001", "eleve"), ("26C0002", "eleve"), ("26C0003", "eleve"),
     }
     classe = Classe.objects.get(nom="Seconde C1")
     assert classe.serie == "C"
-    assert Inscription.objects.filter(classe=classe, date_sortie__isnull=True).count() == 2
+    assert Inscription.objects.filter(classe=classe, date_sortie__isnull=True).count() == 3
 
 
 def test_relancer_ne_cree_pas_de_doublon():
     call_command("charger_demo")
     call_command("charger_demo")
-    assert Utilisateur.objects.count() == 4
+    assert Utilisateur.objects.count() == 5
     assert Classe.objects.count() == 1
-    assert Inscription.objects.count() == 2
+    assert Inscription.objects.count() == 3
 
 
 def test_relancer_ne_change_pas_un_mot_de_passe_modifie():
@@ -48,3 +48,13 @@ def test_les_comptes_de_demo_peuvent_se_connecter(route, donnees, role):
     r = APIClient().post(route, donnees, format="json")
     assert r.status_code == 200
     assert r.json()["role"] == role
+
+
+def test_eleve_3_s_active_avec_demo03():
+    call_command("charger_demo")
+    api = APIClient()
+    r = api.post("/api/auth/activer/", {"code": "DEMO03", "password": "eleve123", "confirm": "eleve123"}, format="json")
+    assert r.status_code == 200
+    assert r.json()["identifiant"] == "26C0003"
+    call_command("charger_demo")  # relancer ne remet pas de code sur un compte déjà activé
+    assert Utilisateur.objects.get(identifiant="26C0003").code_activation_hash is None
