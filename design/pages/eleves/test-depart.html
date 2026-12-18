@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E2 - Test de départ | SARAH</title>
+  <!-- PAGE AJOUTÉE (spec E2). Pas de note, pas de correction pendant le test.
+       Chaque réponse est gardée sur l'appareil : on peut reprendre après une coupure. -->
+  <link rel="stylesheet" href="../assets/css/eleve.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="test-depart">
+  <main class="app-shell">
+    <header class="topbar">
+      <a href="matieres.html" class="icon-btn" aria-label="Quitter (tes réponses sont gardées)">&lsaquo;</a>
+      <div class="brand-header"><span class="brand-title">SARAH</span></div>
+      <button type="button" class="icon-btn" id="btnAudio" aria-label="Écouter la question">&#128266;</button>
+    </header>
+    <section class="card">
+      <h1 id="testTitre" style="font-size:1rem">Test de départ</h1>
+      <p class="muted">Réponds sans stress : ce test sert seulement à trouver par où commencer.</p>
+      <div class="bar-track"><div class="bar-fill orange" id="testBar"></div></div>
+      <p class="muted" id="testProgress"></p>
+    </section>
+    <section class="card" id="testZone">
+      <p class="question-text" id="testQuestion"></p>
+      <div id="testChoices"></div>
+      <div class="btn-row" style="margin-top:12px">
+        <button type="button" class="btn btn-secondary" id="btnJeNeSaisPas">Je ne sais pas</button>
+        <button type="button" class="btn btn-primary" id="btnSuivant">Suivant &rarr;</button>
+      </div>
+    </section>
+  </main>
+  <button type="button" class="icon-btn" data-a11y aria-label="Réglages d'accessibilité" style="position:fixed;right:14px;bottom:20px;z-index:60;font-weight:800;font-size:.85rem">Aa</button>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/eleve.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E3 - Mes Exercices &amp; Sujets | SARAH</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a href="e2-mon-diagnostic.html" class="icon-btn" aria-label="Retour">&lsaquo;</a>
+      <div class="brand-header">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4" fill="#ffc14d"/>
+            <path d="M4 18c2-4 5-6 8-6s6 2 8 6" stroke="#1fc8ff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12 3v5M3 12h5M16 12h5" stroke="#ff8a1f" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-title">SARAH</span>
+      </div>
+      <span class="badge badge-simule">Simulé</span>
+    </header>
+
+    <div class="filter-pills">
+      <button type="button" class="pill active" data-filter="all">Tout</button>
+      <button type="button" class="pill" data-filter="a-faire">À faire</button>
+      <button type="button" class="pill" data-filter="en-cours">En cours</button>
+      <button type="button" class="pill" data-filter="termine">Terminés</button>
+    </div>
+
+    <section class="card exo-card" data-status="en-cours">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="font-weight: 700; font-size: 0.9rem;">Sujet #14 : Calculs &amp; Fractions</div>
+          <div class="muted">5 exercices • Audio bilingue FR/Wolof/Dioula</div>
+        </div>
+        <span class="badge badge-info" id="badgeSujet14">À faire</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill orange" id="barSujet14"></div></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span class="muted" id="countSujet14">0/5 exercices faits</span>
+        <span class="muted" id="pctSujet14">0%</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnSujet14" data-open-subject="14">
+        Commencer le sujet (0/5 faits) &rarr;
+      </button>
+    </section>
+
+    <section class="card exo-card" data-status="a-faire">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="font-weight: 700; font-size: 0.9rem;">Sujet #12 : Inégalités &amp; Intervalles</div>
+          <div class="muted">4 exercices</div>
+        </div>
+        <span class="badge badge-danger" id="badgeSujet12">À faire</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill orange" id="barSujet12"></div></div>
+      <div style="text-align: right; margin-bottom: 8px;" class="muted" id="pctSujet12">0%</div>
+      <button type="button" class="btn btn-primary" id="btnSujet12" data-open-subject="12">
+        Commencer le sujet
+      </button>
+    </section>
+
+    <section class="card exo-card" data-status="termine">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="font-weight: 700; font-size: 0.9rem;">Sujet #13 : Équations linéaires</div>
+          <div class="muted" id="subSujet13">0% complet • Non commencé</div>
+        </div>
+        <span class="badge badge-success" id="badgeSujet13">À faire</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill green" id="barSujet13"></div></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+        <span class="muted" id="pctSujet13">0%</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-open-subject="13">Ouvrir</button>
+      </div>
+    </section>
+
+    <section class="card" id="quizPlayer" style="display: none;"></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="e1-accueil-eleve.html" class="nav-link"><span>&#127968;</span><span>Accueil</span></a>
+    <a href="e3-mes-exercices.html" class="nav-link active"><span>&#9999;&#65039;</span><span>Exercices</span></a>
+    <a href="e2-mon-diagnostic.html" class="nav-link"><span>&#128200;</span><span>Diagnostic</span></a>
+    <a href="e4-mon-profil-eleve.html" class="nav-link"><span>&#128100;</span><span>Profil</span></a>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>

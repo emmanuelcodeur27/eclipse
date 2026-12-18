@@ -1,0 +1,831 @@
+NAWEIL HACKATHON
+MODELE DE DONNEES, SEQUENCES ET CHOIX DE LA BASE DE DONNEES
+Version 3 du 16 décembre 2026 (intègre deux relectures)
+
+Ce document s'adresse à l'équipe back et à l'équipe design. Il explique
+ce qui a été décidé, pourquoi, et ce que l'on doit mettre dans la base.
+Il complète le fichier « Specification_pages_scenarios_NAWEIL_v4.txt »
+(pages et fonctionnalités). En cas de désaccord, ce document décide pour
+tout ce qui concerne la base de données.
+
+CHANGEMENTS DE LA VERSION 2
+Ajouts de tables : RecommandationExercice (une recommandation peut
+contenir plusieurs exercices), GroupeMembre (membres d'un groupe),
+CorrectifEquite (mesures correctives d'équité de la page R2). Total : 26
+tables.
+Ajouts de champs : version sur Exercice, ContenuTexte et Contestation ;
+dates d'entrée et de sortie sur Inscription ; dates de début et de fin
+sur Affectation ; appareil_id sur Seance ; lance_par sur SimulationRun ;
+type sur ParametreSysteme ; remplace_par sur Diagnostic.
+Règles corrigées ou ajoutées : contenu généré par IA (règle 3),
+contestation sans réponse (règle 5), recommandations en attente pendant
+une panne de l'IA (règle 8), changement de série (règle 10), dates en
+UTC (règle 11), correctifs d'équité (règle 12).
+Points relus et volontairement non changés : voir la fin de la section 4.
+Version 3 : précisions sur la durée de vie d'un contenu généré par l'IA
+(règle 3) et sur l'effet concret de chaque correctif d'équité (règle 12).
+
+SOMMAIRE
+1. Le but de ce document
+2. Choix de la base de données et pourquoi
+3. Les trois diagrammes de classes : tables et champs
+4. Règles d'intégrité à respecter dans le code
+5. Les quatre diagrammes de séquence : scénarios exacts
+6. Lien avec le cahier des charges
+7. Décisions encore ouvertes
+8. Annexe : code des diagrammes de séquence
+9. Architecture frontend (ajoutée le 17 décembre)
+
+
+=====================================================================
+1. LE BUT DE CE DOCUMENT
+=====================================================================
+
+Un diagramme de classes dit exactement quelles données on stocke
+(tables, champs, liens entre tables). Un diagramme de séquence dit dans
+quel ordre les choses se passent entre l'élève, l'application, le
+serveur, le moteur de calcul, la base et l'enseignant.
+
+Pourquoi les faire avant de coder :
+- L'équipe back sait quelles tables créer (fichier models.py de Django).
+- L'équipe design sait quelles informations existent et peuvent être
+  affichées (par exemple le motif d'un refus, la confiance d'un
+  diagnostic).
+- Tout le monde raconte le même scénario à la soutenance.
+- Les scénarios critiques du cahier (panne de l'IA, conflits, coupure
+  pendant la synchronisation) sont traités dès la conception et pas
+  ajoutés à la fin.
+
+
+=====================================================================
+2. CHOIX DE LA BASE DE DONNEES ET POURQUOI
+=====================================================================
+
+DECISION
+- Côté serveur : PostgreSQL. C'est la source de vérité.
+- Côté appareil de l'élève ou de l'enseignant : IndexedDB, la base
+  intégrée au navigateur. Elle sert au mode hors ligne, à la file des
+  écritures à envoyer, et à l'export en JSON.
+- Pas de SQLite en production. Pas de SQLite WASM dans le navigateur.
+- Les packs de contenu restent des fichiers JSON dans le dossier
+  packs/. Une commande « importer_packs » les charge dans PostgreSQL.
+  La base garde en plus les états (maîtrise, validations, décisions).
+- Tout le monde utilise PostgreSQL, y compris en développement (par
+  exemple avec Docker), pour éviter des comportements différents entre
+  les ordinateurs de l'équipe.
+
+POURQUOI POSTGRESQL COTE SERVEUR
+1. Les données sont très reliées entre elles : classes, packs,
+   compétences, prérequis, réponses, décisions de l'enseignant. Une
+   base relationnelle gère bien les clés étrangères, les contraintes
+   d'unicité et les jointures. Une base sans schéma (NoSQL) rendrait ces
+   liens plus fragiles.
+2. Les transactions (ACID) garantissent qu'une écriture est complète ou
+   pas faite du tout. C'est essentiel pour la synchronisation et pour
+   le scénario critique 6 (interruption pendant la synchro).
+3. Le type JSONB permet de stocker des données souples (énoncés
+   d'exercices, facteurs d'un diagnostic, métadonnées de pack) sans
+   perdre la rigueur des tables pour le reste.
+4. Elle gère bien de nombreux accès en écriture en même temps, ce qui
+   sera le cas avec plusieurs classes, élèves et enseignants.
+5. Elle est libre et gratuite, au format ouvert, portable : on peut
+   l'exporter et la migrer vers un autre hébergeur ou un serveur local.
+   C'est ce que demande la section 07 du cahier (portabilité,
+   hébergement local ou régional, dépendances propriétaires).
+6. Django la supporte nativement (ORM, migrations).
+
+POURQUOI INDEXEDDB COTE APPAREIL
+1. Elle est intégrée aux navigateurs, sans installation, ce qui
+   convient à des équipements modestes ou partagés.
+2. Elle permet de conserver les progrès hors ligne (section 06 du
+   cahier) et de mettre en file les écritures à envoyer au retour du
+   réseau.
+3. Elle stocke des objets et des fichiers JSON, donc l'export des
+   données de l'appareil est simple.
+
+POURQUOI PAS SQLITE EN PRODUCTION
+- Elle gère mal beaucoup d'écritures simultanées.
+- Elle se comporte différemment de PostgreSQL (JSONB, contraintes), donc
+  des bugs apparaîtraient seulement en production.
+
+POURQUOI PAS SQLITE WASM DANS LE NAVIGATEUR
+- Une deuxième base côté client ajoute de la complexité (chargement,
+  taille, compatibilité) sans besoin réel. IndexedDB suffit pour la
+  file de synchronisation et le calcul local de maîtrise.
+
+LIMITES A ANNONCER (HONNETETE SCIENTIFIQUE)
+- PostgreSQL ne prouve rien pour 1 000 000 d'utilisateurs. Ce scénario
+  est une simulation, avec PostgreSQL comme voie de montée en charge. Il
+  ne doit jamais être présenté comme mesuré.
+- Le plan B local (Django et PostgreSQL sur un PC de l'école) demande
+  une installation préparée d'avance et testée avant la soutenance.
+- La détection des conflits (erreur 409) est faite par notre code, avec
+  un numéro de version sur chaque objet. PostgreSQL garantit les
+  transactions, pas la résolution des conflits.
+- Si l'hébergeur de PostgreSQL est un service étranger, il doit être
+  cité dans le dossier comme dépendance, avec la façon de migrer.
+- Les limites des offres gratuites d'hébergement n'ont pas été
+  vérifiées. A contrôler avant de choisir l'hébergeur.
+
+
+=====================================================================
+3. LES TROIS DIAGRAMMES DE CLASSES : TABLES ET CHAMPS
+=====================================================================
+
+Notation : PK = clé primaire, FK = clé étrangère, null = champ vide
+autorisé, JSONB = données souples. Au total 26 tables. Toutes les
+dates sont stockées en UTC et affichées à l'heure d'Abidjan.
+
+DIAGRAMME 1 : ACTEURS ET CONTENUS
+
+Utilisateur
+- id (UUID, PK)
+- identifiant (texte, unique)
+- mot_de_passe_hash
+- role : eleve, enseignant, admin
+- nom_affichage
+- langue_ui : français ou langue africaine
+- niveau_lecture : 1 à 3
+- actif (booléen)
+- cree_le
+
+Classe
+- id (UUID, PK)
+- nom
+- serie : A, C ou D
+- annee_scolaire
+- code_activation (unique)
+
+Inscription (un élève dans une classe)
+- classe_id (FK), eleve_id (FK)
+- date_entree, date_sortie (null tant que l'élève est dans la classe)
+- une seule inscription en cours par classe + élève
+- les tableaux de classe (T2) ne comptent que les inscriptions en cours
+
+Affectation (un enseignant enseigne un pack dans une classe)
+- classe_id (FK), pack_id (FK), enseignant_id (FK)
+- date_debut, date_fin (null tant que l'affectation est en cours)
+- une seule affectation en cours par classe + pack
+
+Pack (une matière d'une série)
+- id (UUID, PK)
+- matiere, serie (A, C, D), niveau (seconde), version
+- completude : complet, reduit, squelette
+- langues (JSONB), importe_le
+- unique sur matière + série + version
+
+Competence
+- id (UUID, PK), pack_id (FK), code, titre, ordre
+- unique sur pack + code
+
+Prerequis (une compétence demande une autre compétence)
+- competence_id (FK), prerequise_id (FK)
+- les deux compétences doivent être dans le même pack
+
+Exercice
+- id (UUID, PK), competence_id (FK)
+- type : qcm, reponse_courte
+- enonce (JSONB), reponse_attendue (JSONB)
+- difficulte : 1 à 5, p_slip et p_guess (paramètres du calcul de
+  maîtrise)
+- statut : brouillon, valide, rejete
+- source : humain, ia
+- valide_par (FK, null), date_validation (null)
+- version : toute modification d'un exercice valide crée une nouvelle
+  version qui repasse en « brouillon » et doit être revalidée
+
+ContenuTexte (explications et glossaire)
+- id (UUID, PK), pack_id (FK), competence_id (FK, null)
+- type : explication, glossaire
+- langue, texte
+- source : humain, ia, fournisseur_id (FK, null)
+- statut : brouillon, genere_ia, valide, rejete
+- valide_par (FK, null), version
+
+DIAGRAMME 2 : SUIVI ET DECISIONS
+
+Seance
+- id (UUID, PK), eleve_id (FK), pack_id (FK)
+- type : test_depart, travail
+- appareil_id
+- debut, fin (null)
+
+Reponse
+- id (UUID, PK, créé sur l'appareil)
+- seance_id, eleve_id, exercice_id (FK)
+- correct (booléen), reponse_donnee (JSONB), duree_ms
+- repondu_le (heure de l'appareil), recu_le (heure du serveur)
+- appareil_id
+- exclue (booléen) : exclue du calcul après une contestation acceptée
+
+Maitrise (niveau d'un élève sur une compétence)
+- eleve_id, competence_id (FK)
+- p_maitrise : de 0 à 1
+- nb_reponses, maj_le, version
+- unique sur élève + compétence
+
+Diagnostic
+- id (UUID, PK), eleve_id (FK), competence_lacune_id (FK)
+- confiance : de 0 à 1
+- facteurs (JSONB) : facteurs déterminants, données utilisées,
+  incertitude (explicabilité demandée par le cahier)
+- calcule_le, valide_jusqua (null)
+- remplace_par (FK, null) : un diagnostic n'est jamais modifié, on en
+  crée un nouveau qui remplace l'ancien (donc pas de champ version)
+
+Recommandation
+- id (UUID, PK), diagnostic_id (FK)
+- source : ia, standard, enseignant
+- statut : en_attente, validee, modifiee, refusee, delai_depasse
+- date_limite, decide_par (FK, null), decide_le (null)
+- motif_refus (null)
+- bloquee_jusqu_au (null) : pas reproposée pendant 7 jours après refus
+- version
+
+RecommandationExercice (les exercices d'une recommandation)
+- recommandation_id (FK), exercice_id (FK), ordre
+- une recommandation contient un ou plusieurs exercices, dans l'ordre
+
+Contestation (un élève conteste son diagnostic)
+- id (UUID, PK), diagnostic_id (FK), eleve_id (FK)
+- motif, reponses_contestees (JSONB)
+- statut : ouverte, acceptee, maintenue
+- decide_par (FK, null), decide_le (null)
+- version
+
+DIAGRAMME 3 : CLASSE DIFFERENCIEE, SYSTEME ET RECHERCHE
+
+Groupe
+- id (UUID, PK), classe_id (FK), pack_id (FK), nom
+- competence_cible_id (FK)
+- les membres sont dans la table GroupeMembre
+
+GroupeMembre
+- groupe_id (FK), eleve_id (FK), date_ajout
+- unique sur groupe + élève ; un élève peut être dans plusieurs groupes
+  (par exemple un par compétence travaillée)
+
+Activite
+- id (UUID, PK), groupe_id (FK), exercice_id (FK, null)
+- consigne
+- statut : proposee, modifiee, validee
+- modifiee_par (FK), version
+
+FournisseurIA
+- id (UUID, PK), nom
+- type : externe, local, aucun
+- actif, priorite
+- etat : ok, degrade, hors_service
+- derniere_verif
+
+JournalSynchro
+- id_ecriture (UUID, PK), appareil_id, utilisateur_id (FK)
+- objet_type et objet_id, version_client
+- statut : applique, doublon, conflit, rejete
+- le statut est écrit à la fin du traitement, dans la même transaction
+  que l'écriture : il n'y a pas d'état intermédiaire
+- utilisateur_id est toujours rempli, car l'élève a un compte
+  Utilisateur (activation par code, page PC3)
+- recu_le
+
+ParametreSysteme
+- cle (PK), type (entier, booleen, texte), valeur (JSONB)
+- modifie_par (FK), modifie_le
+- Django vérifie que la valeur correspond au type avant d'enregistrer
+  (pour éviter « 24h » au lieu de 24)
+- exemples : délai de validation (24 h par défaut), blocage après refus
+  (7 jours), seuil d'alerte d'équité (15 points, 10 élèves par groupe)
+
+JournalAction (audit : qui a fait quoi)
+- id (PK), acteur_id (FK), action
+- objet_type et objet_id, details (JSONB), date
+
+Sauvegarde
+- id (PK), cree_le, taille, verifiee (booléen)
+- chemin : chemin local sur le serveur ou adresse d'un stockage
+  externe
+- format : export complet de la base et export JSON (format ouvert)
+
+SimulationRun (résultats du simulateur, pages R1 et R2)
+- id (UUID, PK), hypothese, seuil_X, graine_aleatoire
+- parametres (JSONB), resultats (JSONB)
+- etiquette : toujours « Simulé », jamais « Réel »
+- lance_par (FK, null), cree_le
+
+CorrectifEquite (mesure corrective appliquée depuis la page R2)
+- id (UUID, PK), pack_id (FK), competence_id (FK, null)
+- simulation_id (FK, null) : l'analyse qui a détecté l'écart
+- mesure : ajustement_parametres, revision_contenu, groupe_de_soutien
+- parametres (JSONB) : par exemple p_slip et p_guess ajustés
+- ecart_avant, ecart_apres (null, mesuré plus tard)
+- actif (booléen), applique_par (FK), applique_le
+- le moteur lit les correctifs actifs quand il calcule la maîtrise
+
+
+=====================================================================
+4. REGLES D'INTEGRITE A RESPECTER DANS LE CODE
+=====================================================================
+
+1. Écritures idempotentes : Reponse.id est créé sur l'appareil. Si
+   l'appareil renvoie la même réponse (après une coupure), le serveur
+   l'ignore et note « doublon » dans JournalSynchro.
+2. Versions : Maitrise, Recommandation, Activite, Contestation,
+   Exercice et ContenuTexte ont un champ version. Le serveur écrit
+   seulement si la version reçue est celle de la base. Sinon il
+   renvoie une erreur 409 avec les deux versions. Un Diagnostic n'est
+   jamais modifié : un nouveau le remplace (remplace_par).
+3. Contenu validé uniquement, avec une seule exception :
+   a. Exercices et contenus officiels : montrés à l'élève seulement si
+      statut = « valide » et valide_par est rempli. Les brouillons et
+      les rejetés ne sont jamais montrés ; ils restent visibles pour
+      l'enseignant (T8, T9) et l'administrateur (A3).
+   b. Exception : une explication reformulée par l'IA à la demande (page
+      E5) est montrée tout de suite seulement si la fonction
+      verifier_sources confirme qu'elle s'appuie sur le corpus du pack.
+      Elle porte le statut « genere_ia », l'étiquette « Généré par IA,
+      en attente de relecture enseignant » et arrive dans la liste T8.
+      L'enseignant la valide (elle devient « valide ») ou la rejette.
+      Un exercice généré par l'IA n'est jamais montré avant validation.
+      Un contenu « genere_ia » n'est montré qu'à l'élève qui l'a demandé,
+      pendant sa séance. Tant que l'enseignant ne l'a pas relu, il reste
+      dans T8 avec la mention « En attente de relecture » et n'est
+      diffusé à aucun autre élève.
+4. Un enseignant ne voit que ses classes (Affectation). Un élève ne voit
+   que les packs de la série de sa classe.
+5. Aucun changement automatique de diagnostic après une contestation :
+   seul l'enseignant accepte ou maintient. S'il accepte, les réponses
+   sont exclues (Reponse.exclue), la maîtrise et le diagnostic sont
+   recalculés, et tout est écrit dans JournalAction.
+   Si l'enseignant ne répond pas, la contestation reste « ouverte » et
+   n'est jamais clôturée automatiquement. Après le délai de validation,
+   elle reçoit la mention « En retard » chez l'enseignant (T4, T5) et
+   chez l'administrateur. L'élève continue sur le parcours standard et
+   voit « En attente de l'enseignant ».
+6. Une recommandation refusée n'est pas reproposée avant
+   bloquee_jusqu_au (7 jours). Le blocage suit l'élève et la
+   compétence, même s'il change de classe.
+7. Sans décision de l'enseignant dans le délai (24 h par défaut), une
+   tâche horaire applique le parcours standard et met le statut
+   « delai_depasse ».
+8. Quand l'IA est en panne, le moteur de maîtrise fonctionne sans IA :
+   les recommandations ont source « standard » et les explications
+   viennent des contenus validés. Les recommandations « ia » déjà en
+   attente restent en attente et ne sont pas recalculées : l'enseignant
+   les valide, modifie ou refuse comme d'habitude.
+9. Données de recherche : SimulationRun porte l'étiquette « Simulé ».
+   Aucune donnée réelle de mineur sans autorisation (exigence du
+   cahier) : tout est simulé pour la démo.
+10. Un Prerequis relie toujours deux compétences du même pack. Il n'y a
+    pas de compétence partagée entre séries. Si un élève change de
+    série, il reçoit une nouvelle inscription dans la nouvelle classe et
+    repart du test de départ du nouveau pack ; l'ancienne maîtrise est
+    conservée comme historique et n'est pas réutilisée.
+11. Dates : toutes en UTC dans la base. L'ordre des événements d'un
+    appareil ne se fonde pas sur son horloge (repondu_le peut être
+    faux) : le serveur utilise recu_le et l'ordre d'envoi du lot.
+12. Correctifs d'équité : l'administrateur applique un correctif depuis
+    R2, il est écrit dans CorrectifEquite et JournalAction. L'enseignant
+    ne voit que le résultat, en lecture seule. Chaque correctif peut être
+    désactivé (actif = faux) pour revenir en arrière.
+    Effet de chaque type de mesure :
+    - ajustement_parametres : le moteur utilise les valeurs de p_slip et
+      p_guess du correctif pour cette compétence, à la place de celles
+      de l'exercice.
+    - revision_contenu : le contenu signalé repasse en « brouillon » et
+      apparaît dans T8 pour que l'enseignant le corrige ou le rejette.
+      Il n'est pas supprimé automatiquement.
+    - groupe_de_soutien : un groupe est proposé dans T6 avec les élèves
+      concernés ; l'enseignant le garde, le modifie ou le supprime.
+
+POINTS RELUS ET VOLONTAIREMENT NON CHANGES
+- Pas de champ version sur Diagnostic : il est immuable et remplacé par
+  un nouveau (remplace_par). La version n'aurait pas de sens.
+- Pas de statut « en_attente » sur JournalSynchro : le statut est écrit
+  à la fin d'une transaction, donc il n'y a pas d'état intermédiaire.
+- Pas de colonne utilisateur vide pour les élèves : un élève est un
+  Utilisateur (compte activé par code).
+- Niveau du pack : « seconde », séries A, C et D. C'est une décision
+  prise par l'équipe, déjà cochée dans la spécification v4.
+- Pas de clôture automatique d'une contestation sans réponse : cela
+  reviendrait à rejeter la demande de l'élève sans qu'un humain l'ait
+  lue (voir règle 5).
+- Pas de « tronc commun » entre séries : chaque série a ses propres
+  packs, comme décidé.
+
+
+=====================================================================
+5. LES QUATRE DIAGRAMMES DE SEQUENCE : SCENARIOS EXACTS
+=====================================================================
+
+SEQUENCE 1 : SCENARIO PRINCIPAL (REPONSE, SYNCHRO, DECISION)
+Acteurs : élève, PWA (application dans le navigateur), serveur, moteur,
+PostgreSQL, enseignant.
+1. L'élève répond à un exercice.
+2. La PWA enregistre la Reponse dans IndexedDB et recalcule la maîtrise
+   locale.
+3. La PWA affiche l'exercice suivant, même sans réseau.
+4. Quand le réseau revient, la PWA envoie le lot d'écritures
+   (POST /api/sync).
+5. Le serveur note chaque écriture dans JournalSynchro. Si l'identifiant
+   est déjà connu, l'écriture est ignorée (doublon).
+6. Pour une nouvelle écriture, le serveur insère la Reponse et appelle
+   le moteur (maj_maitrise, trouver_lacune).
+7. Le serveur enregistre Maitrise, Diagnostic et une Recommandation en
+   attente.
+8. Le serveur renvoie la maîtrise à jour à la PWA (409 si conflit).
+9. L'enseignant ouvre la page T4 et voit le diagnostic, les facteurs et
+   la proposition.
+10. Il valide, modifie ou refuse. Si aucune décision n'arrive dans le
+    délai, une tâche horaire applique le parcours standard.
+11. La PWA récupère le parcours à jour et affiche la nouvelle étape.
+
+SEQUENCE 2 : PANNE DU FOURNISSEUR D'IA (SCENARIO CRITIQUE 4)
+1. L'élève demande une explication.
+2. Le serveur lit l'état du fournisseur d'IA.
+3. Si l'IA est disponible, le serveur demande une reformulation avec les
+   sources du pack. Il vérifie les sources. Si elles sont valides,
+   l'explication est montrée avec la mention « Généré par IA, en attente
+   de relecture » et ajoutée à la liste T8. Sinon, il montre
+   l'explication validée du pack.
+4. Si l'IA ne répond pas à temps ou renvoie une erreur, le serveur passe
+   l'état à « hors_service », écrit dans JournalAction, montre
+   l'explication validée et affiche à l'enseignant le bandeau « Mode
+   sans IA ».
+5. Le diagnostic et le parcours continuent sans IA : le moteur calcule
+   la lacune et la recommandation a pour source « standard ».
+6. Un test de santé horaire remet l'état à « ok » quand l'IA revient.
+7. Les recommandations « standard » déjà appliquées restent en place :
+   le retour de l'IA ne les remplace pas, elle sert aux nouvelles
+   demandes.
+
+SEQUENCE 3 : CONTESTATION D'UN DIAGNOSTIC (SCENARIO CRITIQUE 5)
+1. L'élève conteste son diagnostic (page E3). La contestation est mise
+   en file locale si le réseau manque.
+2. Le serveur crée la Contestation (ouverte) et laisse la
+   Recommandation en attente.
+3. L'enseignant ouvre les contestations et voit le diagnostic, les
+   facteurs et les réponses contestées.
+4. S'il accepte : les réponses sont exclues du calcul, le moteur
+   recalcule, un nouveau Diagnostic et une nouvelle Recommandation sont
+   créés, et tout est journalisé.
+5. S'il maintient : la décision et le motif sont enregistrés.
+6. A la synchronisation suivante, l'élève reçoit un message avec la
+   décision.
+
+SEQUENCE 4 : DEFAILLANCES SIMULTANEES (SCENARIO CRITIQUE 6)
+Situation : IA hors service, coupure pendant la synchro, deux
+enseignants modifient la même activité.
+1. Un lot de 20 écritures est envoyé. La connexion coupe après 12.
+2. La PWA garde les 20 dans sa file et renvoie le lot entier.
+3. Le serveur reconnaît 12 identifiants (doublons ignorés) et applique
+   les 8 nouveaux. Le moteur fonctionne sans IA.
+4. Enseignant A modifie l'activité (version 3). Le serveur écrit
+   seulement si la version vaut 3, puis renvoie la version 4.
+5. Enseignant B envoie aussi sa modification basée sur la version 3.
+   Aucune ligne n'est modifiée, le serveur note un conflit et renvoie
+   une erreur 409 avec la version 4 et celle de B.
+6. B voit un écran avec les deux versions, choisit ou fusionne, puis
+   renvoie sur la version 4. Le serveur crée la version 5.
+7. Si l'IA est disponible, le moteur l'utilise pour les nouvelles
+   recommandations. Les doublons et les conflits se règlent de la même
+   façon (identifiants uniques, version, erreur 409).
+
+
+=====================================================================
+6. LIEN AVEC LE CAHIER DES CHARGES
+=====================================================================
+
+- Section 06 (architecture, hors ligne, conservation locale,
+  synchronisation, conflits) : IndexedDB, file de synchronisation,
+  erreur 409, séquences 1 et 4.
+- Section 07 (portabilité, formats ouverts, hébergement local ou
+  régional, dépendances, explicabilité, contestation) : PostgreSQL
+  libre, packs JSON, champ Diagnostic.facteurs, table Contestation,
+  séquence 3.
+- Section 08 (démarche scientifique, données simulées, coûts,
+  simulation 1 000 / 100 000 / 1 000 000) : table SimulationRun avec
+  étiquette « Simulé », paramètres et graine aléatoire enregistrés.
+- Scénario 4 (panne de l'IA) : séquence 2.
+- Scénario 5 (biais, contradiction) : contestation, JournalAction,
+  analyse d'équité (page R2) et table CorrectifEquite.
+- Scénario 6 (défaillances simultanées) : séquence 4.
+- Scénarios 1, 2, 3 et 7 passent par la même base : classes,
+  affectations et groupes (1 et 2), langue_ui et ContenuTexte (3),
+  SimulationRun (7).
+
+
+=====================================================================
+7. DECISIONS ENCORE OUVERTES
+=====================================================================
+
+[ ] Fusion de deux versions d'une activité (page T7) : proposer « garder
+    la mienne », « garder la sienne » et une fusion à la main ?
+    Suggestion : les trois.
+[ ] Durée de conservation de la file locale non synchronisée avant
+    d'alerter l'élève. Suggestion : 30 jours.
+[ ] Hébergeur de PostgreSQL pour la version en ligne, avec vérification
+    des limites de l'offre gratuite.
+[ ] Préparation et test du plan B local (Django et PostgreSQL sur un PC
+    de l'équipe) avant samedi 19 décembre. Priorité : un fichier
+    docker-compose.yml (Django et PostgreSQL), testé sans Internet.
+[ ] Langue africaine retenue (champ langue_ui et contenus).
+[ ] Liste des matières de seconde pour les séries A, C et D.
+
+
+=====================================================================
+8. ANNEXE : CODE DES DIAGRAMMES DE SEQUENCE
+=====================================================================
+
+Pour afficher un diagramme : ouvrir https://mermaid.live, coller le
+code, puis exporter en image (PNG ou SVG).
+
+--- Sequence 1 : scénario principal ---
+sequenceDiagram
+  autonumber
+  actor E as Élève
+  participant P as PWA
+  participant S as Serveur
+  participant M as Moteur
+  participant D as PostgreSQL
+  actor T as Enseignant
+  E->>P: Répond à l'exercice
+  P->>P: Reponse dans IndexedDB
+  P->>P: Maîtrise locale recalculée
+  P-->>E: Exercice suivant
+  Note over P,S: Réseau disponible
+  P->>S: POST /api/sync (lot d'écritures)
+  S->>D: JournalSynchro par id_ecriture
+  alt id déjà connu
+    S->>S: Statut doublon, ignoré
+  else nouvelle écriture
+    S->>D: Insère Reponse
+    S->>M: maj_maitrise, trouver_lacune
+    M-->>S: Maitrise et lacune avec facteurs
+    S->>D: Maitrise, Diagnostic
+    S->>D: Recommandation en_attente
+  end
+  S-->>P: Maîtrise à jour (409 si conflit)
+  T->>S: Ouvre T4
+  S-->>T: Diagnostic, facteurs, proposition
+  alt Valide ou modifie
+    T->>S: Décision
+    S->>D: Statut et JournalAction
+  else Refuse
+    T->>S: Refus et motif
+    S->>D: Parcours standard, blocage 7 jours
+  else Aucune décision au délai
+    S->>D: Tâche horaire, delai_depasse
+  end
+  P->>S: GET parcours
+  S-->>P: Parcours à jour
+  P-->>E: Nouvelle étape
+
+--- Sequence 2 : panne du fournisseur d'IA ---
+sequenceDiagram
+  autonumber
+  actor E as Élève
+  participant S as Serveur
+  participant F as FournisseurIA
+  participant M as Moteur
+  participant D as PostgreSQL
+  actor T as Enseignant
+  E->>S: Demande une explication (E5)
+  S->>D: Lit FournisseurIA.etat
+  alt IA disponible
+    S->>F: Reformuler avec sources du pack
+    F-->>S: Texte proposé
+    S->>S: verifier_sources
+    alt Sources valides
+      S->>D: ContenuTexte statut genere_ia, liste T8
+      S-->>E: Généré par IA, en attente de relecture
+    else Sources absentes
+      S->>D: Lit ContenuTexte valide
+      S-->>E: Explication validée
+    end
+  else Délai dépassé ou erreur
+    S->>D: etat hors_service, JournalAction
+    S->>D: Lit ContenuTexte valide
+    S-->>E: Explication validée
+    S-->>T: Bandeau Mode sans IA
+  end
+  Note over S,M: Diagnostic et parcours continuent sans IA
+  S->>M: maj_maitrise, trouver_lacune
+  M-->>S: Lacune et exercices du pack
+  S->>D: Recommandation source standard
+  loop Vérification horaire
+    S->>F: Test de santé
+    F-->>S: Réponse ok
+    S->>D: etat ok, JournalAction
+  end
+  Note over S,F: Les recommandations déjà appliquées restent en place
+
+--- Sequence 3 : contestation ---
+sequenceDiagram
+  autonumber
+  actor E as Élève
+  participant P as PWA
+  participant S as Serveur
+  participant M as Moteur
+  participant D as PostgreSQL
+  actor T as Enseignant
+  E->>P: Conteste son diagnostic (E3)
+  P->>P: Contestation en file locale
+  P->>S: POST /api/contestation
+  S->>D: Contestation ouverte
+  S->>D: Recommandation reste en_attente
+  S-->>P: Contestation enregistrée
+  T->>S: GET contestations ouvertes
+  S-->>T: Diagnostic, facteurs, réponses contestées
+  alt Accepte
+    T->>S: Décision acceptée
+    S->>D: Reponse.exclue vrai
+    S->>M: maj_maitrise, trouver_lacune
+    M-->>S: Nouveau diagnostic
+    S->>D: Nouveau Diagnostic et Recommandation
+    S->>D: Contestation acceptée, JournalAction
+  else Maintient
+    T->>S: Décision maintenue et motif
+    S->>D: Contestation maintenue, JournalAction
+  end
+  P->>S: Synchronisation suivante
+  S-->>P: Résultat de la contestation
+  P-->>E: Message avec la décision
+
+--- Sequence 4 : défaillances simultanées ---
+sequenceDiagram
+  autonumber
+  actor A as Enseignant A
+  actor B as Enseignant B
+  participant P as PWA élève
+  participant S as Serveur
+  participant D as PostgreSQL
+  Note over S: IA hors service, sinon moteur avec IA, même règles de conflit
+  P->>S: POST /api/sync lot de 20
+  S->>D: Applique les écritures
+  Note over P,S: Coupure après 12 écritures
+  P->>P: Garde les 20 dans la file
+  P->>S: Renvoi du lot de 20
+  S->>D: 12 id connus, ignorés (doublon)
+  S->>D: 8 nouvelles écritures appliquées
+  S->>S: Moteur sans IA, source standard
+  S-->>P: Lot confirmé, file vidée
+  A->>S: PUT activité version 3
+  S->>D: Écrit si version vaut 3
+  D-->>S: 1 ligne modifiée
+  S-->>A: 200 version 4
+  B->>S: PUT activité version 3
+  S->>D: Écrit si version vaut 3
+  D-->>S: 0 ligne modifiée
+  S->>D: JournalSynchro statut conflit
+  S-->>B: 409 avec version 4 et sa version
+  B->>B: Écran de choix des deux versions
+  B->>S: PUT activité version 4 fusionnée
+  S->>D: Écrit, version 5, JournalAction
+  S-->>B: 200 version 5
+
+
+=====================================================================
+9. ARCHITECTURE FRONTEND
+=====================================================================
+
+9.1 Choix techniques et pourquoi
+---------------------------------
+- HTML + CSS + JavaScript simple (sans framework lourd : ni React, ni
+  Vue). Raisons : pas de Node.js à installer, pas d'étape de compilation,
+  pages légères pour des ordinateurs anciens et des connexions lentes,
+  et chaque page correspond à un template Django.
+- PWA (Progressive Web App) : un fichier manifest.json (nom, icônes,
+  couleurs) et un service worker (sw.js) qui garde en cache les pages,
+  les CSS, les JS et les packs de matière. L'application s'ouvre donc
+  sans réseau une fois visitée.
+- IndexedDB pour les données de l'élève sur l'appareil (section 2).
+- Polices système uniquement, et aucune ressource chargée depuis un
+  CDN en production : tout doit marcher hors ligne.
+- Accessibilité : zones cliquables d'au moins 44 px, 3 tailles de texte,
+  contraste élevé, audio (synthèse vocale du navigateur), texte
+  simplifié. Un niveau de maîtrise est toujours affiché avec couleur +
+  symbole + mot (✗ À revoir, ◐ En cours, ✓ Maîtrisé). La confiance
+  est un mot et une jauge, jamais un pourcentage seul.
+
+9.2 Organisation des fichiers (design/pages, puis templates Django)
+---------------------------------------------------------------------
+Une page par écran de la spécification, rangée par acteur :
+
+  index.html                  PC1 choix du statut et de la langue
+  commun/activation.html      PC3 activation par code
+  commun/etats.html           vitrine des états transversaux (démo)
+  eleves/        connexion, inscription, acceuil, matieres (E1),
+                 test-depart (E2), diagnostic (E3), parcours (E4),
+                 explication (E5), exercices, exercice (E6),
+                 fin-seance (E7), profil, sujets ; E8 = fenêtre « Aa »
+  professeurs/   connexion, inscription, acceuil (T1), classe (T2),
+                 eleves (T3), recommandations (T4), a-suivre (T5),
+                 groupes (T6), modifier-activite (T7),
+                 contenus-a-verifier (T8), banque (T9), sujets, profil ;
+                 T10 = fenêtre ouverte depuis T2 et T4
+  administrateur/ connexion, acceuil (A1), comptes (A2), packs (A3),
+                 resultats (R1), equite (R2, lecture seule pour les
+                 professeurs)
+  assets/css/    commun.css (bandeaux, étiquettes, jauges, fenêtres,
+                 impression), eleve.css, staff.css (prof et admin),
+                 tailwind.css (généré par « npm run css », hors ligne)
+  assets/js/     commun.js (stockage, session, fenêtres, bandeaux),
+                 auth.js, eleve.js, prof.js, prof-outils.js, admin.js,
+                 demo-data.js (maquette seulement, données simulées)
+
+Intégration Django : chaque fichier devient un template
+(templates/eleves/..., templates/professeurs/..., templates/
+administrateur/...) qui hérite d'un gabarit de base par acteur (en-tête,
+barre de navigation, bandeaux). assets/ devient static/ (servi par
+WhiteNoise). Le détail des pages manquantes et de leur fonctionnement
+est dans design/pages-manquants.md.
+
+9.3 Données sur l'appareil (IndexedDB)
+---------------------------------------
+Base « sarah », un magasin (object store) par usage :
+  reponses       les Reponse créées sur l'appareil (id UUID créé par la
+                 PWA, eleve_id, exercice_id, valeur, correcte, date UTC)
+  file_sync      la file des écritures à envoyer (type, id, version,
+                 contenu, nombre d'essais). Vidée seulement quand le
+                 serveur confirme le lot.
+  maitrise       copie locale de la maîtrise par compétence, recalculée
+                 sur l'appareil après chaque réponse
+  contenus       packs de la série de l'élève (graphe, exercices,
+                 explications validées, version du pack)
+  preferences    langue, taille du texte, contraste, audio, texte
+                 simplifié (par élève : un ordinateur peut être partagé)
+  session        élève connecté sur cet appareil (fermée par E7)
+
+Dans la maquette, localStorage remplace IndexedDB (clés sarah_db_v1,
+sarah_session_v1, sarah_eleve_v4:<id>). À remplacer avant la démo P1.
+
+9.4 Synchronisation (rappel de la séquence 4)
+----------------------------------------------
+1. Chaque écriture reçoit un UUID créé sur l'appareil et part dans
+   file_sync. L'interface ne bloque jamais sur le réseau.
+2. Au retour du réseau (événement « online ») ou en fin de séance (E7),
+   la PWA envoie la file par lots : POST /api/sync.
+3. Le serveur ignore les identifiants déjà connus (idempotence) : un lot
+   coupé au milieu peut être renvoyé en entier sans doublon.
+4. Les objets modifiables par plusieurs personnes (Recommandation,
+   Activite, Contestation, Maitrise) portent un numéro de version. Si
+   la version envoyée n'est plus la bonne, le serveur répond 409 avec
+   les deux versions ; la page ouvre la fenêtre de conflit (garder ma
+   version / garder l'autre / fusionner à la main).
+5. La réponse du serveur renvoie la maîtrise et le parcours à jour, qui
+   remplacent la copie locale.
+
+9.5 Moteur côté navigateur
+---------------------------
+Une copie JavaScript de maj_maitrise() et trouver_lacune() tourne dans
+la PWA pour que l'élève avance hors ligne (exercice suivant, retour au
+prérequis après 3 erreurs). Le serveur reste la référence : à la
+synchronisation, sa valeur remplace la valeur locale. Les deux versions
+doivent passer les mêmes tests (mêmes entrées, mêmes sorties).
+
+9.6 États transversaux affichés sur toutes les pages
+-----------------------------------------------------
+- Bandeau réseau : en ligne / hors ligne / synchro en cours / terminée
+  / interrompue (avec « Réessayer »). Jamais en rouge.
+- Bandeau « Mode sans IA » quand l'administrateur choisit « aucun » (A1)
+  ou quand le serveur signale une panne de l'IA (séquence 2) : visible
+  sur E5, T4, T6, T8.
+- Étiquettes d'origine : Généré par IA / Banque validée / Rédigé par un
+  enseignant ; étiquettes de données : Simulé (orange) / Mesuré en
+  démo (vert) ; « Délai dépassé » ; « Contestée ».
+- Squelette de chargement : jamais d'écran blanc.
+
+9.7 Appels à l'API (pages → serveur)
+-------------------------------------
+  PC2, PC3   POST /api/auth/eleve, /api/auth/staff, /api/auth/activer
+  E1         GET  /api/packs?serie=
+  E2, E6     réponses dans POST /api/sync
+  E3, E4     GET  /api/eleve/diagnostic, /api/eleve/parcours ;
+             POST /api/contestation
+  E5         GET  /api/explication/<competence>?langue= ;
+             POST /api/signal (« je n'ai pas compris »)
+  T1, T2     GET  /api/classes, /api/classe/<id>/maitrises
+  T3         GET  /api/eleve/<id>
+  T4         GET  /api/recommandations ;
+             POST /api/recommandations/<id>/decision (avec version)
+  T5         GET  /api/signaux
+  T6, T7     GET/PUT /api/activites/<id> (avec version)
+  T8, T9     GET  /api/contenus?statut= ; POST /api/contenus/<id>/decision
+  A1         GET  /api/admin/sync ; PUT /api/admin/ia ; POST /api/admin/sauvegarde
+  A2         GET/POST /api/admin/comptes
+  A3         GET  /api/admin/packs
+  R1, R2     GET  /api/resultats/cohorte, /api/resultats/equite
+
+9.8 À faire avant l'intégration
+--------------------------------
+[x] Tailwind : le CDN de sarah.html est remplacé par un CSS statique
+    (assets/css/tailwind.css), généré par « npm run css » dans le
+    dossier design à partir de design/tailwind.config.js. Relancer la
+    commande après chaque ajout de classes Tailwind.
+[ ] Remplacer localStorage par IndexedDB (9.3) et les données de
+    demo-data.js par les appels de l'API (9.7).
+[ ] Écrire manifest.json et sw.js (cache des pages et des packs).
+[ ] Remplacer le calcul par XP de l'espace élève par la jauge issue
+    de maj_maitrise() (BKT).
+[ ] Retirer le hachage de mot de passe côté navigateur : Django s'en
+    charge (Argon2).

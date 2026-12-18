@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T1 - Accueil Enseignant | SARAH</title>
+  <!-- Repris de sarah.html : VUE ACCUEIL (#view-accueil).
+       L'en-tête et la barre de navigation sont ajoutés par prof.js. -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+  <link rel="stylesheet" href="../assets/css/staff.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="accueil">
+  <div class="bg-orbs" aria-hidden="true"><div class="orb orb-orange"></div><div class="orb orb-blue"></div></div>
+  <div id="appRoot" class="relative z-10 max-w-md md:max-w-3xl lg:max-w-5xl mx-auto min-h-screen flex flex-col pb-24">
+    <main class="flex-1 px-4 sm:px-6 pt-4 space-y-5">
+      <section class="view-panel space-y-5">
+        <div class="glass-glow p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="relative shrink-0">
+                <div id="heroAvatar" class="w-16 h-16 rounded-2xl grad-bg flex items-center justify-center text-xl font-extrabold text-white shadow-md">?</div>
+                <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-[#0a1238]"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 id="heroName" class="text-lg sm:text-xl font-extrabold tracking-tight"></h2>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amberbrand-500/20 text-amberbrand-400 border border-amberbrand-500/40">Professeur</span>
+                </div>
+                <p id="heroSubject" class="text-xs sm:text-sm text-slate-200 font-medium mt-0.5"></p>
+                <p id="heroSchool" class="text-xs text-slate-300 mt-0.5 flex items-center gap-1.5"></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 sm:flex-col sm:items-end">
+              <button id="heroSendSubjectBtn" type="button" class="btn-grad w-full sm:w-auto text-xs sm:text-sm"><span data-icon="send" data-cls="w-4 h-4"></span>Envoyer un sujet</button>
+              <span id="heroSummary" class="hidden sm:inline text-[11px] text-slate-300"></span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-4 pt-4 border-t border-indigo-300/15">
+            <a href="eleves.html" class="card-in hover:border-amberbrand-500/40 p-3 text-left transition"><div id="metricClasses" class="text-xl sm:text-2xl font-extrabold">0</div><div class="text-xs text-slate-300 mt-0.5">Classes</div></a>
+            <a href="eleves.html" class="card-in hover:border-amberbrand-500/40 p-3 text-left transition"><div id="metricStudents" class="text-xl sm:text-2xl font-extrabold text-amberbrand-400">0</div><div class="text-xs text-slate-300 mt-0.5">Élèves</div></a>
+            <a href="suivi.html" class="card-in hover:border-tealbrand-500/40 p-3 text-left transition"><div id="metricSubjects" class="text-xl sm:text-2xl font-extrabold text-sky-400">0</div><div class="text-xs text-slate-300 mt-0.5">Sujets validés</div></a>
+            <div class="card-in p-3 text-left"><div id="metricSuccess" class="text-xl sm:text-2xl font-extrabold text-tealbrand-400">0%</div><div class="text-xs text-slate-300 mt-0.5">Taux de réussite</div></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="card p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3.5 gap-2">
+                <div><h3 class="text-sm sm:text-base font-bold">Mes Classes</h3><p class="text-xs text-slate-300">Accès rapide aux listes et diagnostics</p></div>
+                <button id="homeNewClassBtn" type="button" class="btn-grad sm"><span data-icon="plus" data-cls="w-3.5 h-3.5"></span>Nouvelle classe</button>
+              </div>
+              <div id="homeClassesList" class="space-y-2.5"></div>
+            </div>
+            <div class="card p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-amberbrand-400">Diagnostic Élève • Aperçu</span>
+                <a id="openFeaturedBtn" href="eleves.html" class="hidden text-xs font-semibold text-tealbrand-400 hover:text-tealbrand-300">Ouvrir fiche complète →</a>
+              </div>
+              <div id="homeDiagPreview"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div class="card p-4 sm:p-5">
+              <h3 class="text-sm sm:text-base font-bold mb-1">Paramètres &amp; Langues</h3>
+              <p class="text-xs text-slate-300 mb-4">Explications bilingues et continuité hors-connexion</p>
+              <div class="space-y-3">
+                <!-- Langue de l'interface (Français, Dioula, Kiswahili, Wolof), commune aux 3 espaces -->
+                <div class="card-in flex items-center justify-between gap-3 p-3">
+                  <div class="flex items-center gap-2.5 min-w-0"><span data-icon="globe" data-cls="w-5 h-5 text-tealbrand-400 shrink-0"></span>
+                    <div class="min-w-0"><div class="text-xs sm:text-sm font-semibold truncate" data-i18n="lang.titre">Langue de l'interface</div><div class="text-[11px] text-slate-300" data-langue-ui-nom></div></div></div>
+                  <button type="button" data-langue-ui class="btn-outline sm shrink-0" data-i18n="commun.modifier">Changer</button>
+                </div>
+                <div class="card-in flex items-center justify-between gap-3 p-3">
+                  <div class="flex items-center gap-2.5 min-w-0"><span class="text-base shrink-0">🇨🇮</span>
+                    <!-- Spec : UNE langue africaine (encore à choisir), pas Wolof + Dioula -->
+                    <div class="min-w-0"><div class="text-xs sm:text-sm font-semibold truncate">Français / langue africaine</div><div id="langToggleDesc" class="text-[11px] text-slate-300"></div></div></div>
+                  <button id="toggleBilingual" type="button" role="switch" aria-checked="true" class="switch"><span></span></button>
+                </div>
+                <div class="card-in flex items-center justify-between gap-3 p-3">
+                  <div class="flex items-center gap-2.5 min-w-0"><span data-icon="cloud" data-cls="w-4 h-4 text-tealbrand-400 shrink-0"></span>
+                    <div class="min-w-0"><div class="text-xs sm:text-sm font-semibold truncate">Simuler une coupure réseau (démo)</div><div id="offlineToggleDesc" class="text-[11px] text-tealbrand-400"></div></div></div>
+                  <button id="toggleOffline" type="button" role="switch" aria-checked="false" class="switch"><span></span></button>
+                </div>
+                <div class="card-in flex items-center justify-between gap-3 p-3">
+                  <div class="flex items-center gap-2.5 min-w-0"><span data-icon="spark" data-cls="w-4 h-4 text-amberbrand-400 shrink-0"></span>
+                    <div class="min-w-0"><div class="text-xs sm:text-sm font-semibold truncate">IA (Mode de secours)</div><div id="aiToggleDesc" class="text-[11px] text-slate-300"></div></div></div>
+                  <button id="toggleAI" type="button" role="switch" aria-checked="false" class="switch"><span></span></button>
+                </div>
+              </div>
+            </div>
+            <div class="card p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm sm:text-base font-bold">Suivi des envois</h3>
+                <a href="suivi.html" class="text-xs font-semibold text-amberbrand-400 hover:text-amberbrand-300">Détails suivi →</a>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 mb-3.5">
+                <div class="card-in p-3"><div class="text-[11px] text-slate-300">Sujets en cours</div><div id="homeActiveSubjectsCount" class="text-xl font-extrabold mt-0.5">0</div></div>
+                <div class="card-in p-3"><div class="text-[11px] text-slate-300">Taux de participation</div><div id="homeParticipationRate" class="text-xl font-extrabold text-tealbrand-400 mt-0.5">0%</div></div>
+              </div>
+              <div id="homeLastAssignment"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/prof.js"></script>
+</body>
+</html>

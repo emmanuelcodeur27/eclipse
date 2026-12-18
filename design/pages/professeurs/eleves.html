@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T3 - Élèves &amp; statistiques | SARAH</title>
+  <!-- Repris de sarah.html : VUE ÉLÈVES (#view-eleves). Sert de fiche élève (T3).
+       Déc. 2026 (axe 2) : parcours classe -> élève -> statistiques individuelles. -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+  <link rel="stylesheet" href="../assets/css/staff.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="eleves">
+  <div class="bg-orbs" aria-hidden="true"><div class="orb orb-orange"></div><div class="orb orb-blue"></div></div>
+  <div id="appRoot" class="relative z-10 max-w-md md:max-w-3xl lg:max-w-5xl mx-auto min-h-screen flex flex-col pb-28">
+    <main class="flex-1 px-4 sm:px-6 pt-5 space-y-5">
+      <section class="view-panel space-y-6">
+        <div id="statsRefus" class="hidden msg-refus" role="alert"></div>
+
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="sec-title" data-i18n="stats.etape1">1. Choisissez une classe</h2>
+            <div class="flex gap-2">
+              <button id="newClassBtn" type="button" class="btn-outline sm">+ Classe</button>
+              <button id="addStudentBtn" type="button" class="btn-grad sm">+ Élève</button>
+            </div>
+          </div>
+          <div id="classCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div id="rosterSection" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="sec-title" data-i18n="stats.etape2">2. Choisissez un élève</h2>
+            <label class="sr-only" for="studentSearch">Rechercher un élève</label>
+            <input id="studentSearch" type="search" class="inp sm:max-w-xs" placeholder="Rechercher (nom ou matricule)" />
+          </div>
+          <div id="studentRosterList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div id="studentsEmpty" class="hidden card p-6 text-center text-base text-slate-300"></div>
+
+        <div id="statsSection" class="space-y-3 scroll-mt-24">
+          <h2 class="sec-title" data-i18n="stats.etape3">3. Statistiques de l'élève</h2>
+          <div id="diagnosticDetailCard" class="hidden card p-5 sm:p-7 space-y-6"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/prof.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accueil Élève | SARAH</title>
+  <!-- Repris de codeexple/interface élève/e1-accueil-eleve.html.
+       Le formulaire « nom facultatif » est retiré : le nom vient du compte connecté. -->
+  <link rel="stylesheet" href="../assets/css/eleve.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="accueil">
+  <main class="app-shell">
+    <header class="topbar">
+      <button type="button" class="icon-btn" data-toggle-net title="Simuler le mode hors-ligne">&#128246;</button>
+      <div class="brand-header">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4" fill="#ffc14d"/>
+            <path d="M4 18c2-4 5-6 8-6s6 2 8 6" stroke="#1fc8ff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12 3v5M3 12h5M16 12h5" stroke="#ff8a1f" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-title">SARAH</span>
+      </div>
+      <a href="sujets.html" class="icon-btn" aria-label="Sujets reçus">&#128276;</a>
+    </header>
+
+    <section class="card">
+      <div class="profile-header">
+        <div class="avatar" data-student="initials">EL</div>
+        <div>
+          <h1 style="font-size: 1.1rem;"><span data-i18n="eleve.bonjour">Bonjour,</span> <span data-student="firstname">Élève</span></h1>
+          <p class="muted" data-student="serie">Série</p>
+          <span class="level-tag" data-student="level-badge">Niveau 1 • Débutant</span>
+        </div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="levelBar"></div></div>
+      <p class="muted" style="margin-top: 4px;" data-student="level-progress-text">0 XP • Commence un exercice pour monter de niveau</p>
+    </section>
+
+    <!-- Ajout (spec E1) : accès au choix de la matière et au test de départ -->
+    <a href="matieres.html" class="card card-glow-orange" style="display:block;text-decoration:none;color:#fff">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div><div class="card-title" style="margin-bottom:2px">&#128218; Choisir une matière</div>
+          <div class="muted">Test de départ, diagnostic et parcours</div></div>
+        <span style="font-size:1.3rem">&rsaquo;</span>
+      </div>
+    </a>
+
+    <!-- Ajout (déc. 2026, axe 1) : messagerie pédagogique avec le professeur -->
+    <a href="messages.html" class="card" style="display:block;text-decoration:none;color:#fff">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div><div class="card-title" style="margin-bottom:2px">&#128172; <span data-i18n="eleve.messages">Écrire à mon professeur</span> <span class="badge-count" data-msg-nonlus hidden>0</span></div>
+          <div class="muted">Une question sur un cours, un exercice ou ton orientation</div></div>
+        <span style="font-size:1.3rem">&rsaquo;</span>
+      </div>
+    </a>
+
+    <section class="card card-hero">
+      <button type="button" class="close-banner" id="closeHeroBanner" aria-label="Fermer">&times;</button>
+      <div>
+        <h2 style="font-size: 0.94rem; margin-bottom: 4px;">Prêt pour tes exercices ?</h2>
+        <p class="muted" style="margin-bottom: 10px;">Valide des questions pour faire évoluer ton niveau</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnSimExo">+1 Exercice réussi</button>
+          <a href="exercices.html" class="btn btn-secondary btn-sm">Mes exercices &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <a href="parcours.html" class="tile">
+        <div class="tile-icon">&#128214;</div>
+        <div class="tile-title">Mon parcours</div>
+        <div class="muted">Étapes à suivre</div>
+      </a>
+      <a href="exercices.html" class="tile">
+        <div class="tile-icon">&#9999;&#65039;</div>
+        <div class="tile-title">Exercices à faire</div>
+        <div class="muted" data-student="todo-num">0</div>
+      </a>
+      <a href="profil.html" class="tile">
+        <div class="tile-icon">&#128101;</div>
+        <div class="tile-title">Exercices finis</div>
+        <div class="muted" data-student="finished-num">0</div>
+      </a>
+      <a href="diagnostic.html" class="tile">
+        <div class="tile-icon">&#9989;</div>
+        <div class="tile-title">Mon diagnostic</div>
+        <div class="muted" data-student="mastery">0%</div>
+      </a>
+    </section>
+
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+        <div class="progress-split">
+          <div class="ring" data-ring>
+            <div class="ring-inner"><span class="ring-value" data-student="mastery">0%</span></div>
+          </div>
+          <div>
+            <div style="font-size: 0.9rem; font-weight: 700;">Ma progression globale</div>
+            <div class="muted" data-student="subjects">0/5 sujets complétés</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnResetZero">Remettre à 0%</button>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="icon-btn" data-a11y aria-label="Réglages d'accessibilité" style="position:fixed;right:14px;bottom:84px;z-index:60;font-weight:800;font-size:.85rem">Aa</button>
+  <nav class="bottom-nav">
+    <a href="acceuil.html" class="nav-link active"><span>&#127968;</span><span>Accueil</span></a>
+    <a href="exercices.html" class="nav-link"><span>&#9999;&#65039;</span><span>Exercices</span></a>
+    <a href="sujets.html" class="nav-link"><span>&#128229;</span><span>Sujets</span></a>
+    <a href="diagnostic.html" class="nav-link"><span>&#128200;</span><span>Diagnostic</span></a>
+    <a href="profil.html" class="nav-link"><span>&#128100;</span><span>Profil</span></a>
+  </nav>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/eleve.js"></script>
+</body>
+</html>

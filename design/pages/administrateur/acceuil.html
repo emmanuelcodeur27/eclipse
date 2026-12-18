@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1 - Accueil Administrateur | SARAH</title>
+  <!-- PAGE AJOUTÉE (spec A1). Voir design/pages-manquants.md -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+  <link rel="stylesheet" href="../assets/css/staff.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="accueil" data-ia-banner data-title="Accueil Administrateur" data-sub="Synchronisation, IA, sauvegardes et paramètres">
+  <div class="bg-orbs" aria-hidden="true"><div class="orb orb-orange"></div><div class="orb orb-blue"></div></div>
+  <div id="appRoot" class="relative z-10 max-w-md md:max-w-3xl lg:max-w-5xl mx-auto min-h-screen flex flex-col pb-24">
+    <main class="flex-1 px-4 sm:px-6 pt-4 space-y-5">
+      <div class="grid grid-cols-3 gap-2.5">
+        <a href="comptes.html" class="card-in p-3"><div id="cntProfs" class="text-xl font-extrabold">0</div><div class="text-xs text-slate-300">Professeurs</div></a>
+        <a href="comptes.html" class="card-in p-3"><div id="cntEleves" class="text-xl font-extrabold text-amberbrand-400">0</div><div class="text-xs text-slate-300">Élèves</div></a>
+        <div class="card-in p-3"><div id="cntClasses" class="text-xl font-extrabold text-tealbrand-400">0</div><div class="text-xs text-slate-300">Classes</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <section class="card p-4 sm:p-5 space-y-3">
+          <div class="flex justify-between items-center"><h2 class="font-bold">Synchronisation</h2><span id="syncEtat" class="text-xs"></span></div>
+          <div class="overflow-x-auto"><table id="syncAppareils" class="data-table"></table></div>
+          <div class="sec-title">Conflits à arbitrer</div>
+          <div id="syncConflits" class="space-y-2"></div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="btnCoupure" type="button" class="btn-outline sm">Simuler une coupure / retour</button>
+            <button id="btnSync" type="button" class="btn-grad sm">Synchroniser</button>
+            <button id="btnSyncInterrompue" type="button" class="btn-outline sm">Démo : synchro interrompue</button>
+          </div>
+        </section>
+
+        <section class="card p-4 sm:p-5 space-y-3">
+          <h2 class="font-bold">Modèle d'IA</h2>
+          <p class="text-xs text-slate-300">Un seul réglage pour tout l'établissement. « Sans IA » : Sarah n'utilise que la banque validée (tout continue de fonctionner).</p>
+          <div id="iaChoix" class="space-y-2"></div>
+          <button id="btnTesterIA" type="button" class="btn-outline sm">Tester le modèle</button>
+          <p id="iaTest" class="text-xs text-slate-300"></p>
+        </section>
+
+        <section class="card p-4 sm:p-5 space-y-3">
+          <h2 class="font-bold">Sauvegardes</h2>
+          <ul id="sauvListe" class="text-xs space-y-1"></ul>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnSauver" type="button" class="btn-grad sm">Sauvegarder maintenant</button>
+            <label class="btn-outline sm cursor-pointer">Restaurer…<input id="fichierRestaurer" type="file" accept="application/json" class="sr-only" /></label>
+          </div>
+        </section>
+
+        <section class="card p-4 sm:p-5 space-y-3">
+          <h2 class="font-bold">Paramètres</h2>
+          <label class="block text-xs font-semibold">Délai avant « Délai dépassé » sur une recommandation
+            <select id="paramDelai" class="inp mt-1"><option value="12">12 heures</option><option value="24">24 heures</option><option value="48">48 heures</option></select></label>
+          <label class="block text-xs font-semibold">Conservation des réponses sur l'appareil après synchro
+            <select id="paramConservation" class="inp mt-1"><option value="1">1 jour</option><option value="7">7 jours</option><option value="30">30 jours</option></select></label>
+          <label class="block text-xs font-semibold">Données affichées
+            <select id="paramDonnees" class="inp mt-1"><option value="simulees">Simulées (démo)</option><option value="reelles">Mesurées (établissement)</option></select></label>
+          <button id="btnParams" type="button" class="btn-grad sm">Enregistrer</button>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

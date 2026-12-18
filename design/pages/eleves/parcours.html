@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E4 - Mon parcours | SARAH</title>
+  <!-- PAGE AJOUTÉE (spec E4). Les prérequis d'abord : une étape est verrouillée
+       tant que ce dont elle dépend n'est pas acquis. -->
+  <link rel="stylesheet" href="../assets/css/eleve.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="parcours">
+  <main class="app-shell">
+    <header class="topbar">
+      <a href="acceuil.html" class="icon-btn" aria-label="Retour">&lsaquo;</a>
+      <div class="brand-header"><span class="brand-title">SARAH</span></div>
+      <span class="badge badge-simule">Simulé</span>
+    </header>
+    <div class="filter-pills" id="parcoursTabs"></div>
+    <section class="card">
+      <h1 class="card-title">Mon parcours</h1>
+      <p class="muted" style="margin-bottom:10px">Commence par l'étape en orange. Les autres s'ouvriront quand tu seras prêt.</p>
+      <div id="parcoursSteps"></div>
+    </section>
+  </main>
+  <button type="button" class="icon-btn" data-a11y aria-label="Réglages d'accessibilité" style="position:fixed;right:14px;bottom:84px;z-index:60;font-weight:800;font-size:.85rem">Aa</button>
+  <nav class="bottom-nav">
+    <a href="acceuil.html" class="nav-link active"><span>&#127968;</span><span>Accueil</span></a>
+    <a href="exercices.html" class="nav-link"><span>&#9999;&#65039;</span><span>Exercices</span></a>
+    <a href="sujets.html" class="nav-link"><span>&#128229;</span><span>Sujets</span></a>
+    <a href="diagnostic.html" class="nav-link"><span>&#128200;</span><span>Diagnostic</span></a>
+    <a href="profil.html" class="nav-link"><span>&#128100;</span><span>Profil</span></a>
+  </nav>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/eleve.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC1 - Bienvenue | SARAH</title>
+  <!-- Repris de sarah.html : écran « screen-role » (choix du statut).
+       Ajouts (spec PC1) : rôle Administrateur, choix de la langue,
+       lien « Activer mon compte » (PC3), lien vers les états transversaux. -->
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <link rel="stylesheet" href="assets/css/staff.css" />
+  <link rel="stylesheet" href="assets/css/commun.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><div class="orb orb-orange"></div><div class="orb orb-blue"></div><div class="wave"></div></div>
+  <div class="relative z-10 max-w-md mx-auto min-h-screen px-5 py-8 flex flex-col justify-center">
+    <section class="view-panel text-center space-y-4">
+      <div class="flex justify-end">
+        <!-- Langue de l'interface (déc. 2026, axe 6) : mémorisée sur l'appareil, commune aux 3 espaces -->
+        <div class="flex flex-wrap justify-end gap-1.5" role="group" aria-label="Langue de l'interface" id="choixLangue"></div>
+      </div>
+      <h1 class="text-2xl font-extrabold"><span data-i18n="index.bienvenue">Bienvenue sur</span> <span class="text-amberbrand-500">Sarah</span> !</h1>
+      <p class="text-sm text-slate-200 tracking-wide" data-i18n="index.slogan">Apprends • Comprends • Réussis</p>
+      <div class="glass-glow p-4 space-y-3 text-left">
+        <h2 class="text-center text-lg font-bold" data-i18n="index.statut">Quel est votre statut ?</h2>
+        <button type="button" data-role="eleves" class="role-btn w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl text-left">
+          <span class="flex items-center gap-3"><span data-icon="cap" data-cls="w-7 h-7"></span>
+            <span><span class="block font-bold" data-i18n="role.eleve">Élève</span><span class="block text-xs text-slate-300" data-i18n="role.eleve.desc">Je suis un apprenant</span></span></span>
+          <span data-icon="chevron" data-cls="w-4 h-4 text-slate-300"></span>
+        </button>
+        <button type="button" data-role="professeurs" class="role-btn w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl text-left">
+          <span class="flex items-center gap-3"><span data-icon="board" data-cls="w-7 h-7"></span>
+            <span><span class="block font-bold" data-i18n="role.prof">Professeur</span><span class="block text-xs text-slate-300" data-i18n="role.prof.desc">Je suis un enseignant</span></span></span>
+          <span data-icon="chevron" data-cls="w-4 h-4 text-slate-300"></span>
+        </button>
+        <button type="button" data-role="administrateur" class="role-btn w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl text-left">
+          <span class="flex items-center gap-3"><span data-icon="grid" data-cls="w-7 h-7"></span>
+            <span><span class="block font-bold" data-i18n="role.admin">Administrateur</span><span class="block text-xs text-slate-300" data-i18n="role.admin.desc">Je gère l'établissement</span></span></span>
+          <span data-icon="chevron" data-cls="w-4 h-4 text-slate-300"></span>
+        </button>
+        <button id="roleContinueBtn" type="button" class="btn-grad w-full"><span data-icon="arrow" data-cls="w-5 h-5"></span><span data-i18n="commun.continuer">Continuer</span></button>
+        <a href="commun/activation.html" class="block text-center text-xs font-semibold text-tealbrand-400" data-i18n="index.activer">Première fois ? Activer mon compte avec un code</a>
+      </div>
+      <a href="commun/etats.html" class="block text-[11px] text-slate-400 underline">Démo : voir les états (hors ligne, synchro, sans IA, conflit)</a>
+      <button id="btnComptesDemo" type="button" class="block mx-auto text-[11px] text-slate-400 underline">Démo : créer les comptes de test</button>
+    </section>
+  </div>
+  <script src="assets/js/commun.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/demo-comptes.js"></script>
+  <script>
+    $('#btnComptesDemo').addEventListener('click', async () => {
+      await creerComptesDemo();
+      const D = DEMO_COMPTES;
+      openModal({
+        title: 'Comptes de démo créés', hideCancel: true, confirmLabel: 'OK',
+        body: '<div class="text-sm space-y-2">' +
+          '<p><strong>Professeur</strong> : ' + D.prof.email + ' / ' + D.prof.password + '</p>' +
+          '<p><strong>Élève 1</strong> : matricule ' + D.eleves[0].matricule + ' / eleve123</p>' +
+          '<p><strong>Élève 2</strong> : matricule ' + D.eleves[1].matricule + ' / eleve123</p>' +
+          '<p><strong>Élève 3</strong> (à activer) : code ' + D.eleves[2].activationCode + '</p>' +
+          '<p><strong>Administrateur</strong> : ' + D.admin.identifiant + ' / ' + D.admin.password + '</p>' +
+          '<p class="text-xs text-slate-400">Classe ' + D.classe.name + ', série ' + D.classe.serie + '.</p></div>'
+      });
+    });
+    /* Choix du rôle (repris de sarah.html), puis page de connexion du dossier de l'acteur */
+    let role = null;
+    $$('[data-role]').forEach((b) => b.addEventListener('click', () => {
+      role = b.dataset.role;
+      $$('[data-role]').forEach((x) => x.classList.toggle('active', x === b));
+      if (SARAH_SIMULATION) location.href = role + '/connexion.html'; // simulation : un clic suffit
+    }));
+    $('#roleContinueBtn').addEventListener('click', () => {
+      if (!role && SARAH_SIMULATION) role = 'eleves';
+      if (!role) { showToast('Choisissez votre statut.'); return; }
+      location.href = role + '/connexion.html';
+    });
+    /* Langue de l'interface (i18n.js) : Français, Dioula, Kiswahili, Wolof.
+       Les trois langues africaines sont des brouillons non relus : marquées d'un astérisque. */
+    const LANGS = SarahI18n.LANGUES, actuelle = SarahI18n.langue();
+    $('#choixLangue').innerHTML = Object.keys(LANGS).map((c) => '<button type="button" class="pill' + (c === actuelle ? ' active' : '') + '" data-langue="' + c + '" aria-pressed="' + (c === actuelle) + '"' +
+      (LANGS[c].statut === 'brouillon' ? ' title="Traduction provisoire, à faire valider par un locuteur"' : '') + '>' + esc(LANGS[c].natif) + (LANGS[c].statut === 'brouillon' ? ' *' : '') + '</button>').join('');
+    $$('[data-langue]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.langue !== SarahI18n.langue()) SarahI18n.definir(b.dataset.langue); }));
+  </script>
+</body>
+</html>

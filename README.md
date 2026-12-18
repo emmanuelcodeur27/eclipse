@@ -21,15 +21,16 @@ L'enseignant décide toujours. L'IA est secondaire : le diagnostic vient d'un gr
 | Base de données (appareil) | IndexedDB |
 | Frontend | HTML, CSS, un peu de JavaScript (PWA : service worker, IndexedDB) |
 | IA | Trois moteurs interchangeables : service externe par API, petit modèle local (Ollama), mode sans IA |
-| Plan B de la démo | Docker (Django + PostgreSQL), sans Internet |
+| Plan B de la démo | Django + PostgreSQL installés directement sur un PC, sans Internet (pas de Docker) |
 
 Les noms exacts du service d'IA externe et du modèle local seront fixés après un test (temps de réponse, qualité en français, licence).
 
-## Structure du projet (proposée)
+## Structure du projet
 
 ```
-naweil/
-  docker-compose.yml     Django + PostgreSQL pour le plan B local
+design/pages/            maquette du frontend (HTML, CSS, JS)
+backend/                 Django + DRF + PostgreSQL (voir backend/README.md)
+  demarrer.ps1           installe et lance le serveur (Windows)
   manage.py
   config/                réglages Django
   apps/
@@ -40,6 +41,9 @@ naweil/
     ia/                  interface FournisseurIA et ses trois moteurs
     sync/                synchronisation, conflits (409), journaux
     recherche/           simulations, équité, coûts
+    messagerie/          messages prof <-> élève modérés
+    systeme/             paramètres, journal d'audit, sauvegardes
+    communs/             outils partagés (version + 409, permissions)
   packs/
     serie_A/             une matière = un dossier
     serie_C/
@@ -63,13 +67,14 @@ Une question n'est montrée aux élèves que si une personne l'a relue et valid�
 
 ## Installation et lancement
 
-À compléter quand `docker-compose.yml` existera.
+Tout est expliqué dans `backend/README.md` (Python 3.12+ et PostgreSQL 17, sans Docker) :
 
 ```
-docker compose up --build
+cd backend
+.\demarrer.ps1
 ```
 
-Ensuite, créer les tables, charger les packs et créer un administrateur (commandes à confirmer avec l'équipe back).
+La répartition du travail backend est dans `backend/partie-à-faire.md`.
 
 ## Documentation
 

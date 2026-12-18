@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC2 - Connexion Administrateur | SARAH</title>
+  <!-- PAGE AJOUTÉE : l'acteur administrateur n'existait pas dans codeexple.
+       Pas d'inscription libre. Maquette : au premier lancement, le premier
+       identifiant saisi (mot de passe de 8 caractères ou plus) devient l'administrateur. -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+  <link rel="stylesheet" href="../assets/css/staff.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><div class="orb orb-orange"></div><div class="orb orb-blue"></div><div class="wave"></div></div>
+  <div class="relative z-10 max-w-md mx-auto min-h-screen px-5 py-8 flex flex-col justify-center">
+    <section class="view-panel text-center space-y-4">
+      <a href="../index.html" class="self-start inline-flex items-center gap-1 text-sm text-slate-300 hover:text-white"><span data-icon="back" data-cls="w-4 h-4"></span>Retour</a>
+      <h1 class="text-2xl font-extrabold">Administration <span class="text-amberbrand-500">Sarah</span></h1>
+      <p class="text-sm text-slate-200">Établissement</p>
+      <p id="sessionOuverte" class="card-in p-3 text-xs text-slate-200 text-left" style="display:none"></p>
+      <form data-auth="admin-login" novalidate class="glass-glow p-4 space-y-3 text-left">
+        <label class="field"><span data-icon="id" data-cls="w-5 h-5 text-slate-300"></span>
+          <input name="identifiant" type="text" placeholder="Identifiant" autocomplete="username" /></label>
+        <label class="field"><span data-icon="lock" data-cls="w-5 h-5 text-slate-300"></span>
+          <input name="password" type="password" placeholder="Mot de passe" autocomplete="current-password" />
+          <button type="button" data-eye class="text-slate-300" aria-label="Afficher le mot de passe"></button></label>
+        <p data-err class="hidden text-xs text-rose-300 text-center"></p>
+        <button type="submit" class="btn-grad w-full"><span data-icon="login" data-cls="w-5 h-5"></span>Se connecter</button>
+        <p class="text-[11px] text-slate-400 text-center">Pas de compte ? Seul un administrateur existant peut en créer.</p>
+      </form>
+    </section>
+  </div>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth.js"></script>
+</body>
+</html>

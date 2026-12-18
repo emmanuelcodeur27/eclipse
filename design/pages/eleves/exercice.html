@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E6 - Exercice | SARAH</title>
+  <!-- PAGE AJOUTÉE (spec E6). Reprend le lecteur de questions (#quizPlayer)
+       de e3-mes-exercices.html, avec indice, audio, « Passer » et
+       explication de l'erreur. 3 erreurs de suite : retour au prérequis. -->
+  <link rel="stylesheet" href="../assets/css/eleve.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="exercice">
+  <main class="app-shell">
+    <header class="topbar">
+      <a href="exercices.html" class="icon-btn" aria-label="Quitter (tes progrès sont gardés)">&lsaquo;</a>
+      <div class="brand-header"><span class="brand-title">SARAH</span></div>
+      <span class="status-pill" data-net-status>En ligne</span>
+    </header>
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+        <h1 id="exoTitre" style="font-size:.98rem"></h1>
+        <span class="level-tag" data-student="level-badge">Niveau 1</span>
+      </div>
+      <p class="muted" id="exoCompteur"></p>
+    </section>
+    <section class="card">
+      <p class="question-text" id="exoQuestion"></p>
+      <div id="exoChoices"></div>
+      <p class="feedback" id="exoIndice" style="display:none"></p>
+      <div id="exoFeedback"></div>
+      <div class="btn-row" style="margin-top:10px">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnIndice">&#128161; Indice</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnAudioExo">&#128266; Écouter</button>
+      </div>
+      <div class="btn-row" style="margin-top:10px">
+        <button type="button" class="btn btn-secondary" id="btnPasser">Passer</button>
+        <button type="button" class="btn btn-primary" id="btnValider">Valider</button>
+        <button type="button" class="btn btn-primary" id="btnSuivantExo" style="display:none">Suivant &rarr;</button>
+      </div>
+    </section>
+    <a href="fin-seance.html" class="link-discret" style="display:block;text-align:center">Terminer la séance</a>
+  </main>
+  <button type="button" class="icon-btn" data-a11y aria-label="Réglages d'accessibilité" style="position:fixed;right:14px;bottom:20px;z-index:60;font-weight:800;font-size:.85rem">Aa</button>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/eleve.js"></script>
+</body>
+</html>

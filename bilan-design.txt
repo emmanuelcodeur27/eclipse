@@ -1,0 +1,269 @@
+=====================================================================
+BILAN DESIGN - Évolution de la maquette (design/pages)
+NAWEIL Hackathon - SARAH - 18 décembre 2026
+=====================================================================
+
+Périmètre décidé : option (a). On a amélioré UNIQUEMENT la maquette
+statique design/pages (HTML, CSS, JavaScript natif, données dans le
+localStorage du navigateur). AUCUN code backend n'a été écrit. Le backend
+Django / PostgreSQL n'existe pas encore : c'est la prochaine étape.
+
+Conséquence importante, à dire au jury : dans la maquette, les
+permissions et la modération s'exécutent dans le navigateur. Elles
+montrent le comportement attendu mais ne protègent rien : quelqu'un qui
+ouvre la console peut les contourner. La vraie sécurité sera côté serveur
+(voir la partie « À reprendre dans le backend »).
+
+Pour tester : ouvrir design/pages/index.html dans un navigateur, puis
+« Démo : créer les comptes de test ».
+
+
+---------------------------------------------------------------------
+1. CE QUI A ÉTÉ FAIT, AXE PAR AXE
+---------------------------------------------------------------------
+
+AXE 1 - Messagerie scolaire avec vérification avant envoi    [FAIT, démo]
+  Avant : un bouton « Envoyer un message » affichait un faux
+  « Message envoyé » sans rien envoyer (fonction simulée). Supprimé.
+  Maintenant :
+  - Élève : page eleves/messages.html, conversation avec son professeur
+    référent. Accès depuis l'accueil (carte « Écrire à mon professeur »
+    avec le nombre de messages non lus) et depuis le profil.
+  - Professeur : page professeurs/messages.html. Choix de la classe, liste
+    des élèves (non lus, dernier message, étiquette « Demande d'aide »),
+    puis conversation. Accès par l'icône bulle de l'en-tête (avec compteur),
+    le menu « Plus » et le bouton « Écrire à l'élève » de la fiche élève.
+  - Les mêmes règles pour l'élève et le professeur.
+  - Un message refusé n'est PAS enregistré, donc jamais transmis. Le texte
+    reste dans la zone d'écriture pour être reformulé, avec une explication
+    respectueuse (tutoiement pour l'élève, vouvoiement pour le prof).
+  - Catégories bloquées : insultes, menaces, demandes de coordonnées
+    (téléphone, e-mail, réseaux sociaux), argent / cadeaux / « note contre
+    argent », avances personnelles, rendez-vous hors cadre, hors sujet.
+  - Pas de blocage abusif : les messages qui parlent de stress, de
+    difficultés, d'orientation, de famille ou de harcèlement subi passent.
+    Un élève qui RAPPORTE une insulte ou une menace (« il m'a traité
+    de... », « on me menace ») n'est pas bloqué. Ces messages sont marqués
+    « Demande d'aide » chez le professeur, et l'élève est invité à parler
+    aussi à un adulte de confiance au lycée.
+  - Hors sujet : bloqué seulement s'il y a un signal clair (match, film,
+    soirée...) ET aucun mot scolaire ou de bien-être.
+  - Contrôle d'accès : un prof n'ouvre que les conversations de SES
+    élèves, un élève seulement celle de SON professeur (refus affiché
+    sinon).
+
+  Ce que la vérification est VRAIMENT : un filtre à règles (expressions
+  régulières, listes de mots, contexte). Ce n'est pas une modération
+  intelligente : il ne comprend pas le sens, rate les fautes d'orthographe
+  créatives et l'ironie, et ne connaît que le français. L'interface
+  l'indique (« Vérification de démo (règles locales) »). Le code est fait
+  pour être remplacé par un appel serveur sans changer les pages :
+  SarahModeration.verifier(texte, {role}) renvoie déjà une promesse.
+
+AXE 2 - Espace professeur : classes, élèves, statistiques    [FAIT]
+  professeurs/eleves.html en 3 étapes :
+    1. Choisir une classe (cartes : série, effectif, moyenne)
+    2. Choisir un élève (recherche par nom ou matricule, lacune,
+       messages non lus)
+    3. Statistiques de l'élève :
+       - indicateurs : maîtrise actuelle, moyenne des rendus sur 20,
+         participation (rendus / sujets reçus), évolution depuis le départ
+       - courbe d'évolution de la maîtrise (infobulle au survol, seuil
+         de 50 %)
+       - maîtrise par compétence (barre, pourcentage et état écrit en
+         toutes lettres : Lacune / En cours / Maîtrisé)
+       - tableau des résultats par sujet (échéance, statut, note sur 20)
+       - difficultés : lacunes, points à consolider, sujets en retard,
+         contestations
+       - activité : sujets reçus/rendus, messages, demandes d'aide,
+         dernière activité, notes pédagogiques
+  Seules les données réellement enregistrées sont utilisées (rendus
+  saisis, résultats, envois, contestations, messages). Rien n'est inventé.
+  Permission : seules ses classes et ses élèves sont listés.
+  L'adresse eleves.html?eleve=<élève d'un autre prof> affiche « Accès
+  refusé » et aucune donnée.
+
+AXE 3 - Agrandissement de l'interface professeur    [FAIT]
+  (fin de staff.css, section « AXE 3 »)
+  - Taille de base 17 px au lieu de 16 (environ +6 % sur tout ce qui est
+    en rem).
+  - Plus aucun texte sous environ 12-13 px. Les tailles fixes en px
+    (10 et 11 px) passent en rem.
+  - Boutons et zones cliquables : 40 à 46 px minimum. Icônes d'en-tête
+    plus grandes. Navigation basse plus haute.
+  - Mise en page élargie sur grand écran (74 rem au-delà de 1280 px).
+  - Tableaux : texte plus grand, lignes plus hautes, une ligne sur deux
+    teintée, en-têtes en capitales.
+  - Fenêtres et champs de formulaire agrandis (commun.css, ce qui
+    profite aussi à l'élève).
+  - Bug corrigé : le bouton « Envoyer un sujet » de l'en-tête s'affichait
+    sur mobile et faisait déborder l'en-tête (.btn-grad annulait la
+    classe « hidden »).
+
+AXE 4 - Agrandissement de l'interface élève    [FAIT]
+  (fin de eleve.css, section « AXE 4 »)
+  - Même base de 17 px que le prof. Les réglages « Aa » (tailles 2 et 3)
+    agrandissent encore à partir de là.
+  - Colonne plus large : 500 px sur téléphone, 720 px sur tablette ou
+    ordinateur, avec des tuiles sur 3 colonnes.
+  - Boutons de 48 px, choix de réponse de 52 px, icônes de navigation
+    plus grandes, cartes plus aérées.
+  - Le style élève est conservé (une colonne, gros boutons d'action,
+    couleurs propres). L'interface prof n'a pas été copiée.
+
+AXE 5 - Profils    [FAIT]
+  - Professeur : professeurs/profil.html est devenu un vrai profil :
+    informations personnelles, langue, ses classes (série, effectif,
+    moyenne, lacune) et statistiques (classes, élèves, sujets,
+    participation, réussite, messages non lus, contestations ouvertes).
+    L'ancien contenu « Suivi des envois » a été déplacé, sans changement
+    de fonctionnement, dans la nouvelle page professeurs/suivi.html.
+    Tous les liens ont été mis à jour (cloche, menu, accueil, après
+    l'envoi d'un sujet).
+  - Élève : eleves/profil.html gagne :
+    - « Ma scolarité » : nom, matricule, classe, série, établissement,
+      professeur référent ;
+    - « Mes résultats » : maîtrise enregistrée, moyenne sur 20, sujets
+      rendus, courbe d'évolution et compétences, c'est-à-dire les mêmes
+      données que la fiche du professeur ;
+    - le choix de la langue ;
+    - un vrai lien vers la messagerie.
+  - Permissions : l'élève ne voit que ses propres données ; le
+    professeur, que celles de ses classes.
+
+AXE 6 - Langues africaines (Dioula, Kiswahili, Wolof)    [PARTIEL]
+  Avant : aucun système de traduction (seulement « fr » / « af » gardé en
+  mémoire, avec « traduction à écrire »).
+  Maintenant :
+  - Nouveau fichier assets/js/i18n.js, chargé sur TOUTES les pages. Le
+    français reste écrit dans le HTML et le JS (texte de référence et
+    valeur de repli). Les autres langues sont dans un dictionnaire par clé.
+  - Sélection de la langue :
+    - page d'accueil (4 boutons) ;
+    - en-tête prof (icône globe), menu « Plus », accueil prof, profil prof ;
+    - profil élève et fenêtre « Aa ».
+  - Langue conservée sur l'appareil (clé sarah_langue_ui), la même pour
+    l'élève, le prof et l'admin. L'attribut lang de la page suit la langue.
+  - Éléments traduits : accueil (choix du statut) ; navigation prof et
+    élève, menu « Plus », titres d'en-tête ; boutons des fenêtres
+    (Enregistrer, Annuler, Fermer) ; bandeaux réseau et synchro ;
+    formulaires de connexion élève et prof ; tout le vocabulaire de la
+    messagerie, des statistiques et des profils.
+  - Une clé non traduite affiche le français, jamais un vide.
+  - L'ancienne valeur « af » retombe sur le français.
+
+  À SAVOIR (très important) : les traductions Dioula, Kiswahili et Wolof
+  sont des BROUILLONS écrits sans relecture par un locuteur. Elles sont
+  marquées « Brouillon » dans le choix de la langue, avec un astérisque
+  sur l'accueil, et un rappel « traduction provisoire » apparaît sur
+  chaque page. Le Kiswahili est le plus sûr ; le Dioula et le Wolof
+  demandent une relecture sérieuse. Ne pas les présenter comme validées.
+
+  Ce qui n'est PAS encore traduit : le contenu détaillé des pages
+  (textes des tableaux de bord, pages T2 à T10, exercices, diagnostic,
+  espace administrateur, messages de toast). Il faut un passage page par
+  page avec ajout de clés.
+
+
+---------------------------------------------------------------------
+2. FICHIERS
+---------------------------------------------------------------------
+Nouveaux :
+  design/pages/assets/js/i18n.js          système de langues + dictionnaire
+  design/pages/assets/js/moderation.js    vérification des messages avant envoi
+  design/pages/assets/js/messagerie.js    composant de conversation (élève et prof)
+  design/pages/eleves/messages.html       messagerie élève
+  design/pages/professeurs/messages.html  messagerie professeur
+  design/pages/professeurs/suivi.html     suivi des envois (sorti de profil.html)
+
+Modifiés :
+  assets/js/commun.js    tr(), db.messages, icônes chat et globe,
+                         graphique chartEvolution partagé, textes des
+                         bandeaux et fenêtres traduisibles
+  assets/js/prof.js      statistiques élève, profil, messagerie, en-tête,
+                         navigation, menu, traductions
+  assets/js/eleve.js     profil (scolarité, résultats), messagerie,
+                         pastilles de non-lus, langue dans « Aa »
+  assets/css/commun.css  styles messagerie, graphiques, indicateurs,
+                         langue ; fenêtres et champs agrandis
+  assets/css/staff.css   axe 3 (agrandissement prof)
+  assets/css/eleve.css   axe 4 (agrandissement élève)
+  assets/css/tailwind.css  régénéré (npm run css)
+  index.html, professeurs/{acceuil,eleves,profil,connexion}.html,
+  eleves/{acceuil,profil,connexion}.html
+  + toutes les pages : ajout de <script src=".../i18n.js"> après commun.js
+
+Aucune donnée n'est supprimée. Les anciennes bases localStorage restent
+compatibles : db.messages est ajouté automatiquement.
+
+
+---------------------------------------------------------------------
+3. TESTS RÉALISÉS
+---------------------------------------------------------------------
+- 23 cas de modération (Node) : tous passent. Exemples : questions de
+  cours, stress, orientation et harcèlement rapporté acceptés ; insultes
+  (même « c0nnard »), menaces, numéro, e-mail, WhatsApp, avances,
+  rendez-vous privé, argent contre une note et hors sujet bloqués.
+- 58 vérifications de bout en bout (jsdom, deux rôles qui partagent le
+  même stockage) : tous passent. Elles couvrent :
+  - permissions classes et élèves, refus d'accès à l'élève d'un autre prof ;
+  - calculs des statistiques ;
+  - message bloqué non enregistré, message valide enregistré, lu / non lu,
+    drapeau « Demande d'aide » ;
+  - profils ;
+  - navigation traduite en Kiswahili, Wolof et Dioula, repli en français ;
+  - aucune erreur JavaScript sur les pages modifiées et sur 12 pages
+    existantes.
+- Captures Edge (ordinateur 1366 px, mobile 500 px) des pages élèves /
+  statistiques, messages prof et élève, profil élève, accueil prof en
+  Kiswahili. Défauts trouvés et corrigés :
+  - étiquette du seuil qui chevauchait la courbe ;
+  - badge « Simulation » qui couvrait le bouton retour ;
+  - bouton d'en-tête qui débordait sur mobile ;
+  - conversations mal triées.
+  Limite : Edge headless impose une largeur minimale d'environ 500 px.
+  Le rendu à 360 ou 390 px reste à vérifier sur un vrai téléphone.
+- Pas de dépôt git pour design/ (dossier non suivi) : pas de « diff »
+  de référence. Penser à faire un commit.
+
+
+---------------------------------------------------------------------
+4. LIMITES ET POINTS OUVERTS
+---------------------------------------------------------------------
+1. Sécurité : permissions et modération sont dans le navigateur
+   (maquette). À refaire côté serveur (point 5).
+2. Langues : la spécification v4 parle d'UNE langue africaine
+   « à choisir ». Ajouter trois langues va plus loin que la spec :
+   l'équipe doit valider ce choix et mettre la spec à jour. Il faut aussi
+   des locuteurs pour relire les trois dictionnaires.
+3. Les explications de cours gardent leur propre réglage
+   (Français / langue africaine) : le contenu pédagogique dans ces
+   langues n'existe pas encore.
+4. Profil élève : les chiffres du haut (XP, « maîtrise globale ») viennent
+   des exercices faits sur l'appareil ; « Mes résultats » vient des
+   rendus enregistrés par le prof. Les deux se rejoindront quand la
+   synchronisation existera.
+5. Espace administrateur : agrandi (staff.css), mais ni traduit ni doté
+   de la messagerie (hors périmètre de la demande).
+
+
+---------------------------------------------------------------------
+5. À REPRENDRE DANS LE BACKEND (prochaine étape)
+---------------------------------------------------------------------
+- Modèle Message (élève, prof, auteur, texte, date, lu, drapeau) et
+  modèle MessageRefuse (journal pour l'admin, sans transmettre le texte
+  au destinataire).
+- POST /api/messages :
+  1. contrôle d'accès : le prof enseigne dans la classe de l'élève ;
+  2. règles de moderation.js portées en Python, en filet de sécurité ;
+  3. classification par le modèle local Ollama (sortie JSON : catégorie,
+     confiance) ;
+  4. refus = HTTP 422 { categorie, message } ; si l'IA est indisponible,
+     règles seules + message marqué « à relire ».
+  GET /api/messages?eleve= avec le même contrôle d'accès.
+- GET /api/eleves/<id>/statistiques : ne renvoie que les élèves des
+  classes du prof connecté (403 sinon). Ce sont les mêmes indicateurs que
+  statsEleve() dans prof.js.
+- Langues : django.utils.translation + fichiers .po (fr, dyu, sw, wo),
+  à partir du dictionnaire de i18n.js ; champ langue_ui sur l'utilisateur
+  (le modèle de données prévoit déjà langue_ui).

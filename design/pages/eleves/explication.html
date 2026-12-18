@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E5 - Explication | SARAH</title>
+  <!-- PAGE AJOUTÉE (spec E5). Explication courte, bilingue, avec son origine et sa source. -->
+  <link rel="stylesheet" href="../assets/css/eleve.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="explication" data-ia-banner>
+  <main class="app-shell">
+    <header class="topbar">
+      <a href="parcours.html" class="icon-btn" aria-label="Retour">&lsaquo;</a>
+      <div class="brand-header"><span class="brand-title">SARAH</span></div>
+      <div class="lang-switch" data-lang-switch><button type="button" data-lang="fr">FR</button><button type="button" data-lang="af">LA</button></div>
+    </header>
+    <section class="card card-glow-orange">
+      <h1 id="expTitre" style="font-size:1.02rem;margin-bottom:8px"></h1>
+      <p class="explain-text" id="expTexte" style="white-space:pre-line"></p>
+      <div class="card" style="margin:12px 0 0;background:rgba(31,200,255,.08)">
+        <div class="muted" style="font-weight:700;margin-bottom:4px">Exemple</div>
+        <p class="explain-text" id="expExemple"></p>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap" id="expOrigine"></div>
+      <p id="expModeIA" class="muted" style="display:none;margin-top:6px">Mode sans IA : explication pré-enregistrée.</p>
+    </section>
+    <button type="button" class="btn btn-secondary" id="btnAudioExp" style="margin-bottom:10px">&#128266; Écouter</button>
+    <details class="card glossary">
+      <summary style="cursor:pointer;font-weight:700">Petit glossaire</summary>
+      <table id="expGlossaire" style="width:100%;margin-top:8px;font-size:.84rem"></table>
+    </details>
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" id="btnPasCompris">Je n'ai pas compris</button>
+      <button type="button" class="btn btn-primary" id="btnCompris">J'ai compris &rarr;</button>
+    </div>
+  </main>
+  <button type="button" class="icon-btn" data-a11y aria-label="Réglages d'accessibilité" style="position:fixed;right:14px;bottom:20px;z-index:60;font-weight:800;font-size:.85rem">Aa</button>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/eleve.js"></script>
+</body>
+</html>

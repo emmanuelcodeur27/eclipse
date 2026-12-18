@@ -1,0 +1,188 @@
+/* =====================================================================
+   SARAH - Espaces professeur et administrateur
+   Repris du bloc <style> de design/codeexple/sarah.html.
+   Les classes utilitaires (flex, grid, p-4...) viennent de Tailwind :
+   voir assets/js/tailwind-config.js.
+   ===================================================================== */
+:root { --grad: linear-gradient(90deg, #FF8A1F 0%, #7C5CFF 62%, #12D6F5 100%); }
+html, body { background: #030718; }
+body { color: #F8FAFC; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
+select option { background: #0a1238; color: #fff; }
+
+/* Fond commun (connexion + interfaces) */
+.bg-orbs { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 0%, #0a1650 0%, #050b2a 55%, #030718 100%); }
+.orb { position: absolute; border-radius: 9999px; }
+.orb-orange { width: 240px; height: 240px; top: -100px; left: -90px;
+  background: radial-gradient(circle at 60% 60%, #FF7A18, #C2410C 55%, transparent 72%); opacity: .85; }
+.orb-blue { width: 280px; height: 280px; top: -70px; right: -110px;
+  background: radial-gradient(circle at 40% 60%, #2F6BFF, #1B2FA8 55%, transparent 72%); opacity: .8; }
+.wave { position: absolute; left: -10%; right: -10%; bottom: -70px; height: 150px; border-radius: 50%;
+  border-top: 3px solid rgba(255,138,31,.7); box-shadow: 0 -10px 40px rgba(255,138,31,.35); }
+
+/* Cartes */
+.glass-glow { border: 1.5px solid transparent; border-radius: 1.5rem;
+  background: linear-gradient(160deg, #101c52, #0a1238) padding-box,
+              linear-gradient(135deg, #FF8A1F, #3B5BFF 55%, #12D6F5) border-box;
+  box-shadow: 0 0 30px -6px rgba(70,110,255,.45), 0 0 20px -8px rgba(255,138,31,.4); }
+.card { border: 1px solid rgba(110,140,255,.22); border-radius: 1.5rem;
+  background: linear-gradient(160deg, rgba(20,32,92,.78), rgba(8,14,46,.9));
+  box-shadow: 0 8px 30px -10px rgba(0,0,0,.6), 0 0 24px -12px rgba(80,120,255,.45); }
+.card-in { background: rgba(5,10,36,.7); border: 1px solid rgba(110,140,255,.18); border-radius: 1rem; }
+
+/* Champs & boutons */
+.field { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border-radius: 9999px;
+  background: rgba(40,55,130,.35); border: 1px solid rgba(130,150,255,.3); }
+.field input { flex: 1; min-width: 0; background: transparent; outline: none; color: #fff; font-size: .9rem; }
+.field input::placeholder { color: #9aa6d6; }
+.field:focus-within { border-color: #FF8A1F; box-shadow: 0 0 0 3px rgba(255,138,31,.15); }
+.btn-grad { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.25rem;
+  border-radius: 9999px; font-weight: 700; color: #fff; background: var(--grad);
+  box-shadow: 0 10px 28px -10px rgba(255,138,31,.7); transition: transform .15s, filter .15s; }
+.btn-grad:hover { filter: brightness(1.08); }
+.btn-grad:active { transform: scale(.98); }
+.btn-outline { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .8rem 1.25rem;
+  border-radius: 9999px; font-weight: 600; color: #fff; border: 1.5px solid transparent;
+  background: linear-gradient(#070f33, #070f33) padding-box,
+              linear-gradient(90deg, #FF8A1F, #3B5BFF 60%, #12D6F5) border-box;
+  transition: transform .15s, filter .15s; }
+.btn-outline:hover { filter: brightness(1.2); }
+.btn-outline:active { transform: scale(.98); }
+.sm { padding: .5rem .9rem !important; font-size: .75rem; }
+.grad-bg { background: var(--grad); }
+.grad-word { background: linear-gradient(90deg, #FF8A1F, #7C5CFF, #12D6F5); -webkit-background-clip: text;
+  background-clip: text; color: transparent; }
+.divider { display: flex; align-items: center; gap: .75rem; color: #b6c0ec; font-size: .8rem; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(150,170,255,.25); }
+
+.role-btn { background: rgba(40,55,130,.35); border: 1px solid rgba(130,150,255,.3); transition: .15s; }
+.role-btn.active { border-color: #FF8A1F; background: rgba(255,138,31,.12); box-shadow: 0 0 18px -6px rgba(255,138,31,.6); }
+
+.pill { padding: .5rem .9rem; border-radius: 9999px; font-size: .75rem; font-weight: 600; flex-shrink: 0;
+  color: #cbd5f5; background: rgba(8,18,74,.8); border: 1px solid rgba(130,150,255,.28); transition: .15s; }
+.pill.active { background: var(--grad); color: #fff; border-color: transparent; font-weight: 700; }
+
+.switch { width: 3rem; height: 1.75rem; border-radius: 9999px; background: #2a3566; padding: .25rem;
+  display: flex; align-items: center; transition: background .2s; flex-shrink: 0; }
+.switch span { width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: #fff; transition: transform .2s; }
+.switch[aria-checked="true"] { background: var(--grad); }
+.switch[aria-checked="true"] span { transform: translateX(1.25rem); }
+
+.nav-btn { color: #94a3d8; transition: .15s; }
+.nav-btn.active { color: #FFA040; background: rgba(255,138,31,.1); }
+
+.view-panel { animation: fadeSlideUp .24s ease-out; }
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.progress-bar-fill { transition: width .5s cubic-bezier(.22,1,.36,1); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.subject-card { cursor: pointer; border: 1.5px solid rgba(130,150,255,.25); background: rgba(5,10,36,.6); transition: .15s; }
+.subject-card.active { border-color: #FF8A1F; background: rgba(255,138,31,.1); }
+
+/* =====================================================================
+   AJOUTS POUR LES PAGES MANQUANTES (T2 à T10, A1 à A3, R1, R2)
+   ===================================================================== */
+
+.muted { color: #b6c0ec; }
+.sec-title { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #cbd5f5; }
+
+/* Menu « Plus » (toutes les pages du professeur ou de l'admin) */
+.menu-sheet a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: .8rem 1rem;
+  border-radius: 1rem; background: rgba(5,10,36,.7); border: 1px solid rgba(110,140,255,.18); color: #fff; text-decoration: none; font-size: .85rem; font-weight: 600; }
+.menu-sheet a:hover { border-color: rgba(255,138,31,.5); }
+
+/* Carte de chaleur élèves x compétences (T2) : en-têtes fixes pour 80 lignes */
+.heatmap-wrap { overflow: auto; max-height: 70vh; border-radius: 1rem; border: 1px solid rgba(110,140,255,.2); }
+.heatmap { border-collapse: separate; border-spacing: 0; font-size: .75rem; min-width: 100%; }
+.heatmap th, .heatmap td { padding: .45rem .55rem; border-bottom: 1px solid rgba(110,140,255,.12); white-space: nowrap; text-align: center; }
+.heatmap thead th { position: sticky; top: 0; z-index: 2; background: #0b1850; font-weight: 700; cursor: pointer; }
+.heatmap tbody th { position: sticky; left: 0; z-index: 1; background: #08124a; text-align: left; font-weight: 600; cursor: pointer; }
+.heatmap thead th:first-child { left: 0; z-index: 3; }
+.hm-cell { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 1.6rem; border-radius: .4rem; font-weight: 800; }
+.hm-revoir   { background: rgba(234,88,12,.35); color: #fed7aa; }
+.hm-encours  { background: rgba(245,158,11,.28); color: #fef3c7; }
+.hm-maitrise { background: rgba(16,185,129,.3); color: #d1fae5; }
+
+/* Liste + détail (T4, T8) */
+.list-item { cursor: pointer; }
+.list-item.active { border-color: #FF8A1F !important; background: rgba(255,138,31,.08); }
+
+/* Graphe de compétences (T10, A3) */
+.graph-svg { width: 100%; height: auto; }
+.graph-node { cursor: pointer; }
+.graph-node rect { stroke-width: 2; }
+.graph-node.selected rect { stroke: #fff; stroke-width: 3; }
+
+/* Blocs dépliables (R1) */
+details.block { border-radius: 1.25rem; }
+details.block > summary { cursor: pointer; list-style: none; padding: 1rem 1.25rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+details.block > summary::-webkit-details-marker { display: none; }
+details.block[open] > summary { border-bottom: 1px solid rgba(110,140,255,.18); }
+.data-table { width: 100%; border-collapse: collapse; font-size: .78rem; }
+.data-table th, .data-table td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid rgba(110,140,255,.15); vertical-align: top; }
+.data-table th { color: #cbd5f5; font-weight: 700; }
+input[type="range"] { accent-color: #FF8A1F; width: 100%; }
+
+/* Glisser-déposer (T6) */
+.drop-zone { min-height: 3rem; }
+.drop-zone.over { outline: 2px dashed #FF8A1F; outline-offset: 2px; }
+.chip { display: inline-flex; align-items: center; padding: .3rem .6rem; border-radius: 999px; font-size: .72rem; font-weight: 600;
+  background: rgba(40,55,130,.45); border: 1px solid rgba(130,150,255,.3); cursor: grab; margin: .15rem; }
+
+/* =====================================================================
+   AXE 3 (déc. 2026) : AGRANDISSEMENT ET CONFORT DE LECTURE
+   Espaces professeur et administrateur. Placé en fin de fichier pour
+   l'emporter sur les classes Tailwind (même spécificité, chargé après).
+   ===================================================================== */
+/* 1. Taille de base 17 px au lieu de 16 : tout ce qui est en rem (textes,
+      marges, cartes, icônes Tailwind) grandit d'environ 6 %. */
+html { font-size: 106.25%; }
+body { line-height: 1.5; }
+
+/* 2. Petits textes : plus rien sous ~13 px. Les tailles en px de la
+      maquette d'origine passent en rem pour suivre le zoom du navigateur. */
+.text-xs { font-size: .8125rem; line-height: 1.25rem; }
+.text-\[9px\] { font-size: .6875rem; }
+.text-\[10px\] { font-size: .75rem; }
+.text-\[11px\] { font-size: .78rem; line-height: 1.15rem; }
+.text-sm { font-size: .9rem; line-height: 1.35rem; }
+@media (min-width: 640px) { .sm\:text-xs { font-size: .8125rem; } .sm\:text-sm { font-size: .925rem; } }
+
+/* 3. Mise en page plus large sur grand écran (cartes moins tassées). */
+@media (min-width: 1280px) {
+  #appRoot.lg\:max-w-5xl, .lg\:max-w-5xl { max-width: 74rem; }
+  nav .lg\:max-w-5xl { max-width: 74rem; }
+}
+
+/* 4. Boutons et zones cliquables : 44 px minimum (recommandation tactile). */
+.btn-grad, .btn-outline { min-height: 46px; font-size: .925rem; }
+.sm { padding: .55rem 1rem !important; font-size: .8125rem; min-height: 40px; }
+.pill { padding: .55rem 1rem; font-size: .8125rem; min-height: 40px; }
+.switch { width: 3.25rem; height: 1.9rem; }
+.hdr-btn { width: 2.6rem; height: 2.6rem; border-radius: .8rem; display: inline-flex; align-items: center; justify-content: center;
+  background: #101F5C; border: 1px solid rgba(165, 180, 252, .25); color: #fff; transition: background .15s; }
+.hdr-btn:hover { background: #1F3484; }
+.nav-lab { font-size: .78rem; }
+.nav-btn { min-height: 3.6rem; }
+
+/* 5. Hiérarchie visuelle : titres de section plus marqués. */
+.sec-title { font-size: .85rem; letter-spacing: .07em; }
+#headerTitle { font-size: 1.15rem; }
+@media (min-width: 640px) { #headerTitle { font-size: 1.3rem; } }
+#headerSubtitle { font-size: .85rem; }
+
+/* 6. Tableaux lisibles : texte plus grand, lignes plus hautes, rayures. */
+.data-table { font-size: .9rem; }
+.data-table th, .data-table td { padding: .75rem .8rem; }
+.data-table thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #b6c0ec; }
+.data-table tbody tr:nth-child(even) { background: rgba(110, 140, 255, .05); }
+.data-table tbody tr:hover { background: rgba(255, 138, 31, .07); }
+.heatmap { font-size: .85rem; }
+.heatmap th, .heatmap td { padding: .6rem .7rem; }
+.hm-cell { width: 2.6rem; height: 2rem; }
+.menu-sheet a { padding: .95rem 1.1rem; font-size: .95rem; }
+.chip { font-size: .8rem; padding: .4rem .75rem; }
+/* « Envoyer un sujet » dans l'en-tête : seulement à partir de la tablette
+   (.btn-grad { display:flex } l'emportait sur la classe Tailwind « hidden »). */
+.hdr-send { display: none; }
+@media (min-width: 768px) { .hdr-send { display: flex; } }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscription Professeur | SARAH</title>
+  <!-- Repris de sarah.html : écran « teacher-signup ».
+       Écart avec la spec PC3 : la spec prévoit des comptes créés par l'administrateur.
+       Voir design/pages-manquants.md. -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+  <link rel="stylesheet" href="../assets/css/staff.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><div class="orb orb-orange"></div><div class="orb orb-blue"></div><div class="wave"></div></div>
+  <div class="relative z-10 max-w-md mx-auto min-h-screen px-5 py-8 flex flex-col justify-center">
+    <section class="view-panel text-center space-y-4">
+      <a href="connexion.html" class="self-start inline-flex items-center gap-1 text-sm text-slate-300 hover:text-white"><span data-icon="back" data-cls="w-4 h-4"></span>Retour</a>
+      <h1 class="text-2xl font-extrabold">Créer un <span class="text-amberbrand-500">compte</span> !</h1>
+      <p class="text-sm text-slate-200">Espace Professeur</p>
+      <form data-auth="teacher-signup" novalidate class="glass-glow p-4 space-y-3 text-left">
+        <label class="field"><span data-icon="user" data-cls="w-5 h-5 text-slate-300"></span>
+          <input name="name" type="text" placeholder="Nom complet" autocomplete="name" /></label>
+        <label class="field"><span data-icon="send" data-cls="w-5 h-5 text-slate-300"></span>
+          <input name="email" type="email" placeholder="Email" autocomplete="email" /></label>
+        <label class="field"><span data-icon="lock" data-cls="w-5 h-5 text-slate-300"></span>
+          <input name="password" type="password" placeholder="Mot de passe" autocomplete="new-password" />
+          <button type="button" data-eye class="text-slate-300" aria-label="Afficher le mot de passe"></button></label>
+        <label class="field"><span data-icon="lock" data-cls="w-5 h-5 text-slate-300"></span>
+          <input name="confirm" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password" />
+          <button type="button" data-eye class="text-slate-300" aria-label="Afficher le mot de passe"></button></label>
+        <p data-err class="hidden text-xs text-rose-300 text-center"></p>
+        <button type="submit" class="btn-grad w-full"><span data-icon="userplus" data-cls="w-5 h-5"></span>S'inscrire</button>
+        <div class="divider">ou</div>
+        <a href="connexion.html" class="btn-outline w-full"><span data-icon="login" data-cls="w-5 h-5"></span>Se connecter</a>
+      </form>
+    </section>
+  </div>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" data-public="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC2 - Connexion Élève | SARAH</title>
+  <!-- Repris de sarah.html : écran « student-login » -->
+  <link rel="stylesheet" href="../assets/css/eleve.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body>
+  <main class="auth-shell">
+    <a href="../index.html" class="auth-back">‹ <span data-i18n="commun.retour">Retour</span></a>
+    <div>
+      <div class="logo-big">SARAH</div>
+      <div class="logo-line"></div>
+    </div>
+    <h1 style="font-size:1.5rem"><span data-i18n="index.bienvenue">Bienvenue sur</span> <span style="color:var(--orange)">Sarah</span> !</h1>
+    <p class="muted" style="font-size:.9rem" data-i18n="auth.espaceEleve">Espace Élève</p>
+    <p id="sessionOuverte" class="card muted" style="display:none;text-align:left"></p>
+
+    <form data-auth="student-login" novalidate class="auth-card">
+      <label class="field"><span data-icon="id"></span>
+        <input name="matricule" type="text" placeholder="Matricule" data-i18n-attr="placeholder:profil.matricule" autocomplete="username" /></label>
+      <label class="field"><span data-icon="lock"></span>
+        <input name="password" type="password" placeholder="Mot de passe" data-i18n-attr="placeholder:auth.motdepasse" autocomplete="current-password" />
+        <button type="button" data-eye aria-label="Afficher le mot de passe"></button></label>
+      <p data-err class="auth-err"></p>
+      <button type="submit" class="btn-grad"><span data-icon="login"></span><span data-i18n="auth.connexion">Se connecter</span></button>
+      <div class="divider" data-i18n="auth.ou">ou</div>
+      <a href="inscription.html" class="btn-outline"><span data-icon="userplus"></span><span data-i18n="auth.inscrire">S'inscrire</span></a>
+      <a href="../commun/activation.html" class="muted" style="text-align:center" data-i18n="auth.code">J'ai un code d'activation (première fois)</a>
+    </form>
+  </main>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "sarah-design",
+  "private": true,
+  "description": "Génère le CSS Tailwind statique des pages professeur et administrateur (fonctionne hors ligne, sans CDN).",
+  "scripts": {
+    "css": "tailwindcss -c tailwind.config.js -i tailwind.input.css -o pages/assets/css/tailwind.css --minify",
+    "css:watch": "tailwindcss -c tailwind.config.js -i tailwind.input.css -o pages/assets/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

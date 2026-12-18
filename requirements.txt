@@ -1,0 +1,78 @@
+# =====================================================================
+# NAWEIL HACKATHON : dépendances du projet
+# Installation du backend :  pip install -r requirements.txt
+# Sources : README.md, docs/Modele_donnees_et_sequences_NAWEIL_v3,
+#           docs/Presentation_equipe_design_NAWEIL, cahier des charges
+# =====================================================================
+#
+# ---------------------------------------------------------------------
+# FRONTEND : rien à installer avec pip
+# ---------------------------------------------------------------------
+# - HTML et CSS (pages servies par les templates Django)
+# - Un peu de JavaScript natif, sans framework, pour la PWA :
+#     * service worker (application en cache, ouverture hors ligne)
+#     * manifest.json (application installable)
+#     * IndexedDB (réponses, file de synchronisation, maîtrise locale)
+#
+# ---------------------------------------------------------------------
+# OUTILS A INSTALLER SUR LA MACHINE (hors pip)
+# ---------------------------------------------------------------------
+# - Python 3.12 (ou plus récent)
+# - PostgreSQL 17 (aussi en développement : pas de SQLite ;
+#   plan B de la démo : Django + PostgreSQL installés sur un PC,
+#   sans Internet ; pas de Docker dans l'équipe)
+# - Ollama + un petit modèle ouvert (moteur d'IA local, nom à choisir
+#   après le test)
+# - Git
+#
+# ---------------------------------------------------------------------
+# BACKEND : paquets Python
+# ---------------------------------------------------------------------
+
+# --- Framework web : comptes, rôles, migrations, templates ---
+Django>=5.2,<6.0
+
+# --- API pour la PWA (POST /api/sync, /api/contestation, 409...) ---
+djangorestframework>=3.15
+
+# --- Base de données PostgreSQL (driver) ---
+psycopg[binary]>=3.2
+
+# --- Configuration : clés d'API et mots de passe dans des variables
+#     d'environnement, jamais dans le code ---
+django-environ>=0.11
+
+# --- Sécurité des mots de passe (hash Argon2 recommandé par Django) ---
+argon2-cffi>=23.1
+
+# --- IA : appels HTTP vers le service externe et vers Ollama
+#     (interface FournisseurIA, délais d'attente, test de santé) ---
+httpx>=0.27
+ollama>=0.4
+
+# --- Tâches planifiées toutes les heures : délai de validation
+#     dépassé (24 h), test de santé de l'IA ---
+django-apscheduler>=0.7
+
+# --- Validation des packs JSON (commande importer_packs) ---
+jsonschema>=4.23
+
+# --- Moteur : graphe des compétences et prérequis (recherche de
+#     lacune, détection de cycles) ---
+networkx>=3.3
+
+# --- Simulation (1 000 / 100 000 / 1 000 000), coûts et analyse
+#     d'équité (pages R1 et R2) ---
+numpy>=2.0
+pandas>=2.2
+scipy>=1.14
+
+# --- Service des fichiers statiques (CSS, JS, service worker) ---
+whitenoise>=6.7
+
+# --- Serveur de production (Linux) ---
+gunicorn>=23.0 ; sys_platform != "win32"
+
+# --- Tests ---
+pytest>=8.3
+pytest-django>=4.9

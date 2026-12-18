@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sujets reçus | SARAH</title>
+  <!-- Repris de sarah.html : « ESPACE ÉLÈVE (provisoire) » (#studentRoot),
+       qui affiche les sujets envoyés par le professeur. -->
+  <link rel="stylesheet" href="../assets/css/eleve.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="sujets">
+  <main class="app-shell">
+    <header class="topbar">
+      <a href="acceuil.html" class="icon-btn" aria-label="Retour">&lsaquo;</a>
+      <div class="brand-header">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4" fill="#ffc14d"/>
+            <path d="M4 18c2-4 5-6 8-6s6 2 8 6" stroke="#1fc8ff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12 3v5M3 12h5M16 12h5" stroke="#ff8a1f" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-title">SARAH</span>
+      </div>
+      <span class="status-pill" data-net-status>En ligne</span>
+    </header>
+
+    <section class="card card-glow-orange">
+      <h2 style="font-size:1.05rem">Bonjour, <span data-student="name">Élève</span></h2>
+      <p class="muted">Matricule : <strong id="stuMatricule" style="color:#fff"></strong></p>
+      <p class="muted" id="stuLink"></p>
+    </section>
+
+    <h2 class="card-title">Sujets envoyés par ton professeur</h2>
+    <div id="stuAssignments"></div>
+  </main>
+
+  <button type="button" class="icon-btn" data-a11y aria-label="Réglages d'accessibilité" style="position:fixed;right:14px;bottom:84px;z-index:60;font-weight:800;font-size:.85rem">Aa</button>
+  <nav class="bottom-nav">
+    <a href="acceuil.html" class="nav-link"><span>&#127968;</span><span>Accueil</span></a>
+    <a href="exercices.html" class="nav-link"><span>&#9999;&#65039;</span><span>Exercices</span></a>
+    <a href="sujets.html" class="nav-link active"><span>&#128229;</span><span>Sujets</span></a>
+    <a href="diagnostic.html" class="nav-link"><span>&#128200;</span><span>Diagnostic</span></a>
+    <a href="profil.html" class="nav-link"><span>&#128100;</span><span>Profil</span></a>
+  </nav>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/eleve.js"></script>
+</body>
+</html>

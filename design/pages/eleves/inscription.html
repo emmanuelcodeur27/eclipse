@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" data-public="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscription Élève | SARAH</title>
+  <!-- Repris de sarah.html : écran « student-signup » -->
+  <link rel="stylesheet" href="../assets/css/eleve.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body>
+  <main class="auth-shell">
+    <a href="connexion.html" class="auth-back">‹ Retour</a>
+    <div>
+      <div class="logo-big">SARAH</div>
+      <div class="logo-line"></div>
+    </div>
+    <h1 style="font-size:1.5rem">Créer un <span style="color:var(--orange)">compte</span> !</h1>
+    <p class="muted" style="font-size:.9rem">Espace Élève</p>
+
+    <form data-auth="student-signup" novalidate class="auth-card">
+      <label class="field"><span data-icon="user"></span>
+        <input name="name" type="text" placeholder="Nom complet" autocomplete="name" /></label>
+      <label class="field"><span data-icon="id"></span>
+        <input name="matricule" type="text" placeholder="Matricule" autocomplete="username" /></label>
+      <label class="field"><span data-icon="lock"></span>
+        <input name="password" type="password" placeholder="Mot de passe" autocomplete="new-password" />
+        <button type="button" data-eye aria-label="Afficher le mot de passe"></button></label>
+      <label class="field"><span data-icon="lock"></span>
+        <input name="confirm" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password" />
+        <button type="button" data-eye aria-label="Afficher le mot de passe"></button></label>
+      <p data-err class="auth-err"></p>
+      <button type="submit" class="btn-grad"><span data-icon="userplus"></span>S'inscrire</button>
+      <div class="divider">ou</div>
+      <a href="connexion.html" class="btn-outline"><span data-icon="login"></span>Se connecter</a>
+    </form>
+  </main>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth.js"></script>
+</body>
+</html>

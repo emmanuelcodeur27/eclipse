@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC3 - Activer mon compte | SARAH</title>
+  <!-- PAGE AJOUTÉE (spec PC3). Le code est donné par le professeur (élève ajouté
+       en T3) ou par l'administrateur (A2). Sert aux élèves ET aux professeurs. -->
+  <link rel="stylesheet" href="../assets/css/eleve.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body>
+  <main class="auth-shell">
+    <a href="../index.html" class="auth-back">‹ Retour</a>
+    <div>
+      <div class="logo-big">SARAH</div>
+      <div class="logo-line"></div>
+    </div>
+    <h1 style="font-size:1.4rem">Activer mon <span style="color:var(--orange)">compte</span></h1>
+    <p class="muted" style="font-size:.88rem">Entre le code donné par ton professeur, puis choisis ton mot de passe.</p>
+
+    <form data-auth="activation" novalidate class="auth-card">
+      <label class="field"><span data-icon="id"></span>
+        <input name="code" type="text" placeholder="Code d'activation (ex : K7P2QX)" autocomplete="one-time-code" style="text-transform:uppercase" /></label>
+      <label class="field"><span data-icon="lock"></span>
+        <input name="password" type="password" placeholder="Nouveau mot de passe" autocomplete="new-password" />
+        <button type="button" data-eye aria-label="Afficher le mot de passe"></button></label>
+      <label class="field"><span data-icon="lock"></span>
+        <input name="confirm" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password" />
+        <button type="button" data-eye aria-label="Afficher le mot de passe"></button></label>
+      <div style="text-align:left">
+        <div class="muted" style="margin-bottom:6px">Langue préférée pour les explications</div>
+        <label class="radio-row"><input type="radio" name="langue" value="fr" checked> Français</label>
+        <label class="radio-row" style="margin-top:6px"><input type="radio" name="langue" value="af"> Langue africaine (à choisir)</label>
+      </div>
+      <p data-err class="auth-err"></p>
+      <button type="submit" class="btn-grad"><span data-icon="check"></span>Activer</button>
+    </form>
+  </main>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E2 - Mon Diagnostic | SARAH</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a href="e1-accueil-eleve.html" class="icon-btn" aria-label="Retour">&lsaquo;</a>
+      <div class="brand-header">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4" fill="#ffc14d"/>
+            <path d="M4 18c2-4 5-6 8-6s6 2 8 6" stroke="#1fc8ff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12 3v5M3 12h5M16 12h5" stroke="#ff8a1f" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-title">SARAH</span>
+      </div>
+      <span class="badge badge-simule">Simulé</span>
+    </header>
+
+    <section class="card">
+      <div class="profile-header">
+        <div class="avatar" data-student="initials">EL</div>
+        <div>
+          <h2 style="font-size: 1rem;" data-student="name">Élève</h2>
+          <span class="level-tag" data-student="level-badge">Niveau 1 • Débutant</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-alert">
+      <h2 class="card-title" style="margin-bottom: 4px;">&#9888;&#65039; Point à renforcer</h2>
+      <p style="font-size: 0.85rem; line-height: 1.35;">
+        Progression initiale : <strong data-student="mastery">0%</strong> • Évolue selon ton niveau
+      </p>
+      <p class="muted" style="margin-top: 6px;">
+        Incertitude : 0% • Tu peux en parler à ton professeur.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Progression &amp; Évolution S1 &rarr; S4</h2>
+      <div class="progress-split-lg">
+        <div class="ring ring-lg" data-ring>
+          <div class="ring-inner">
+            <span class="ring-value" data-student="mastery">0%</span>
+            <span class="ring-sub">Maîtrise</span>
+          </div>
+        </div>
+        <div>
+          <svg viewBox="0 0 180 72" width="100%" height="72" aria-label="Courbe d'évolution">
+            <polyline fill="none" stroke="#ff8a1f" stroke-width="3" points="10,60 60,52 115,38 170,18" />
+            <circle cx="10" cy="60" r="4" fill="#ff5a1f" />
+            <circle cx="60" cy="52" r="4" fill="#ff8a1f" />
+            <circle cx="115" cy="38" r="4" fill="#ffc14d" />
+            <circle cx="170" cy="18" r="5" fill="#1fc8ff" />
+          </svg>
+          <p class="muted" data-student="evolution-label">Départ : 0% • Actuel : 0% (+0%)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Compétences détail</h2>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.84rem;">
+        <span id="comp_fractions">Fractions (Base) : 0%</span>
+        <span class="badge badge-danger" id="compBadge_fractions">0%</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.84rem;">
+        <span id="comp_equations">Équations 1er d. : 0%</span>
+        <span class="badge badge-info" id="compBadge_equations">0%</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem;">
+        <span id="comp_inegalites">Inégalités : 0%</span>
+        <span class="badge badge-simule" id="compBadge_inegalites">0%</span>
+      </div>
+    </section>
+
+    <a href="e3-mes-exercices.html" class="btn btn-primary" style="margin-bottom: 10px;">Faire mes exercices conseillés &rarr;</a>
+    <button type="button" class="btn btn-secondary" id="btnContest">Contester ce diagnostic</button>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="e1-accueil-eleve.html" class="nav-link"><span>&#127968;</span><span>Accueil</span></a>
+    <a href="e3-mes-exercices.html" class="nav-link"><span>&#9999;&#65039;</span><span>Exercices</span></a>
+    <a href="e2-mon-diagnostic.html" class="nav-link active"><span>&#128200;</span><span>Diagnostic</span></a>
+    <a href="e4-mon-profil-eleve.html" class="nav-link"><span>&#128100;</span><span>Profil</span></a>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>

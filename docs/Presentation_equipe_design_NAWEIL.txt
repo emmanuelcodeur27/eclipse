@@ -1,0 +1,491 @@
+NAWEIL HACKATHON
+PRESENTATION A L'EQUIPE DESIGN : CE QU'ON CONSTRUIT, COMMENT ET POURQUOI
+Version 1 du 16 décembre 2026
+
+Ce document sert de guide pour la réunion. Il explique en mots simples
+les fonctionnalités, les interfaces, les diagrammes de classes et de
+séquence, et les choix techniques (base de données, IA, architecture
+back et front). Les détails complets sont dans deux autres fichiers :
+- Specification_pages_scenarios_NAWEIL_v4.txt (pages et fonctionnalités)
+- Modele_donnees_et_sequences_NAWEIL_v3.txt (base de données et séquences)
+En cas de doute, ces deux fichiers font foi.
+
+PLAN DE LA REUNION (environ 45 minutes)
+1. Ce qu'on construit et pourquoi (5 min)
+2. Les acteurs et leurs fonctionnalités (5 min)
+3. Le parcours complet, étape par étape (5 min)
+4. Les interfaces à dessiner (7 min)
+5. Les diagrammes de classes expliqués simplement (7 min)
+6. Les diagrammes de séquence expliqués simplement (7 min)
+7. Les choix techniques et pourquoi (7 min)
+8. Ce qu'on demande à l'équipe design (3 min)
+9. Questions probables, décisions ouvertes (reste du temps)
+
+
+=====================================================================
+1. CE QU'ON CONSTRUIT ET POURQUOI
+=====================================================================
+
+LE PROBLEME
+Dans une classe de 80 élèves, l'enseignant ne peut pas savoir, pour
+chaque élève, quelle notion précise n'est pas comprise. Un élève qui
+échoue en mathématiques a souvent un trou plus loin en arrière (par
+exemple les fractions) et pas dans la leçon du jour. De plus, beaucoup
+d'écoles ont peu d'ordinateurs, une connexion qui coupe, et des élèves
+qui comprennent mieux leur langue africaine que le français.
+
+CE QU'ON CONSTRUIT
+Une application web installable (qui marche aussi sans Internet) qui :
+1. Fait un petit test de départ à l'élève.
+2. Trouve la lacune précise, en remontant dans un graphe de
+   compétences (« tu ne maîtrises pas A, parce que tu ne maîtrises pas
+   le prérequis B »).
+3. Propose des exercices adaptés, avec des explications en français et
+   dans une langue africaine.
+4. Laisse l'enseignant décider : il valide, modifie ou refuse chaque
+   recommandation.
+5. Continue à fonctionner si Internet coupe, si le fournisseur d'IA
+   tombe, ou si plusieurs personnes modifient les mêmes données.
+
+CE QUE CE N'EST PAS
+Ce n'est pas un chatbot branché sur une IA. Le cahier des charges dit
+explicitement que cela ne suffit pas. Le cœur du système est un calcul
+de maîtrise et un graphe de compétences. L'IA est secondaire (elle
+reformule, elle aide à traduire) et on peut la remplacer ou la couper.
+
+CADRE
+- Niveau : seconde. Séries : A, C et D (pas de série B).
+- Toutes les matières, avec un pack de contenu indépendant par matière
+  et par série. Pas de contenu partagé entre séries.
+- Toutes les données de la démo sont simulées. Aucune donnée réelle de
+  mineur (exigence du cahier).
+
+
+=====================================================================
+2. LES ACTEURS ET LEURS FONCTIONNALITES
+=====================================================================
+
+ELEVE
+- Se connecte avec un code donné par l'enseignant.
+- Choisit une matière de sa série.
+- Fait un test de départ, voit son diagnostic en mots simples.
+- Suit un parcours : explications courtes, exercices, retour immédiat.
+- Peut dire « Je n'ai pas compris » ou contester son diagnostic.
+- Règle l'accessibilité : taille du texte, langue, niveau de lecture.
+- Fonctionne hors ligne : ses réponses sont gardées sur l'appareil.
+
+ENSEIGNANT (il est aussi le garant du contenu)
+- Voit sa classe sous forme de tableau (qui maîtrise quoi).
+- Voit la fiche d'un élève et son diagnostic expliqué.
+- Valide, modifie ou refuse les recommandations (page centrale T4).
+- Voit les élèves à suivre en priorité.
+- Forme des groupes et propose des activités différenciées.
+- Vérifie les contenus (y compris ceux générés par l'IA) et la banque
+  d'exercices validés.
+- Répond aux contestations des élèves.
+
+ADMINISTRATEUR TECHNIQUE
+- Gère les comptes, les packs de contenu, l'état de l'IA, les
+  sauvegardes, les paramètres (délai de validation, etc.).
+- Voit les résultats de la simulation et l'analyse d'équité (pages R1 et
+  R2) et applique les mesures correctives.
+Il ne décide jamais du contenu pédagogique : c'est le rôle de
+l'enseignant.
+
+LES PRINCIPALES FONCTIONNALITES (en une ligne chacune)
+- Test de départ et diagnostic de lacune.
+- Parcours personnalisé et exercices adaptés.
+- Explications bilingues (français et langue africaine).
+- Validation par l'enseignant de chaque recommandation, avec un délai :
+  sans décision à temps, le parcours standard s'applique.
+- Contestation d'un diagnostic par l'élève.
+- Groupes et activités différenciées pour une classe nombreuse.
+- Mode hors ligne et synchronisation.
+- Mode sans IA et basculement automatique si l'IA tombe.
+- Analyse d'équité entre profils d'élèves.
+- Simulation de coûts et de montée en charge (1 000, 100 000 et
+  1 000 000 d'utilisateurs).
+
+
+=====================================================================
+3. LE PARCOURS COMPLET, ETAPE PAR ETAPE
+=====================================================================
+
+Exemple avec un élève fictif (données simulées) en seconde C, maths.
+
+1. L'enseignante donne un code à l'élève. Il active son compte (PC3).
+2. Il choisit « Mathématiques » (E1) et fait le test de départ (E2).
+3. Il voit son résultat (E3) : « Il manque une base : les fractions de
+   même dénominateur. » Il peut contester ou continuer.
+4. Le système propose des exercices à l'élève. La recommandation est
+   envoyée à l'enseignante « en attente » (T4).
+5. L'enseignante voit le diagnostic, les raisons et la proposition, puis
+   valide, modifie ou refuse.
+6. L'élève reçoit des explications (E5) puis des exercices (E6). Chaque
+   réponse met à jour sa maîtrise, même sans réseau.
+7. Au retour du réseau, tout est synchronisé automatiquement.
+8. En fin de séance (E7), l'élève voit ses progrès.
+9. L'enseignante voit sa classe évoluer sur le tableau (T2), repère les
+   élèves à suivre (T5) et forme des groupes (T6).
+10. L'administrateur regarde les résultats simulés et l'équité (R1, R2).
+
+LES TROIS SITUATIONS DIFFICILES QU'ON MONTRE AU JURY
+- L'IA tombe : tout continue avec les contenus validés.
+- Un élève conteste : l'enseignant décide, rien ne change tout seul.
+- Coupure pendant la synchronisation et deux modifications en même
+  temps : rien n'est perdu, les conflits sont montrés et résolus.
+
+
+=====================================================================
+4. LES INTERFACES A DESSINER
+=====================================================================
+
+PAGES COMMUNES
+- PC1 Accueil, PC2 Connexion, PC3 Activation du compte.
+
+ESPACE ELEVE
+- E1 Choix de la matière (seulement les matières de sa série).
+- E2 Test de départ. E3 Résultat du diagnostic.
+- E4 Mon parcours. E5 Explication. E6 Exercice.
+- E7 Fin de séance. E8 Réglages d'accessibilité.
+
+ESPACE ENSEIGNANT
+- T1 Mes classes et matières (une carte par classe, avec sa série).
+- T2 Tableau de bord de la classe (matrice élèves x compétences).
+- T3 Fiche élève. T4 Recommandations (page centrale).
+- T5 Élèves à suivre. T6 Groupes et activités différenciées.
+- T7 Modifier une activité. T8 Contenus à vérifier.
+- T9 Banque validée. T10 Graphe des compétences (fenêtre).
+
+ESPACE ADMINISTRATEUR
+- A1 Administration technique. A2 Comptes. A3 Packs de matière.
+- R1 Résultats (simulation et coûts). R2 Analyse d'équité.
+
+PRIORITES DE LIVRAISON
+- P1 (en premier) : PC1, PC2, E1, E2, E3, E6, T1, T2, T4 et les
+  bandeaux d'état.
+- P2 : PC3, E5, T3, T5, T6, T8, T10, A1, A3, R1, R2.
+- P3 : E4, E7, E8, T7, T9, A2.
+
+PAGES MODIFIEES DANS LA VERSION 4 (série et packs)
+E1, E4, T1, T2, T10, A3, R2. Aucune page n'est ajoutée.
+
+ETATS A PREVOIR SUR LES ECRANS (très important pour la démo)
+- Hors ligne / en ligne / synchronisation en cours.
+- Mode sans IA (bandeau).
+- Pack « En préparation » (matière non prête, non ouvrable).
+- « Délai dépassé » sur une recommandation.
+- Conflit de synchronisation : écran qui montre les deux versions.
+- Contenu « Généré par IA, en attente de relecture ».
+- Contestation « en attente de l'enseignant » ou « en retard ».
+
+ETIQUETTES DE DONNEES
+- « Simulé » (orange) pour tout ce qui vient de la simulation.
+- « Mesuré en démo » (vert) pour les mesures techniques de la démo.
+- Jamais l'étiquette « Réel ».
+
+CONTRAINTES DE DESIGN
+- Mobile d'abord : beaucoup d'élèves ont un petit écran.
+- Pages légères, sans animation lourde, lisibles en plein soleil.
+- Textes courts, vocabulaire simple, icônes claires.
+- Langue modifiable (français et langue africaine) sur tous les écrans.
+- Boutons assez grands pour un doigt, contraste élevé.
+
+
+=====================================================================
+5. LES DIAGRAMMES DE CLASSES EXPLIQUES SIMPLEMENT
+=====================================================================
+
+A QUOI SERT UN DIAGRAMME DE CLASSES
+C'est la liste de tout ce que l'application doit mémoriser : chaque
+« classe » est un tableau de la base de données (une table), avec ses
+colonnes (champs) et ses liens avec les autres tableaux. Pour le
+design, cela répond à la question : « quelle information puis-je
+afficher sur cet écran ? ». Si une information n'est dans aucune table,
+l'écran ne peut pas l'afficher, il faut alors le dire à l'équipe back.
+
+Il y a 26 tables, regroupées en trois diagrammes.
+
+DIAGRAMME 1 : QUI EST QUI, ET QUEL CONTENU
+- Utilisateur : élève, enseignant ou administrateur, avec sa langue et
+  son niveau de lecture.
+- Classe : une classe a une série (A, C ou D).
+- Inscription : quel élève est dans quelle classe, depuis quand.
+- Affectation : quel enseignant enseigne quelle matière dans quelle
+  classe.
+- Pack : une matière d'une série (par exemple « Maths série C »), avec
+  son niveau de complétude (complet, réduit, squelette).
+- Competence et Prerequis : les compétences d'un pack et leurs
+  dépendances (le graphe).
+- Exercice et ContenuTexte : les exercices et les explications, avec
+  leur statut (brouillon, validé), la personne qui les a validés et la
+  version.
+Pour le design : c'est ce qui alimente E1 (tuiles de matières), T1
+(cartes de classes), T10 (graphe), T9 (banque) et A3 (packs).
+
+DIAGRAMME 2 : LE SUIVI DE L'ELEVE ET LES DECISIONS
+- Seance : une séance de travail (test de départ ou travail).
+- Reponse : chaque réponse de l'élève, créée sur son appareil.
+- Maitrise : le niveau de l'élève sur chaque compétence (0 à 100 %).
+- Diagnostic : la lacune trouvée, avec la confiance du calcul et les
+  facteurs qui l'expliquent (c'est la page E3 et la fiche T3).
+- Recommandation : la proposition faite à l'élève, avec son statut (en
+  attente, validée, modifiée, refusée, délai dépassé) et le motif de
+  refus. Elle contient un ou plusieurs exercices.
+- Contestation : quand l'élève n'est pas d'accord avec son diagnostic.
+Pour le design : c'est ce qui alimente E3, E6, E7, T2 (matrice), T3,
+T4 (page centrale) et T5.
+
+DIAGRAMME 3 : LA CLASSE DIFFERENCIEE, LE SYSTEME ET LA RECHERCHE
+- Groupe, GroupeMembre et Activite : les groupes d'élèves et leurs
+  activités (page T6, T7).
+- FournisseurIA : l'état de l'IA (ok, dégradé, hors service).
+- JournalSynchro : la trace de chaque écriture reçue (nouvelle,
+  doublon, conflit).
+- ParametreSysteme : les réglages (délai de validation, seuils).
+- JournalAction : qui a fait quoi, quand (audit).
+- Sauvegarde : les sauvegardes de la base.
+- SimulationRun : les simulations (pages R1 et R2), toujours étiquetées
+  « Simulé ».
+- CorrectifEquite : les mesures correctives appliquées après une
+  analyse d'équité.
+Pour le design : c'est ce qui alimente A1, A3, R1, R2, T6 et le bandeau
+« Mode sans IA ».
+
+A RETENIR POUR LE DESIGN
+- Un diagnostic n'est jamais modifié : si l'enseignant accepte une
+  contestation, un nouveau diagnostic est créé et remplace l'ancien.
+- Un contenu n'est montré à l'élève que s'il est validé, sauf une
+  explication générée par l'IA qui est montrée seulement à l'élève qui
+  l'a demandée, avec l'étiquette « Généré par IA, en attente de
+  relecture ».
+- Une recommandation refusée n'est pas reproposée pendant 7 jours.
+- Les dates sont enregistrées en UTC et affichées à l'heure d'Abidjan.
+
+
+=====================================================================
+6. LES DIAGRAMMES DE SEQUENCE EXPLIQUES SIMPLEMENT
+=====================================================================
+
+A QUOI SERT UN DIAGRAMME DE SEQUENCE
+Il raconte une histoire dans l'ordre : qui fait quoi, puis qui répond.
+Les colonnes sont les acteurs (élève, application dans le navigateur,
+serveur, moteur de calcul, base de données, enseignant), les flèches
+sont les messages. Pour le design, chaque flèche vers l'utilisateur est
+un écran ou un état à dessiner.
+
+SEQUENCE 1 : DE LA REPONSE DE L'ELEVE A LA DECISION DE L'ENSEIGNANT
+1. L'élève répond. L'application enregistre la réponse sur l'appareil et
+   affiche tout de suite l'exercice suivant, même sans Internet.
+2. Quand le réseau revient, elle envoie les réponses au serveur.
+3. Le serveur ignore les doublons, calcule la maîtrise, trouve la
+   lacune et crée une recommandation « en attente ».
+4. L'enseignant ouvre T4, voit le diagnostic et décide : valider,
+   modifier ou refuser. Sans décision dans le délai (24 h par défaut),
+   le parcours standard s'applique et un badge « Délai dépassé »
+   s'affiche.
+5. L'application de l'élève récupère le nouveau parcours.
+Écrans concernés : E6, E3, T4, bandeau hors ligne.
+
+SEQUENCE 2 : LA PANNE DU FOURNISSEUR D'IA
+1. L'élève demande une explication (E5).
+2. Si l'IA répond et que ses sources sont vérifiées, l'explication est
+   montrée avec l'étiquette « Généré par IA » et ajoutée à la liste T8
+   pour relecture.
+3. Si l'IA est en panne, le serveur passe en « hors service », montre
+   l'explication déjà validée et affiche le bandeau « Mode sans IA » à
+   l'enseignant.
+4. Le diagnostic et le parcours continuent sans IA.
+5. Un test automatique toutes les heures remet l'IA en service quand
+   elle revient.
+Écrans concernés : E5, T8, bandeau « Mode sans IA », A1.
+
+SEQUENCE 3 : L'ELEVE CONTESTE SON DIAGNOSTIC
+1. L'élève conteste depuis E3. Si le réseau manque, la demande attend
+   sur l'appareil.
+2. L'enseignant voit la contestation avec les réponses concernées.
+3. S'il accepte : les réponses sont exclues du calcul, un nouveau
+   diagnostic est créé. S'il maintient : il écrit un motif.
+4. L'élève voit la décision à sa prochaine synchronisation.
+5. Sans réponse de l'enseignant, la contestation reste ouverte avec la
+   mention « En retard ». Elle n'est jamais refusée automatiquement.
+Écrans concernés : E3, T4, messages à l'élève.
+
+SEQUENCE 4 : PLUSIEURS DEFAILLANCES EN MEME TEMPS
+1. La connexion coupe pendant l'envoi de 20 réponses. L'appareil garde
+   tout et renvoie le lot ; le serveur reconnaît les 12 déjà reçues et
+   applique les 8 nouvelles. Rien n'est perdu ni compté deux fois.
+2. Deux enseignants modifient la même activité en même temps. Le
+   premier enregistrement passe. Le second reçoit un conflit avec les
+   deux versions.
+3. Un écran de choix s'affiche : garder la mienne, garder la sienne, ou
+   fusionner à la main.
+Écrans concernés : écran de conflit, T7, bandeau de synchronisation.
+
+
+=====================================================================
+7. LES CHOIX TECHNIQUES ET POURQUOI
+=====================================================================
+
+7.1 ARCHITECTURE BACKEND
+CHOIX : Django (Python) avec un moteur de calcul séparé.
+- L'équipe maîtrise Python : on gagne du temps, ce qui compte avec trois
+  jours.
+- Django fournit les comptes, les rôles, les migrations de base de
+  données et l'API, donc moins de code à écrire.
+- Le moteur (maîtrise, recherche de lacune, choix de l'exercice suivant,
+  détection de biais, simulation de coûts) est un module Python
+  séparé des pages. Il ne connaît aucune matière : il lit les packs.
+  Ajouter une matière revient à ajouter un pack, sans code.
+- Le moteur fonctionne sans IA. C'est ce qui prouve que l'IA est
+  secondaire.
+- Une tâche planifiée toutes les heures applique le parcours standard
+  quand l'enseignant ne répond pas dans le délai.
+- Sécurité : aucune clé secrète dans le code envoyé au navigateur ;
+  chaque enseignant ne voit que ses classes.
+
+7.2 ARCHITECTURE FRONTEND
+CHOIX : HTML et CSS, avec un peu de JavaScript, sous forme de PWA
+(application web installable).
+- Une application web évite le passage par les boutiques d'applications
+  et marche sur n'importe quel téléphone ou ordinateur.
+- Une application mobile native demanderait deux fois plus de travail
+  pour le même résultat, et on n'a pas ce temps.
+- Le JavaScript sert seulement à ce qui est indispensable : un service
+  worker (garder l'application en cache pour qu'elle s'ouvre hors
+  ligne), IndexedDB (stocker les réponses sur l'appareil) et une copie
+  du calcul de maîtrise pour continuer à adapter les exercices sans
+  réseau.
+- Pas de gros framework JavaScript : les pages restent légères, donc
+  rapides sur des équipements modestes et une connexion faible.
+Pour le design : concevez des pages simples, en blocs, que l'équipe
+front peut construire en HTML et CSS. Évitez les animations complexes
+et les composants très dynamiques.
+
+7.3 BASE DE DONNEES
+CHOIX : PostgreSQL côté serveur, IndexedDB côté appareil.
+- PostgreSQL est la source de vérité. Les données sont très liées
+  (classes, packs, compétences, réponses, décisions) : une base
+  relationnelle les protège mieux. Ses transactions garantissent
+  qu'une écriture est complète ou pas faite du tout, ce qui est
+  essentiel en cas de coupure. Elle est libre, gratuite et portable,
+  donc on peut la déplacer chez un autre hébergeur ou sur un serveur
+  local (souveraineté, section 07 du cahier).
+- IndexedDB est intégrée au navigateur : elle garde les progrès hors
+  ligne et la file des écritures à envoyer.
+- Pas de SQLite en production (mauvaise avec beaucoup d'écritures en
+  même temps) ni de SQLite dans le navigateur (complexité inutile).
+- Les packs de contenu restent des fichiers JSON dans un dossier
+  « packs ». Une commande les charge en base.
+- Plan B de la démo : Django et PostgreSQL lancés avec Docker sur un
+  ordinateur de l'équipe, sans Internet.
+LIMITES A ANNONCER : la montée à un million d'utilisateurs est une
+simulation, pas une mesure. Les conflits (erreur 409) sont détectés par
+notre code avec un numéro de version, pas par PostgreSQL.
+
+7.4 IA : CE QUI EST DEFINITIF ET CE QUI NE L'EST PAS
+DEFINITIF (l'architecture) : trois moteurs derrière une même interface
+« FournisseurIA » :
+1. Un service externe par API : pratique et rapide pour la démo.
+2. Un petit modèle ouvert qui tourne en local (avec Ollama) : il marche
+   sans Internet et prouve qu'on ne dépend d'aucun fournisseur.
+3. Le mode « Sans IA » : les explications et exercices déjà validés.
+Le système bascule automatiquement d'un moteur à l'autre si l'un tombe.
+Pendant la démo, on coupe le service externe devant le jury : tout
+continue.
+PROVISOIRE (les noms) : le service externe et le modèle local précis
+seront choisis après un test de temps de réponse, de mémoire utilisée,
+de qualité en français et de licence. Le choix sera noté dans le dossier.
+REGLES :
+- Aucun nom ni identifiant d'élève n'est envoyé à une IA externe,
+  seulement le texte du pack.
+- Toute explication générée est relue par l'enseignant.
+- Toute traduction en langue africaine générée doit être relue par une
+  personne qui parle la langue. Le glossaire validé reste la base.
+- Les outils d'IA utilisés pour écrire le code et les documents sont
+  déclarés dans le dossier, comme le cahier le demande.
+- Le service externe est une dépendance étrangère : elle est citée dans
+  le dossier avec la façon de la remplacer.
+
+
+=====================================================================
+8. CE QU'ON DEMANDE A L'EQUIPE DESIGN
+=====================================================================
+
+1. Livrer d'abord les pages P1, puis P2, puis P3 (section 4).
+2. Dessiner tous les états de la section 4 (hors ligne, sans IA,
+   conflit, en préparation, délai dépassé...).
+3. Respecter les étiquettes « Simulé » et « Mesuré en démo ».
+4. Penser mobile d'abord, avec des pages légères.
+5. Désigner une personne de contact pour l'équipe front.
+6. Donner les échéances : quelles pages jeudi soir, quelles pages
+   vendredi midi (les intégrations et les répétitions se font vendredi).
+7. Dire tout de suite si une information nécessaire à un écran n'existe
+   dans aucune table (section 5) : on ajoute le champ avant le code.
+8. Format de livraison à confirmer avec l'équipe front (par exemple
+   maquettes exportées en images, avec les couleurs et les tailles de
+   texte).
+
+
+=====================================================================
+9. QUESTIONS PROBABLES ET REPONSES COURTES
+=====================================================================
+
+« Pourquoi pas une application mobile ? »
+Trois jours, deux systèmes à développer, et une application web
+installable marche déjà sur tous les téléphones, même hors ligne.
+
+« Pourquoi pas seulement un chatbot ? »
+Le cahier dit que ce n'est pas suffisant. Notre cœur est un graphe de
+compétences et un calcul de maîtrise, qui marchent sans IA.
+
+« Que se passe-t-il si Internet coupe ? »
+L'application continue : réponses gardées sur l'appareil, calcul local,
+synchronisation au retour du réseau sans doublon.
+
+« Que se passe-t-il si l'IA tombe ? »
+Le système bascule sur les contenus validés, affiche « Mode sans IA » et
+continue le diagnostic.
+
+« Qui décide du contenu et des recommandations ? »
+L'enseignant. L'IA et le système proposent, l'enseignant décide.
+
+« Pourquoi PostgreSQL et pas une autre base ? »
+Données très reliées, transactions fiables, libre et portable. Voir
+section 7.3.
+
+« Le million d'utilisateurs est-il prouvé ? »
+Non, c'est une simulation avec hypothèses écrites, étiquetée « Simulé ».
+
+« Les données sont-elles réelles ? »
+Non. Tout est simulé, car le cahier interdit les données réelles de
+mineurs sans autorisation.
+
+« Combien de matières seront prêtes ? »
+Le moteur accepte toutes les matières, mais seuls les packs construits
+et relus sont montrés comme fonctionnels. Les autres s'affichent « En
+préparation ».
+
+
+=====================================================================
+10. DECISIONS ENCORE OUVERTES
+=====================================================================
+
+[ ] Langue africaine retenue (choisir celle pour laquelle quelqu'un de
+    l'équipe peut relire et valider le glossaire).
+[ ] Liste des matières de seconde pour chaque série A, C et D, et
+    niveau de complétude de chaque pack pour la démo.
+[ ] Service externe d'IA et modèle local précis (après le test).
+[ ] Hébergeur de PostgreSQL pour la version en ligne.
+[ ] Docker compose du plan B local, testé sans Internet.
+[ ] Répartition des packs entre les membres, avec un responsable de la
+    validation de chaque pack.
+[ ] Gestion d'un conflit sur T7 : proposer « garder la mienne », « garder
+    la sienne » et « fusionner à la main » (suggestion : les trois).
+[ ] Durée de conservation de la file locale non synchronisée avant
+    d'alerter l'élève (suggestion : 30 jours).
+[ ] Monnaie des coûts : FCFA proposé, à confirmer.
+
+APRES LA REUNION
+Si tout le monde a compris, l'équipe passe au codage : projet Django,
+tables, moteur, pages P1, puis packs de contenu.

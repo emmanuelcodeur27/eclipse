@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon profil | SARAH</title>
+  <!-- Profil du professeur (axe 5, déc. 2026). Le suivi des envois qui était
+       ici est maintenant dans suivi.html. -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+  <link rel="stylesheet" href="../assets/css/staff.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="profil">
+  <div class="bg-orbs" aria-hidden="true"><div class="orb orb-orange"></div><div class="orb orb-blue"></div></div>
+  <div id="appRoot" class="relative z-10 max-w-md md:max-w-3xl lg:max-w-5xl mx-auto min-h-screen flex flex-col pb-28">
+    <main class="flex-1 px-4 sm:px-6 pt-5 space-y-5">
+      <section class="view-panel space-y-5">
+        <div class="glass-glow p-5 sm:p-6">
+          <div class="flex items-center gap-4">
+            <div id="profAvatar" class="w-16 h-16 rounded-2xl grad-bg flex items-center justify-center text-xl font-extrabold shrink-0">?</div>
+            <div class="min-w-0">
+              <h2 id="profName" class="text-xl sm:text-2xl font-extrabold truncate"></h2>
+              <p id="profEmail" class="text-sm text-slate-300 truncate"></p>
+              <p id="profMeta" class="text-sm text-slate-300 truncate"></p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 mt-5">
+            <button id="editProfileBtn" type="button" class="btn-outline"><span data-icon="pencil" data-cls="w-4 h-4"></span><span data-i18n="commun.modifier">Modifier le profil</span></button>
+            <button id="logoutBtn" type="button" class="btn-outline"><span data-icon="login" data-cls="w-4 h-4"></span><span data-i18n="commun.deconnexion">Se déconnecter</span></button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="card p-5 sm:p-6">
+            <h2 class="text-lg font-extrabold mb-2" data-i18n="profil.infos">Informations personnelles</h2>
+            <dl id="profInfos" class="text-sm"></dl>
+          </div>
+          <div class="card p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-lg font-extrabold" data-i18n="profil.classes">Mes classes</h2>
+              <a href="eleves.html" class="text-sm font-semibold text-tealbrand-400 underline" data-i18n="commun.voir">Voir les élèves</a>
+            </div>
+            <div id="profClasses" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <div class="card p-5 sm:p-6 space-y-4">
+          <h2 class="text-lg font-extrabold" data-i18n="profil.stats">Statistiques</h2>
+          <div id="profStats" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+          <p class="text-xs text-slate-400">Calculées uniquement sur vos classes et vos élèves.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/prof.js"></script>
+</body>
+</html>

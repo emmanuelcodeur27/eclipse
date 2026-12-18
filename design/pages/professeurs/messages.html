@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages | SARAH</title>
+  <!-- PAGE AJOUTÉE (déc. 2026, axe 1) : messagerie pédagogique avec les élèves.
+       Chaque message est vérifié AVANT envoi (moderation.js). -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+  <link rel="stylesheet" href="../assets/css/staff.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="messages">
+  <div class="bg-orbs" aria-hidden="true"><div class="orb orb-orange"></div><div class="orb orb-blue"></div></div>
+  <div id="appRoot" class="relative z-10 max-w-md md:max-w-3xl lg:max-w-5xl mx-auto min-h-screen flex flex-col pb-28">
+    <main class="flex-1 px-4 sm:px-6 pt-5 space-y-5">
+      <section class="view-panel grid grid-cols-1 lg:grid-cols-5 gap-5 items-start">
+        <div class="card p-4 sm:p-5 lg:col-span-2 space-y-3">
+          <h2 class="text-lg font-extrabold" data-i18n="msg.conversations">Conversations</h2>
+          <label class="block text-sm font-semibold text-slate-200" for="msgClasse" data-i18n="profil.classe">Classe</label>
+          <select id="msgClasse" class="inp"></select>
+          <div id="msgListe" class="space-y-2 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+        <div id="msgFil" class="card p-4 sm:p-6 lg:col-span-3 scroll-mt-24">
+          <p class="msg-vide" data-i18n="msg.choisir">Choisissez un élève pour ouvrir la conversation.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/moderation.js"></script>
+  <script src="../assets/js/messagerie.js"></script>
+  <script src="../assets/js/prof.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T7 - Modifier une activité | SARAH</title>
+  <!-- PAGE AJOUTÉE (absente de codeexple). Ouverte depuis T4 (?reco=) ou T6 (?groupe=). -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+  <link rel="stylesheet" href="../assets/css/staff.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="modifier-activite" data-ia-banner data-title="Modifier une activité" data-sub="Ajuster les exercices avant l'envoi">
+  <div class="bg-orbs" aria-hidden="true"><div class="orb orb-orange"></div><div class="orb orb-blue"></div></div>
+  <div id="appRoot" class="relative z-10 max-w-md md:max-w-3xl lg:max-w-5xl mx-auto min-h-screen flex flex-col pb-24">
+    <main class="flex-1 px-4 sm:px-6 pt-4 space-y-5">
+      <section class="view-panel card p-4 sm:p-6 space-y-4">
+        <div><div class="sec-title">Pour</div><h2 id="actCible" class="text-lg font-extrabold"></h2></div>
+        <div><label for="actConsigne" class="block text-xs font-semibold text-slate-200 mb-1.5">Consigne</label>
+          <textarea id="actConsigne" class="inp" rows="2"></textarea></div>
+        <div class="space-y-2"><div class="sec-title">Exercices</div><div id="actExos" class="space-y-2"></div></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <select id="actAjout" class="inp"></select>
+          <button id="actRediger" type="button" class="btn-outline sm">Rédiger un exercice</button>
+        </div>
+        <div><label for="actNiveau" class="block text-xs font-semibold text-slate-200 mb-1.5">Difficulté</label>
+          <select id="actNiveau" class="inp"><option>Facile</option><option selected>Moyen</option><option>Difficile</option></select></div>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="javascript:history.back()" class="btn-outline sm">Annuler</a>
+          <button id="actEnregistrer" type="button" class="btn-grad sm">Enregistrer</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/prof.js"></script>
+  <script src="../assets/js/prof-outils.js"></script>
+</body>
+</html>

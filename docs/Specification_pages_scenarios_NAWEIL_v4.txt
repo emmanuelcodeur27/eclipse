@@ -1,0 +1,1420 @@
+=====================================================================
+HACKATHON NAWEIL - SPECIFICATION DES PAGES, SCENARIOS ET FONCTIONS
+Document de travail pour l'équipe design et l'équipe back
+Version 4 du 16 décembre 2026 (contenus organisés par série)
+=====================================================================
+
+CHANGEMENTS DE LA VERSION 4 (POUR L'EQUIPE DESIGN)
+Le niveau est la seconde, les séries sont A, C et D (pas de série B), et
+chaque série a ses propres cours : un pack indépendant par matière et
+par série, sans socle partagé. Aucune page n'est ajoutée ni à refaire.
+Pages légèrement modifiées : E1, E4, T1, T2, T10, A3, R2.
+Pages inchangées : PC1, PC2, PC3, E2, E3, E5, E6, E7, E8, T3, T4, T5, T6,
+T7, T8, T9, A1, A2, R1.
+Le détail des changements est dans chacune de ces pages, et
+l'organisation des dossiers de contenu est dans la section 12.
+
+SOMMAIRE
+ 0. Comment lire ce document
+ 1. Vue d'ensemble, hypothèses, principe d'architecture
+ 2. Scénario fil rouge de la démo et scénarios critiques
+ 3. Acteurs
+ 4. Fonctionnalités (44)
+ 5. Contraintes de design
+ 6. Pages communes (PC1 à PC3)
+ 7. Espace élève (E1 à E8)
+ 8. Espace enseignant (T1 à T10)
+ 9. Espace administrateur (A1 à A3) et résultats (R1, R2)
+10. États transversaux
+11. Langues, accessibilité, composants
+12. Pour l'équipe back : données, fonctions, hors ligne
+13. Priorités et livrables du design
+14. Décisions à confirmer
+15. Limites
+16. Correspondance avec le barème
+
+---------------------------------------------------------------------
+0. COMMENT LIRE CE DOCUMENT
+---------------------------------------------------------------------
+Il y a 26 écrans : 3 pages communes, 8 pour l'élève, 10 pour
+l'enseignant (T10 est une fenêtre), 3 pour l'administrateur et 2 pages
+de résultats (R1 pour le jury, R2 pour l'équité).
+
+Pour chaque page :
+- VOIT     : ce que le designer doit dessiner.
+- ACTIONS  : chaque bouton, et la page où l'utilisateur arrive ensuite.
+- BACK     : les fonctions et les données que le back doit prévoir.
+
+Les noms de routes (/api/...) sont des propositions pour Django, à
+adapter. Toute action faite hors ligne est d'abord enregistrée sur
+l'appareil, puis synchronisée à la reconnexion.
+
+---------------------------------------------------------------------
+1. VUE D'ENSEMBLE, HYPOTHESES, PRINCIPE D'ARCHITECTURE
+---------------------------------------------------------------------
+Le produit est une application web installable (PWA), utilisable sans
+internet. Elle repère une lacune précise chez un élève, lui propose une
+remédiation dans sa langue, et laisse l'enseignant valider chaque
+recommandation.
+
+Hypothèses à confirmer avant de maquetter
+- Niveau : seconde. Séries : A, C et D (pas de série B).
+- Matières : toutes les matières de chaque série. Chaque série a ses
+  propres cours : un pack indépendant par matière et par série (« Maths
+  série A », « Maths série C », « Maths série D »...), sans socle
+  partagé. Chaque pack affiche son niveau de complétude (complet,
+  réduit, squelette) ; seuls les packs validés sont présentés comme
+  fonctionnels. Liste des matières par série : [à compléter par
+  l'équipe].
+- Langues : français et une langue africaine à choisir.
+- Plateforme : web installable. Espace élève pensé d'abord pour petit
+  écran, espace enseignant pour ordinateur.
+- Les noms (Koffi, Mme Traoré) sont fictifs. Tous les élèves de la démo
+  sont simulés et portent l'étiquette « Données simulées ».
+
+Principe d'architecture : un moteur commun et des packs de matière
+Le moteur ne connaît aucune matière. Chaque matière d'une série est un
+pack de données : graphe de compétences, banque d'exercices validés,
+glossaire bilingue. Ajouter une matière ou une série revient à ajouter
+un pack, sans code.
+
+Le coeur du projet n'est pas un chatbot. C'est un moteur de diagnostic
+(graphe de compétences, suivi de la maîtrise de chaque élève, règles de
+décision) qui fonctionne sans internet et sans IA. L'IA générative
+n'intervient qu'en appui (variantes d'exercices, explications,
+traduction), appuyée sur un corpus validé, avec ses sources affichées, et
+remplaçable.
+
+---------------------------------------------------------------------
+2. SCENARIO FIL ROUGE DE LA DEMO (7 MINUTES)
+---------------------------------------------------------------------
+1. Koffi, élève de série A, ouvre l'application sur un ordinateur
+   partagé. Il choisit son nom, saisit son code et choisit sa langue.
+2. Il choisit une matière puis passe un test de départ de 8 à 10
+   questions, une par écran.
+3. Le système conclut qu'il bloque sur « fractions de même
+   dénominateur », prérequis de « résoudre une équation ».
+4. Koffi voit un résultat simple : ce qu'il maîtrise, ce qu'il doit
+   revoir, et des exercices de révision pour commencer tout de suite.
+5. On coupe la connexion. Koffi continue de travailler et un bandeau lui
+   dit que ses progrès sont gardés sur l'appareil.
+6. Mme Traoré, enseignante, ouvre son tableau de bord. Elle lit la
+   raison de la recommandation faite pour Koffi (réponses, compétence,
+   niveau de confiance) et choisit : valider, modifier ou refuser. Elle
+   relit aussi un exercice généré par l'IA, marqué « à vérifier », et le
+   corrige avant son envoi.
+7. La connexion revient, la synchronisation se termine, et un bandeau le
+   confirme.
+8. Mme Traoré consulte la liste « élèves à suivre » et ouvre la fiche
+   d'un élève signalé.
+9. Elle clique sur « Générer les activités par groupe » : les 80 élèves
+   sont répartis en 3 ou 4 groupes, avec une fiche imprimable par
+   groupe.
+10. Dernier écran pour le jury : résultats de l'expérience (parcours
+    classique contre adaptatif) avec la mention « Simulé », et analyse
+    d'équité entre séries (R2).
+
+DEROULE DE LA SOUTENANCE (20 MINUTES)
+- 4 min : problématique, solution et architecture.
+- 7 min : démonstration, étapes 1 à 10 ci-dessus.
+- 4 min : scénario critique choisi par le jury, ou test surprise.
+- 5 min : questions et défense technique.
+
+SCENARIOS CRITIQUES PRETS A MONTRER (4 MINUTES)
+Le jury en choisit un ou deux. Chacun doit se montrer en moins de 2
+minutes, avec des données déjà chargées.
+- Scénario 1, isolement : l'application fonctionne hors ligne sur un
+  poste partagé (PC2, E1, E6) ; l'enseignant imprime les fiches par
+  groupe (T6) ; la synchronisation se fait pendant les 2 heures
+  d'accès.
+- Scénario 2, classe de 80 élèves : carte de chaleur (T2), graphe de
+  compétences (T10), 3 ou 4 groupes et fiches imprimables (T6).
+- Scénario 3, fracture linguistique : explication bilingue avec
+  glossaire (E5), audio, texte simplifié (E8).
+- Scénario 4, rupture technologique : dans A1, on passe le sélecteur de
+  modèle d'IA sur « Sans IA » ; le bandeau change partout ; l'élève
+  continue avec les exercices pré-enregistrés (E5, E6).
+- Scénario 5, biais : R2 détecte un écart injustifié entre deux profils
+  équivalents ; on ouvre la compétence concernée, on applique une
+  mesure corrective, elle est journalisée.
+- Scénario 6, défaillances simultanées (étape 11) : on coupe la
+  connexion pendant une synchronisation, deux appareils modifient la
+  même recommandation (T4), et on coupe l'IA. Le système résout le
+  conflit par numéro de version (fenêtre de conflit), continue en mode
+  sans IA, et reprend la synchronisation sans perte ni doublon.
+- Scénario 7, crise budgétaire : dans R1, bloc « Stratégie en cas de
+  baisse de 80 % du budget » ; on déplace le curseur, le tableau de
+  décisions et le coût par apprenant se recalculent.
+
+---------------------------------------------------------------------
+3. ACTEURS
+---------------------------------------------------------------------
+Trois acteurs ont des écrans.
+
+- ELEVE (ordinateur partagé ou téléphone)
+  Veut savoir où il bloque, s'exercer, voir ses progrès.
+  Pages : PC1 à PC3, E1 à E8.
+
+- ENSEIGNANT ET GARANT DU CONTENU (ordinateur)
+  Veut voir qui bloque où, décider des recommandations, vérifier et
+  corriger les contenus de l'IA, préparer des groupes.
+  Pages : PC1 à PC3, T1 à T10, et R2 en lecture seule.
+
+- ADMINISTRATEUR TECHNIQUE (ordinateur)
+  Surveille la synchronisation, change de modèle d'IA, sauvegarde et
+  exporte les données, gère les comptes et les packs de matière.
+  Pages : PC1 à PC3, A1 à A3, R1, R2.
+
+Acteurs non maquettés (à décrire dans le dossier seulement) : chef
+d'établissement, autorité éducative, parents ou tuteurs, formateurs
+d'enseignants, techniciens de maintenance, locuteurs et linguistes de la
+langue africaine (ils valident le glossaire en amont).
+
+Principe clé : le système propose, l'enseignant décide.
+
+---------------------------------------------------------------------
+4. FONCTIONNALITES (44)
+---------------------------------------------------------------------
+Priorité 1 = parcours de démo. Priorité 2 = points au jury.
+Priorité 3 = sommaire ou décrit dans le dossier.
+
+ELEVE
+F1.  Se connecter par nom et code, ou activer son compte. Pages PC2, PC3.
+     Priorité 1. Cahier : scénario 1, section 05.
+F2.  Passer un test de départ court. Page E2. Priorité 1. Section 03.
+F3.  Voir son diagnostic : forces et lacune précise. Page E3.
+     Priorité 1. Section 03.
+F4.  Suivre un parcours individualisé, prérequis d'abord. Page E4.
+     Priorité 3. Section 03.
+F5.  Lire une explication courte bilingue avec glossaire. Page E5.
+     Priorité 2. Section 05, scénario 3.
+F6.  Faire des exercices avec indices et explication de l'erreur.
+     Page E6. Priorité 1. Section 03.
+F7.  Écouter questions et explications (audio). Pages E2, E5, E6.
+     Priorité 2. Section 05.
+F8.  Travailler hors ligne, progrès gardés sur l'appareil. Toutes les
+     pages. Priorité 1. Section 06, scénario 1.
+F9.  Voir son progrès en fin de séance. Page E7. Priorité 3.
+F10. Régler l'accessibilité (taille, contraste, texte simplifié).
+     Page E8. Priorité 3. Section 05.
+F11. Signaler « Je n'ai pas compris ». Page E5. Priorité 3.
+F37. Choisir une matière de sa série et passer de l'une à l'autre.
+     Pages E1, E4.
+     Priorité 1.
+
+ENSEIGNANT
+F12. Voir la classe sur une carte de chaleur élèves x compétences.
+     Page T2. Priorité 1. Section 03, scénario 2.
+F13. Consulter la fiche d'un élève. Page T3. Priorité 2. Section 03.
+F14. Lire la raison d'une recommandation. Page T4. Priorité 1.
+     Section 07.
+F15. Valider, modifier ou refuser une recommandation, avec motif.
+     Page T4. Priorité 1. Section 04.
+F16. Voir l'historique des décisions et annuler une décision récente.
+     Page T4. Priorité 3. Section 07.
+F17. Repérer les élèves à suivre (difficultés persistantes,
+     décrochage), avec l'incertitude. Page T5. Priorité 2. Section 03.
+F18. Former des groupes et générer des activités différenciées.
+     Page T6. Priorité 2. Section 04, scénario 2.
+F19. Imprimer ou projeter les fiches par groupe. Page T6. Priorité 2.
+     Scénario 1.
+F20. Modifier un exercice ou une activité. Page T7. Priorité 3.
+     Section 04.
+F21. Vérifier un contenu généré par l'IA en regard de sa source.
+     Page T8. Priorité 2. Section 04, scénario 5.
+F22. Signaler une erreur de contenu ou de traduction. Pages T7, T8.
+     Priorité 3. Section 05, scénario 5.
+F23. Consulter la banque de contenu validé. Page T9. Priorité 3.
+     Section 04.
+F24. Ajouter une note sur un élève. Page T3. Priorité 3.
+F38. Filtrer classe, signaux et groupes par matière ; la série est
+     fixée par la classe. Pages T2, T5, T6.
+     Priorité 2.
+
+ADMINISTRATEUR
+F25. Surveiller la synchronisation et les conflits. Page A1.
+     Priorité 2. Section 06, scénario 6.
+F26. Changer de modèle d'IA ou passer en mode sans IA. Page A1.
+     Priorité 2. Section 07, scénario 4.
+F27. Sauvegarder, restaurer, exporter en format ouvert. Page A1.
+     Priorité 3. Section 07.
+F28. Créer et gérer les comptes. Page A2. Priorité 3.
+F29. Voir ce qui est réel et ce qui est simulé. Page A1. Priorité 3.
+     Section 11.
+F39. Installer, activer et exporter des packs (un par matière et par
+     série). Page A3.
+     Priorité 2. Section 07 (portabilité).
+
+SYSTEME
+F30. Moteur de diagnostic : graphe de compétences et suivi de maîtrise.
+     Priorité 1. Section 03.
+F31. Synchronisation avec gestion des conflits et interruptions.
+     Priorité 1. Section 06, scénario 6.
+F32. Génération de contenu appuyée sur un corpus validé, sources
+     affichées. Priorité 2. Section 04.
+F33. Bascule automatique vers un mode sans IA. Priorité 2. Scénario 4.
+F34. Détection automatique de biais : comparaison de profils
+     équivalents entre séries A, C et D et autres critères. Page R2.
+     Priorité 2. Section 05, scénario 5.
+F35. Expérience classique contre adaptatif (simulée). Page R1.
+     Priorité 1. Section 08.
+F36. Coûts pour 1 000, 100 000 et 1 000 000 d'utilisateurs. Page R1.
+     Priorité 2. Section 08, scénario 7.
+
+AJOUTS APRES RELECTURE
+F40. Voir le graphe de compétences (fenêtre T10) : couleur selon l'état
+     de la classe, élèves bloqués par compétence. Pages T2, T4, T10.
+     Priorité 2. Section 03.
+F41. Analyse d'équité : comparer des profils équivalents, voir l'écart
+     et son incertitude, appliquer une mesure corrective journalisée.
+     Pages R2, T5 (bandeau d'alerte). Priorité 2. Section 05,
+     scénario 5.
+F42. Simuler une baisse de budget de 80 % : curseur, décisions
+     garder / remplacer / couper, coût par apprenant avant et après.
+     Page R1. Priorité 2. Section 08, scénario 7.
+F43. Règle de délai de validation : parcours standard appliqué si
+     l'enseignant ne décide pas dans le délai, recommandation toujours
+     modifiable ensuite. Pages E3, T4, A1 (réglage). Priorité 2.
+     Section 04.
+F44. Contester un diagnostic ou une étape du parcours (élève) : bouton
+     discret « Ce résultat ne me semble pas juste » sur E3 et E4, avec
+     un motif simple (« J'ai cliqué par erreur », « Énoncé mal compris »,
+     « Ordinateur partagé »). La contestation arrive dans T4, où
+     l'enseignant décide. Pages E3, E4, T4. Priorité 2. Section 07
+     (possibilités de contestation).
+
+---------------------------------------------------------------------
+5. CONTRAINTES DE DESIGN
+---------------------------------------------------------------------
+- Maquetter l'espace élève en 360 x 640 px (téléphone) et en 1366 x 768
+  px (ordinateur modeste). L'espace enseignant surtout en 1366 x 768 px.
+- Hors ligne par défaut : chaque écran montre s'il est à jour. Jamais
+  d'erreur brutale quand la connexion tombe.
+- Léger : peu d'images, pas de vidéo, icônes simples, polices système.
+- Simple pour des enseignants peu formés : une action principale par
+  écran, phrases courtes, pas de jargon. On ne dit jamais « Knowledge
+  Tracing », on dit « niveau de maîtrise ».
+- Deux langues partout, avec des textes jusqu'à 30 % plus longs et un
+  changement de langue en un clic.
+- Tout contenu produit par l'IA porte l'étiquette « Généré par IA » et
+  sa source. Toute donnée simulée porte l'étiquette « Simulé ».
+- Toute recommandation affiche sa raison, ses données et son niveau de
+  confiance (en mots et en jauge, pas seulement en pourcentage).
+- La série (A, C, D) est un filtre d'affichage pour l'enseignant, jamais
+  un critère de recommandation.
+
+---------------------------------------------------------------------
+6. PAGES COMMUNES (TOUS LES ACTEURS)
+---------------------------------------------------------------------
+
+PC1. ACCUEIL
+VOIT
+- Le logo et le nom de l'application, avec une phrase courte
+  (« Apprends à ton rythme, même sans internet »).
+- Le sélecteur de langue (français ou langue africaine) et le bandeau
+  d'état de connexion.
+- Deux gros boutons : « Se connecter » et « Activer mon compte (première
+  fois) ».
+ACTIONS
+- « Se connecter » mène à PC2.
+- « Activer mon compte » mène à PC3.
+- Changer de langue recharge la même page dans l'autre langue.
+- Si une session est déjà ouverte sur l'appareil, l'utilisateur est
+  envoyé directement à sa page d'arrivée (voir PC2).
+BACK
+- Page statique gardée en cache, donc ouverte même hors ligne.
+- La langue choisie est stockée sur l'appareil.
+- Fonction de redirection : lire la session locale et renvoyer vers la
+  bonne page selon le rôle.
+
+PC2. CONNEXION
+VOIT
+- Deux onglets en haut : « Élève » et « Enseignant ou administrateur ».
+- Onglet Élève : choix de la classe, liste des noms de la classe (ou
+  saisie de l'identifiant), clavier numérique pour le code à 4
+  chiffres.
+- Onglet Enseignant ou administrateur : identifiant et mot de passe.
+- Bouton « Entrer » et lien « Retour ».
+ACTIONS (page d'arrivée selon le rôle)
+- Élève : arrive sur E1 (choix de la matière).
+- Enseignant : arrive sur T1.
+- Administrateur : arrive sur A1.
+- Code ou mot de passe faux : message doux, la page reste affichée.
+  Après 5 échecs, attente de 5 minutes.
+- « Ce n'est pas moi » (si une session est restée ouverte) : déconnecte
+  l'ancien utilisateur et revient sur PC2.
+- « Retour » mène à PC1.
+BACK
+- POST /api/auth/eleve (classe, élève, code) et POST /api/auth/staff
+  (identifiant, mot de passe).
+- La réponse contient le rôle, la langue préférée, les classes et
+  matières, et la dernière position de l'utilisateur.
+- Jeton de session stocké localement. Les identifiants de l'enseignant
+  sont gardés sous forme hachée sur l'appareil pour permettre la
+  connexion hors ligne.
+- Journal des tentatives et blocage temporaire.
+- Le mot de passe est haché et stocké localement : aucune dépendance à
+  un fournisseur d'identité externe, ce qui est cohérent avec la
+  souveraineté (section 07) et le scénario 6.
+
+PC3. ACTIVATION DU COMPTE
+VOIT
+- Champ « Code d'activation » (donné par l'enseignant ou
+  l'administrateur).
+- Après validation du code : création du code personnel (élève, 4
+  chiffres saisis deux fois) ou du mot de passe (enseignant,
+  administrateur), et choix de la langue.
+ACTIONS
+- « Activer » : l'utilisateur est connecté et arrive sur sa page
+  d'arrivée (comme en PC2).
+- Code invalide ou expiré : message et possibilité de réessayer.
+- « Retour » mène à PC1.
+BACK
+- POST /api/auth/activer avec le code d'activation et le nouveau secret.
+- Codes à usage unique avec date d'expiration, créés dans A2.
+- La première activation demande une connexion internet, puis le compte
+  fonctionne hors ligne.
+
+---------------------------------------------------------------------
+7. ESPACE ELEVE
+---------------------------------------------------------------------
+SCENARIO FINAL DE L'ELEVE
+Koffi ouvre l'application et se connecte (PC1, PC2). Il choisit une
+matière (E1) et passe un test de départ (E2). Il voit son diagnostic
+(E3), lit une explication courte sur le point qui bloque (E5), puis fait
+des exercices (E6). En fin de séance il voit son progrès (E7), puis se
+déconnecte ou continue sur son parcours (E4). Tout fonctionne hors
+ligne, et ses réglages d'accessibilité sont accessibles partout (E8).
+
+E1. CHOIX DE LA MATIERE
+VOIT
+- Une salutation avec son prénom.
+- Une tuile par matière de sa série (la série vient de son compte, il
+  ne la choisit pas), avec l'icône, le nom et un état : « Pas encore
+  commencé », « En cours », « À revoir », ou « En préparation » si le
+  pack n'est pas encore validé (la tuile n'est alors pas ouvrable).
+- L'icône d'accessibilité (E8) et le bouton « Quitter ».
+ACTIONS
+- Toucher une matière sans test de départ mène à E2.
+- Toucher une matière avec parcours existant mène à E4.
+- « Quitter » ferme la session et revient sur PC1.
+- L'icône d'accessibilité ouvre E8 en fenêtre.
+BACK
+- GET /api/eleve/matieres : packs de sa série (un par matière), avec
+  l'état global de maîtrise et l'état de complétude du pack.
+- Données gardées en cache sur l'appareil.
+
+E2. TEST DE DEPART
+VOIT
+- Le titre « Test de départ, [matière] ».
+- Une barre de progression (« Question 3 sur 10 »).
+- Une seule question à la fois : l'énoncé, les réponses (choix multiples
+  ou saisie courte), un bouton audio, « Je ne sais pas » (aussi visible
+  que les autres boutons) et « Suivant ».
+- Le sélecteur de langue.
+ACTIONS
+- « Suivant » enregistre la réponse et affiche la question suivante,
+  choisie par le moteur selon les réponses précédentes.
+- Après la dernière question, un bref écran de calcul mène à E3.
+- Quitter en cours de test enregistre la position, et le test reprend au
+  même endroit.
+- Changer de langue garde la question affichée.
+- Aucune note ni correction n'est affichée pendant le test.
+BACK
+- POST /api/test/demarrer (matière).
+- Fonction moteur choisir_question(profil) pour le test adaptatif court
+  (8 à 10 questions).
+- POST /api/reponse (question, réponse, temps passé).
+- Après chaque réponse, le moteur met à jour la maîtrise de la
+  compétence (suivi de maîtrise de type BKT) et propage l'effet aux
+  prérequis.
+- Réponses écrites d'abord sur l'appareil, puis envoyées à la
+  synchronisation.
+
+E3. RESULTAT DU DIAGNOSTIC
+VOIT
+- Un titre positif (« Voici où tu en es »).
+- Deux blocs : « Ce que tu maîtrises » et « Ce que tu dois revoir »,
+  chaque compétence avec une jauge à 3 niveaux (à revoir, en cours,
+  maîtrisé).
+- Une phrase qui explique le point bloquant principal.
+- Les boutons « Commencer la révision » et « Écouter ce résultat ».
+ACTIONS
+- « Commencer la révision » mène à E5 (explication de la compétence
+  bloquante).
+- « Voir mon parcours » mène à E4.
+- « Ce résultat ne me semble pas juste » (bouton discret) ouvre une
+  petite fenêtre : choix d'un motif (« J'ai cliqué par erreur »,
+  « Énoncé mal compris », « Ordinateur partagé »), « Envoyer ». Un
+  message confirme : « Ton professeur sera prévenu. » Le diagnostic
+  n'est pas modifié tout de suite : c'est l'enseignant qui décide.
+- Si la recommandation attend la validation de l'enseignant, un message
+  l'indique (« Ton professeur vérifie ton parcours. En attendant, voici
+  des exercices de révision »). Ces exercices de révision standard sont
+  les premiers exercices de la banque validée pour la compétence
+  bloquante, sans personnalisation.
+- Si le délai de validation est dépassé : « Le parcours standard est
+  appliqué en attendant la validation de ton professeur. »
+- Si l'IA est indisponible, le parcours standard s'applique tout de
+  suite, sans attente. (Règle complète : voir T4, « Règle : délai de
+  validation ».)
+BACK
+- GET /api/diagnostic/{matiere} : maîtrise par compétence avec niveau de
+  confiance.
+- Fonction moteur trouver_lacune() : remonte le graphe de prérequis
+  jusqu'à la compétence qui bloque réellement.
+- Création d'une Recommandation au statut « en attente » (visible en
+  T4).
+- GET /api/recommandations/{id}/statut : statut et délai restant.
+- POST /api/contestation (cible : diagnostic ou étape, motif) : créée
+  côté appareil, synchronisée, visible en T4.
+
+E4. MON PARCOURS
+VOIT
+- Des onglets par matière de sa série.
+- La liste ou carte des compétences dans l'ordre, prérequis d'abord,
+  chacune avec son état (verrouillée, à faire, en cours, maîtrisée).
+  L'étape en cours est mise en avant.
+- La mention « Choisi par ton professeur » sur les étapes validées ou
+  modifiées par l'enseignant.
+ACTIONS
+- Toucher l'étape en cours mène à E5 si l'explication n'a pas été lue,
+  sinon à E6.
+- Toucher une étape terminée permet de la revoir (E6).
+- « Retour » mène à E1.
+- Sur chaque étape : « Cette étape ne me semble pas juste » (même
+  fenêtre de contestation qu'en E3).
+BACK
+- GET /api/parcours/{matiere} : étapes avec leur état, pour le pack de
+  la série de l'élève.
+- L'ordre vient de la recommandation validée ou modifiée par
+  l'enseignant (T4). En l'absence de validation, parcours standard.
+- Données en cache local.
+
+E5. EXPLICATION COURTE
+VOIT
+- Un texte de 5 à 8 lignes, un exemple, un schéma simple.
+- Le bouton de bascule de langue, le bouton audio, le glossaire
+  bilingue des termes de la matière.
+- L'étiquette d'origine (« Généré par IA » ou « Rédigé par un
+  enseignant ») et le lien « Source ».
+- Les boutons « J'ai compris, voir les exercices » et « Je n'ai pas
+  compris ».
+ACTIONS
+- « J'ai compris » mène à E6.
+- « Je n'ai pas compris » enregistre un signal, affiche « Ton professeur
+  sera prévenu » et propose une explication plus simple sur la même
+  page.
+- Si l'IA est indisponible, l'explication pré-enregistrée s'affiche sans
+  message d'erreur.
+BACK
+- GET /api/contenu/{competence}?langue= : contenu de la banque validée,
+  ou contenu généré avec ses sources (RAG).
+- POST /api/signal (type « pas compris », compétence), visible en T5.
+- Interface FournisseurIA avec secours : modèle local ou contenu
+  pré-enregistré.
+
+E6. EXERCICE
+VOIT
+- L'énoncé en gros caractères, la zone de réponse, les boutons
+  « Indice » et audio, un compteur discret (« Exercice 2 sur 5 »).
+- Après la réponse : un message court si c'est juste, ou l'explication
+  de l'erreur courante si c'est faux. Aucun effet sonore stressant.
+- En mode hors ligne, un bandeau discret.
+ACTIONS
+- « Valider » enregistre la réponse, affiche le retour, puis « Suivant »
+  donne l'exercice suivant. Après le dernier exercice, E7.
+- « Indice » affiche un indice (l'usage est enregistré).
+- « Passer » donne l'exercice suivant (compté comme non réussi).
+- Quitter renvoie à E4, avec reprise possible.
+BACK
+- POST /api/reponse, puis mise à jour de la maîtrise.
+- Fonction choisir_exercice_suivant() : adapte la difficulté.
+- Si 3 échecs consécutifs sur une compétence : le moteur renvoie
+  l'élève vers le prérequis (retour à E5 sur ce prérequis) et crée un
+  signal « difficulté persistante » (visible en T5).
+
+E7. FIN DE SEANCE
+VOIT
+- Un résumé : nombre d'exercices, compétence qui a progressé
+  (avant/après), prochaine étape proposée, message d'encouragement.
+- Les boutons « Continuer » et « Terminer ».
+- Une mention « Enregistré sur cet appareil » si la synchronisation
+  n'est pas faite.
+ACTIONS
+- « Continuer » mène à E4 ou à l'exercice suivant (E6).
+- « Terminer » déconnecte et revient sur PC1.
+BACK
+- GET /api/seance/resume et POST /api/seance/fin.
+- À la fin de séance : calcul des signaux de décrochage (durée des
+  séances, régularité) et lancement de la synchronisation si la
+  connexion existe.
+
+E8. REGLAGES D'ACCESSIBILITE
+VOIT
+- Une fenêtre, ouverte depuis une icône fixe visible sur tous les
+  écrans élève.
+- Taille du texte (3 niveaux), contraste élevé, audio activé ou non,
+  texte simplifié, langue.
+ACTIONS
+- Chaque réglage s'applique tout de suite.
+- « Fermer » revient à l'écran d'origine.
+- « Réinitialiser » remet les valeurs par défaut.
+BACK
+- PUT /api/eleve/preferences : stocké localement et synchronisé. Les
+  préférences sont rechargées à chaque connexion sur un appareil.
+
+---------------------------------------------------------------------
+8. ESPACE ENSEIGNANT
+---------------------------------------------------------------------
+SCENARIO FINAL DE L'ENSEIGNANT
+Mme Traoré se connecte (PC1, PC2) et choisit sa classe et sa matière
+(T1). Elle voit d'un coup d'oeil qui bloque où (T2). Elle traite les
+recommandations : elle lit la raison puis valide, modifie ou refuse
+(T4). Elle regarde les élèves à suivre (T5), consulte la fiche d'un
+élève (T3), vérifie un exercice généré par l'IA (T8), puis génère les
+activités par groupe et les imprime (T6). Elle peut corriger un exercice
+(T7), consulter la banque validée (T9) et ouvrir le graphe de
+compétences (T10).
+
+Menu latéral permanent sur T2 à T9 : Classe, Recommandations, À suivre,
+Groupes, Contenus à vérifier, Banque.
+
+T1. MES CLASSES ET MATIERES
+VOIT
+- Une carte par classe, avec le nom, l'effectif, la série de la classe
+  (A, C ou D) et les matières enseignées.
+- Deux pastilles par carte : le nombre de recommandations à traiter et
+  le nombre d'élèves à suivre.
+- Le bouton « Déconnexion ».
+ACTIONS
+- Choisir une classe et une matière mène à T2.
+- Cliquer sur la pastille « recommandations » mène directement à T4, et
+  la pastille « à suivre » à T5.
+BACK
+- GET /api/enseignant/classes : classes, matières, compteurs.
+- Calcul des compteurs à partir des recommandations en attente et des
+  signaux ouverts.
+
+T2. TABLEAU DE BORD DE LA CLASSE
+VOIT
+- De haut en bas : le bandeau d'état, quatre chiffres clés (nombre
+  d'élèves, recommandations à traiter, élèves à suivre, progression
+  moyenne), la carte de chaleur élèves x compétences, puis un résumé en
+  phrases.
+- La carte de chaleur utilise trois couleurs doublées d'un symbole (à
+  revoir, en cours, maîtrisé). En-têtes fixes pour lire 80 lignes.
+- Des filtres : matière et groupe. La série est fixée par la classe
+  choisie en T1 et s'affiche dans le titre (par exemple « Seconde C,
+  Mathématiques »). Un sélecteur de classe en haut permet de changer de
+  classe. Un tri par compétence ou par nom.
+- Un bouton « Voir le graphe » à côté des filtres (ouvre la fenêtre
+  T10).
+ACTIONS
+- Cliquer sur un élève mène à T3.
+- Cliquer sur une compétence affiche la liste des élèves concernés.
+- Cliquer sur « Voir les recommandations » mène à T4.
+- Cliquer sur « Générer les activités » mène à T6.
+- Cliquer sur « Voir le graphe » ouvre la fenêtre T10.
+- Le menu latéral mène aux autres pages.
+BACK
+- GET /api/classe/{id}/tableau?matiere=&groupe= : matrice de
+  maîtrise (élève x compétence) avec niveau de confiance.
+- Fonction resume_classe() : phrases du type « 22 élèves bloquent sur
+  résoudre une équation, 9 sur les fractions ».
+- Données en cache pour l'affichage hors ligne, avec la date de
+  dernière mise à jour.
+- GET /api/graphe?matiere=&serie= (voir T10).
+
+T3. FICHE ELEVE
+VOIT
+- Le nom, la série, la langue choisie, la dernière activité.
+- La maîtrise par compétence avec niveau de confiance, la courbe de
+  progression, les dernières réponses (question, erreur).
+- Les recommandations passées avec la décision prise, une zone de notes
+  libres.
+ACTIONS
+- « Ajouter une note » enregistre la note (elle peut mettre une
+  recommandation en pause).
+- « Ouvrir la recommandation en cours » mène à T4, sur cette
+  recommandation.
+- « Assigner un exercice » ouvre une fenêtre de choix puis enregistre
+  l'assignation.
+- « Retour » mène à T2.
+BACK
+- GET /api/eleve/{id}/fiche, POST /api/note, POST /api/assignation.
+- Une note de l'enseignant doit être lue par le moteur : la
+  recommandation est suspendue tant que la note est active.
+
+T4. RECOMMANDATIONS A TRAITER (ECRAN CENTRAL)
+VOIT
+- Deux colonnes : la liste des recommandations en attente à gauche (nom,
+  compétence, urgence), le détail à droite.
+- Détail : la proposition en une phrase (« Donner à Koffi 5 exercices
+  sur les fractions de même dénominateur ») ; le bloc « Pourquoi ? »
+  (réponses de l'élève, compétence bloquante, schéma de prérequis) ; le
+  niveau de confiance en mots et en jauge avec sa phrase explicative ;
+  l'aperçu des exercices avec leur étiquette d'origine et leur source.
+- Trois boutons de même poids visuel : Valider, Modifier, Refuser.
+- Un onglet « Historique » et un bouton « Valider toutes celles de
+  confiance élevée ».
+ACTIONS
+- « Valider » : statut « validée », les exercices partent vers l'élève,
+  une confirmation s'affiche, puis la recommandation suivante s'ouvre.
+- « Modifier » : ouvre T7. Après enregistrement, retour à T4 avec le
+  statut « modifiée ».
+- « Refuser » : une petite fenêtre demande le motif (« élève absent ou
+  malade », « je connais cet élève, ce n'est pas le problème »,
+  « autre »). Le statut devient « refusée ».
+- « Valider toutes... » (réservé aux recommandations de confiance
+  élevée) : la liste complète s'affiche avant confirmation, chaque
+  recommandation reste consultable et décochable. Le professeur voit
+  donc chaque recommandation avant de valider.
+- Onglet « Historique » : liste des décisions avec date, auteur, motif,
+  et possibilité d'annuler une décision récente.
+- Si une autre personne ou un autre appareil a déjà traité la
+  recommandation, une fenêtre de conflit propose de garder une version,
+  l'autre, ou de fusionner.
+- Dans le bloc « Pourquoi ? », le schéma de prérequis est cliquable : un
+  clic sur un nœud ouvre la fenêtre du graphe (T10) centrée sur ce
+  nœud.
+- Une recommandation dont le délai est dépassé porte un badge orange
+  « Délai dépassé » dans la liste, et un bandeau dans le détail : « Le
+  parcours standard a été appliqué automatiquement il y a 2 h. Vous
+  pouvez encore valider, modifier ou refuser. » Valider remplace alors
+  le parcours standard par le parcours personnalisé.
+- Une contestation d'élève (F44) apparaît dans la liste avec le badge
+  « Contestation » et son motif. Deux boutons : « Accepter » (les
+  réponses concernées sont écartées du calcul de maîtrise, le
+  diagnostic est recalculé, l'action est journalisée) et « Garder le
+  diagnostic » (un message est envoyé à l'élève). La contestation ne
+  change jamais le diagnostic sans décision de l'enseignant.
+BACK
+- GET /api/recommandations?statut=en_attente.
+- POST /api/recommandation/{id}/decision (action, motif, modifications).
+- Un refus doit être pris en compte par le moteur : ne pas reproposer la
+  même recommandation pendant une période, et ajuster la confiance.
+- Journal de chaque décision (qui, quand, quoi).
+- Gestion de conflit par numéro de version : si la version a changé,
+  réponse « 409 » avec les deux versions.
+
+REGLE : DELAI DE VALIDATION
+- Une recommandation créée après un diagnostic (E3) passe au statut
+  « en attente ».
+- Délai par défaut : 24 heures, réglable par l'administrateur (A1).
+- Valider : le parcours personnalisé est appliqué (E4).
+- Modifier : le parcours modifié est appliqué.
+- Refuser : le parcours standard est appliqué, et la recommandation
+  n'est pas reproposée pendant 7 jours (réglable).
+- Aucune décision dans le délai : le parcours standard est appliqué
+  temporairement, la recommandation reste visible avec le badge
+  « Délai dépassé ».
+- IA indisponible : le parcours standard est appliqué immédiatement.
+- GET /api/recommandations?statut=en_attente&delai_depasse=true.
+- GET /api/contestations?statut=ouverte et
+  POST /api/contestation/{id}/decision (accepter, garder).
+- Tâche planifiée appliquer_parcours_standard_si_delai(), toutes les
+  heures. Chaque application automatique est journalisée.
+
+T5. ELEVES A SUIVRE
+VOIT
+- Une liste triée par niveau de risque (faible, moyen, élevé).
+- Chaque ligne : nom, signaux en pastilles (« 4 échecs sur la même
+  compétence », « Pas connecté depuis 8 jours », « Séances de plus en
+  plus courtes »), niveau de confiance et action proposée (exercice
+  court de reprise, fiche papier, échange de 5 minutes).
+- Une mention en haut : « Ces signaux sont des indices, pas des
+  certitudes. Un élève peut être absent parce qu'il n'a pas accès à un
+  ordinateur. »
+- Un bandeau d'alerte équité, visible seulement si un écart est
+  détecté (voir R2) : « Écart détecté : les élèves [profil A] ont 18
+  points de moins de recommandations validées que les élèves
+  [profil B]. » avec les boutons « Voir l'analyse » et « Ignorer pour
+  cette session ».
+ACTIONS
+- Ouvrir la fiche mène à T3.
+- « Voir l'analyse » ouvre R2 (en lecture seule pour l'enseignant).
+  « Ignorer » masque le bandeau jusqu'à la prochaine connexion.
+- « Je m'en occupe » marque l'élève comme pris en charge.
+- « Fausse alerte » demande un motif puis retire le signal.
+- « Ajouter au groupe de suivi » mène à T6.
+BACK
+- GET /api/signaux, POST /api/signal/{id}/statut.
+- Fonction detecter_signaux(eleve) : règles simples sur la persistance
+  d'échecs, la baisse de maîtrise, la régularité des connexions et la
+  durée des séances.
+- Les « fausses alertes » servent à évaluer la qualité du détecteur et
+  sont comptées dans l'analyse d'équité (R2).
+- GET /api/equite/alertes?classe= : écarts supérieurs à 15 points avec
+  au moins 10 élèves par groupe.
+
+T6. GROUPES ET ACTIVITES DIFFERENCIEES
+VOIT
+- La proposition de 3 ou 4 groupes : nom, effectif, compétence à
+  travailler, activité suggérée. Un groupe réservé « Suivi
+  individuel ».
+- La liste des élèves de chaque groupe, déplaçables par
+  glisser-déposer.
+- Les boutons « Générer les activités », « Modifier l'activité »,
+  « Imprimer les fiches », « Projeter », « Envoyer aux élèves ».
+ACTIONS
+- « Générer » crée les fiches d'activité de chaque groupe (aperçu).
+- « Modifier l'activité » ouvre T7, puis revient à T6.
+- « Imprimer » ouvre une vue d'impression (une page par groupe, lisible
+  en noir et blanc).
+- « Projeter » affiche l'activité en plein écran.
+- « Envoyer aux élèves » affecte l'activité de chaque groupe à ses
+  élèves.
+- Sans connexion, seule l'impression est proposée.
+BACK
+- POST /api/groupes/generer (classe, matière, nombre de groupes) :
+  regroupement des élèves selon leur profil de maîtrise.
+- POST /api/groupes/{id}/activite, GET /api/groupes/{id}/fiche-imprimable
+  (page HTML/CSS pour l'impression).
+- Si l'IA est indisponible, utiliser les activités pré-enregistrées de
+  la banque validée.
+
+T7. MODIFIER UNE ACTIVITE OU UN EXERCICE
+VOIT
+- Un éditeur simple : énoncé, réponse attendue, difficulté de 1 à 5,
+  langue.
+- Un aperçu côté élève à droite.
+- Les boutons « Enregistrer », « Annuler », « Remplacer par un exercice
+  de la banque », « Signaler une erreur ».
+ACTIONS
+- « Enregistrer » revient à l'écran d'origine (T4, T6 ou T8).
+- « Annuler » revient sans changement.
+- « Remplacer... » ouvre la banque (T9) en fenêtre, et l'exercice choisi
+  remplace l'ancien.
+- « Signaler une erreur » enregistre un signalement visible en T8.
+BACK
+- PUT /api/contenu/{id} : crée une nouvelle version (l'ancienne reste
+  consultable).
+- POST /api/contenu/{id}/signalement.
+
+T8. CONTENUS A VERIFIER
+VOIT
+- La liste des contenus générés en attente (exercices, explications,
+  traductions), triés par priorité : sans source, nouveaux, signalés.
+- À l'ouverture d'un élément : le texte généré à gauche ; à droite, les
+  passages de la source qui le justifient, surlignés ; l'indicateur
+  « Sources trouvées : 2 sur 3 affirmations » ; la traduction avec les
+  termes scientifiques signalés.
+- Une affirmation sans source est marquée en orange (« Sans source »).
+ACTIONS
+- « Valider » : le contenu passe dans la banque validée (T9).
+- « Corriger » : ouvre T7.
+- « Rejeter » : le contenu est retiré.
+- « Signaler une erreur de traduction » : enregistre le signalement.
+- Les contenus déjà dans la banque validée n'apparaissent pas ici, pour
+  ne pas surcharger l'enseignant.
+BACK
+- GET /api/contenus?statut=a_verifier, POST /api/contenu/{id}/revue
+  (décision).
+- Pour chaque contenu généré, stocker les passages de la source utilisés
+  (identifiant du passage, score).
+- Fonction verifier_sources(texte) : associe chaque affirmation à un
+  passage du corpus, ou la marque « sans source ».
+
+T9. BANQUE DE CONTENU VALIDE
+VOIT
+- Un tableau avec : titre, matière, compétence, langue, origine (rédigé
+  par un enseignant, généré puis validé, importé d'un manuel), statut
+  (brouillon, validé, rejeté), validé par, date.
+- Des filtres par matière, statut et langue.
+ACTIONS
+- Ouvrir un élément mène à T7 (modifier) ou T8 (revoir).
+- « Retirer de la banque » demande confirmation.
+- La banque de départ est préparée par l'équipe avant la démo, à partir
+  du programme officiel.
+BACK
+- GET /api/banque?matiere=&statut=&langue=.
+- C'est ce corpus que le RAG interroge pour générer du contenu.
+  L'ensemble reste exportable en format ouvert (voir A1).
+
+T10. GRAPHE DE COMPETENCES (FENETRE)
+VOIT
+- Une fenêtre ouverte depuis T2 (« Voir le graphe ») et depuis T4
+  (schéma de prérequis cliquable, centrée sur le nœud cliqué).
+- Un graphe interactif : nœuds = compétences, flèches = prérequis,
+  couleur = état moyen de la classe (toujours doublée d'un symbole :
+  à revoir, en cours, maîtrisé).
+- Un panneau latéral : nom de la compétence, nombre d'élèves bloqués,
+  prérequis directs, compétences dépendantes, exercices disponibles.
+- Un filtre par matière ; la série est celle de la classe.
+- Les boutons « Voir les élèves bloqués » et « Générer une activité sur
+  cette compétence ».
+- Une alternative en liste (pas seulement visuelle) pour le clavier et
+  les lecteurs d'écran.
+ACTIONS
+- Cliquer sur un nœud met à jour le panneau latéral.
+- « Voir les élèves bloqués » ferme la fenêtre et ouvre T2 filtré sur
+  cette compétence ; depuis cette liste, un clic sur un élève ouvre T3.
+- « Générer une activité » ouvre T6 pré-rempli avec la compétence.
+- « Fermer » revient à la page d'origine (T2 ou T4).
+BACK
+- GET /api/graphe?matiere=&serie= : nœuds, prérequis, état moyen par
+  nœud.
+- GET /api/graphe/{competence}/eleves : élèves bloqués sur cette
+  compétence.
+- C'est le graphe du pack de la matière et de la série de la classe
+  (A3), enrichi de l'état de la classe. Données en cache local pour l'affichage hors ligne.
+
+---------------------------------------------------------------------
+9. ESPACE ADMINISTRATEUR ET RESULTATS
+---------------------------------------------------------------------
+SCENARIO FINAL DE L'ADMINISTRATEUR
+Il se connecte (PC1, PC2) et arrive sur le tableau technique (A1). Il
+vérifie la synchronisation, change de modèle d'IA en cas de panne, fait
+une sauvegarde. Il crée les comptes de la classe en important une liste
+(A2) et installe les packs de matière (A3). Pour le jury, il ouvre les
+résultats de l'expérience (R1).
+
+A1. ADMINISTRATION TECHNIQUE
+VOIT
+- Quatre blocs : Synchronisation (appareils connectés, dernière synchro
+  de chacun, modifications en attente, journal des conflits) ; Modèle
+  d'IA (liste des modèles avec état, sélecteur, modèle actuellement
+  utilisé) ; Stockage et sauvegarde (espace utilisé, dernière
+  sauvegarde) ; Données (réel contre simulé).
+- Le menu permet d'aller à A2, A3, R1 et R2.
+- Un bloc « Paramètres pédagogiques » : délai de validation (24 h par
+  défaut) et durée sans reproposition après un refus (7 jours par
+  défaut).
+ACTIONS
+- « Forcer la synchronisation » lance la synchronisation et affiche le
+  bandeau d'état.
+- Cliquer sur un conflit ouvre la fenêtre de conflit (même fenêtre
+  qu'en T4).
+- Changer de modèle d'IA : le choix demande confirmation, le système
+  teste la disponibilité du modèle, bascule, puis tous les bandeaux de
+  l'application se mettent à jour.
+- « Sauvegarder » crée une sauvegarde. « Restaurer » demande
+  confirmation.
+- « Exporter » télécharge les données en CSV ou JSON.
+BACK
+- GET /api/admin/etat, POST /api/admin/sync, PUT /api/admin/modele,
+  POST /api/admin/sauvegarde, GET /api/admin/export?format=.
+- Une interface unique FournisseurIA avec les fonctions generer(),
+  traduire(), verifier(), et trois implémentations : service externe,
+  modèle local, mode sans IA.
+- Un contrôle de santé du fournisseur actif, et une bascule automatique
+  vers le mode sans IA en cas de panne.
+- Le modèle utilisé est enregistré avec chaque contenu généré.
+- Paramètres réglables (délai de validation, durée sans reproposition
+  après refus) enregistrés et journalisés.
+
+A2. GESTION DES COMPTES
+VOIT
+- La liste des comptes (enseignants, puis élèves par classe) avec le
+  rôle, le statut (actif, en attente d'activation, désactivé), la
+  classe, la série, le code d'activation et sa date d'expiration, et la
+  dernière connexion.
+- Un journal des activations et des actions d'administration (qui,
+  quand, appareil).
+- Les boutons « Créer un compte », « Importer une liste de classe
+  (CSV) », « Réinitialiser un code », « Désactiver ».
+- Aucune donnée pédagogique n'apparaît sur cette page.
+ACTIONS
+- « Importer » : un aperçu montre les lignes valides et les erreurs,
+  puis « Confirmer » crée les comptes (jusqu'à 80 d'un coup).
+- Les codes d'activation sont affichés et imprimables (utilisés en
+  PC3).
+- « Réinitialiser » génère un nouveau code d'activation.
+BACK
+- POST /api/admin/comptes, POST /api/admin/comptes/import (validation du
+  format CSV et gestion des doublons).
+- Génération de codes d'activation à usage unique, valables 7 jours,
+  stockés hachés.
+- Journal d'audit : import, génération, réinitialisation,
+  désactivation.
+- POST /api/admin/comptes/{id}/code et
+  POST /api/admin/comptes/{id}/desactiver.
+
+A3. PACKS DE MATIERE
+VOIT
+- La liste des packs installés, une ligne par pack : matière, série
+  (A, C ou D), niveau (seconde), nombre de compétences, nombre
+  d'exercices validés, langues disponibles, version, taille, état de
+  complétude (complet, réduit, squelette).
+- Un filtre par série et par matière en haut de la liste.
+- Pour chaque pack, un aperçu miniature du graphe de compétences
+  (nœuds et flèches) et l'indicateur de version (« v1.2 installé,
+  v1.3 disponible »).
+- Les boutons « Installer un pack », « Activer / Désactiver »,
+  « Exporter ».
+ACTIONS
+- « Installer un pack » : sélection du fichier, vérification du format,
+  aperçu (nombre de compétences et d'exercices), puis « Activer ».
+- « Exporter » télécharge le pack en JSON.
+- « Mettre à jour » : aperçu des changements (nouvelles compétences,
+  exercices modifiés), puis installation.
+- Cliquer sur un nœud de l'aperçu ouvre la fiche de la compétence
+  (contenu, exercices, prérequis).
+- Désactiver un pack le retire de l'écran E1, sans supprimer les données
+  des élèves.
+BACK
+- POST /api/admin/packs/installer avec validation d'un schéma.
+- Un pack contient : compétences, prérequis, exercices, glossaire,
+  langues.
+- Le moteur lit n'importe quel pack sans modification du code.
+- Les packs sont rangés par série puis par matière (voir section 12).
+  A3 parcourt ce dossier et liste les packs trouvés avec leur série et
+  leur état. Aucun socle n'est partagé entre séries.
+- GET /api/packs/{id}/graphe : nœuds et prérequis (JSON ouvert, schéma
+  documenté). Il est utilisé par trouver_lacune() (E3) et
+  choisir_exercice_suivant() (E6), et affiché en T10.
+- GET /api/packs/{id}/version : version installée contre version
+  disponible.
+
+R1. RESULTATS DE L'EXPERIENCE (POUR LE JURY)
+VOIT
+- Une page à 8 blocs dépliables (un seul ouvert à la fois), avec la
+  mention « Données simulées » en haut.
+- Chaque chiffre porte une étiquette de provenance :
+  « Simulé » (orange) pour tout effet pédagogique et toute projection ;
+  « Mesuré en démo » (vert) uniquement pour les mesures techniques du
+  prototype (temps de réponse, durée de synchronisation, taille des
+  données, fonctionnement hors ligne) faites sur la machine de
+  démonstration. Aucun résultat pédagogique n'est présenté comme réel,
+  sauf en cas de pilote autorisé.
+- Bloc 1, Hypothèse principale : « La remédiation ciblée sur les
+  prérequis améliore le taux de maîtrise d'au moins X points par
+  rapport à un parcours linéaire classique, à temps d'apprentissage
+  égal. » Le seuil X est fixé avant de lancer la simulation. Le modèle
+  de simulation décrit comment les élèves apprennent (paramètres
+  écrits) ; il ne doit pas contenir l'effet à démontrer, sinon le
+  résultat est circulaire. Cohortes simulées de 80 élèves (N = 80),
+  répétées avec plusieurs graines aléatoires.
+- Bloc 2, Variables et indicateurs : variable indépendante = type de
+  parcours (adaptatif ou classique). Variables mesurées : taux de
+  maîtrise après test, temps par compétence, taux de réussite sur les
+  prérequis, taux de complétion des exercices, taux de recommandations
+  validées, taux d'abandon.
+- Bloc 3, Comparaison groupe expérimental et groupe témoin : tableau
+  (effectif, moyenne avant, moyenne après, gain, écart-type, intervalle
+  d'incertitude) et graphique en barres. Mention : sur des données
+  simulées, ces statistiques vérifient la cohérence du protocole ; elles
+  ne prouvent pas l'efficacité.
+- Bloc 4, Réel, mesuré et simulé : tableau qui liste ce qui est
+  simulé, ce qui est mesuré en démo et ce qui est projeté.
+- Bloc 5, Coûts : développement, hébergement, exploitation de l'IA,
+  maintenance, formation, connectivité, coût mensuel par apprenant. Une
+  colonne « Hypothèse de calcul » pour chaque ligne (par exemple
+  « hébergement : X par apprenant et par mois x nombre d'apprenants »).
+  Aucun chiffre sans hypothèse écrite. Monnaie d'affichage : FCFA
+  proposé (à confirmer selon le pays), avec bascule possible.
+- Bloc 6, Passage à l'échelle : colonnes 1 000, 100 000 et 1 000 000
+  d'utilisateurs ; coût total, coût par apprenant, consommation
+  énergétique estimée, contraintes d'accessibilité et d'évolutivité,
+  compromis retenus.
+- Bloc 7, Stratégie en cas de baisse de 80 % du budget : un curseur de
+  budget (100 % à 20 %) et un tableau « priorité, fonction, décision
+  (garder, remplacer, couper), justification, effet sur le coût par
+  apprenant ». Lignes de départ :
+    1. Diagnostic par règles : garder (coeur pédagogique, coût nul).
+    2. Remédiation par règles : garder (coeur pédagogique, coût nul).
+    3. Synchronisation différée : garder (continuité des données).
+    4. Banque validée locale : garder (fonctionne hors ligne).
+    5. IA générative externe : couper (coût variable, non essentiel).
+    6. Détection de décrochage par IA : remplacer par des règles.
+    7. Activités différenciées par IA : remplacer par la banque validée.
+    8. Tableau de bord avancé : version simplifiée.
+    9. Hébergement cloud : remplacer par un hébergement local ou
+       régional.
+  Une ligne de synthèse : « Coût par apprenant : avant X, après Y
+  (moins Z %). » Elle est calculée par le modèle de coûts. La stratégie
+  doit atteindre le budget cible : si les économies n'atteignent pas
+  80 %, l'écart restant est affiché avec les mesures complémentaires
+  (déploiement par phases, première vague plus petite, hébergement
+  local, mutualisation).
+- Bloc 8, Limites : échantillon réduit, données simulées, biais de
+  sélection, absence de test longitudinal, dépendance à la qualité du
+  pack de matière, effet de l'IA non mesuré sur de vrais élèves,
+  hypothèses de coûts non vérifiées sur le terrain.
+ACTIONS
+- Chaque bloc se déplie ; ouvrir un bloc ferme les autres.
+- « Afficher : Tout / Simulé / Mesuré en démo » filtre les chiffres.
+- Un sélecteur d'échelle (1 000, 100 000, 1 000 000 d'utilisateurs)
+  recalcule les blocs 5 à 7.
+- Déplacer le curseur de budget met à jour le bloc 7 en temps réel
+  (coût mensuel par apprenant, consommation énergétique estimée,
+  tableau de décisions). C'est une simulation : rien n'est modifié
+  dans le système.
+- « Modifier les paramètres de simulation » (nombre d'élèves, niveau de
+  départ, graine aléatoire) puis « Relancer ».
+- « Exporter les résultats » (JSON ou CSV).
+- « Retour » mène à A1.
+BACK
+- POST /api/experience/lancer (paramètres), GET /api/resultats/experience,
+  GET /api/resultats/couts, GET /api/resultats/echelle?n=1000|100000|
+  1000000, GET /api/resultats/crise?budget=20.
+- Chaque valeur porte sa provenance : source "simulation",
+  "mesure_demo" ou "projection".
+- Fonctions : simuler_cohorte(), comparer_parcours(), calcul_couts(),
+  simuler_budget() (recalcule le tableau de décisions et le coût par
+  apprenant).
+- Graine aléatoire et paramètres enregistrés avec chaque résultat, pour
+  que l'expérience soit reproductible (section 08).
+
+R2. ANALYSE D'EQUITE
+Accès : l'administrateur peut appliquer des mesures ; l'enseignant a un
+accès en lecture seule, depuis le bandeau d'alerte de T5.
+VOIT
+- Un titre : « Comparaison de profils équivalents ». Les élèves
+  comparés ont le même niveau de maîtrise de départ.
+- Un sélecteur de critère : série (A, C, D), langue, niveau de lecture,
+  équipement. Les critères genre et zone (rural, urbain) ne sont
+  proposés que sur les profils simulés.
+- Deux colonnes, « Profil A » et « Profil B », avec : effectif,
+  progression moyenne à niveau de départ équivalent, taux de
+  recommandations validées, taux de refus, taux de « pas compris ».
+- Chaque série ayant ses propres cours, il n'y a pas de compétences
+  communes entre séries : la comparaison entre séries se fait sur ces
+  indicateurs généraux. Une comparaison par compétence n'a de sens que
+  dans une même série (par exemple entre deux langues d'élèves de la
+  même série).
+- Un indicateur d'écart : vert (moins de 5 points), orange (5 à 15
+  points), rouge (plus de 15 points), avec l'intervalle d'incertitude.
+  Un écart n'est signalé que si chaque groupe compte au moins 10
+  élèves.
+- Une phrase automatique : « Écart détecté entre [profil A] et [profil
+  B] sur [indicateur ou compétence] : 18 points. »
+- Un bloc « Mesures correctives proposées » : recalibrer le seuil de
+  maîtrise, revoir le corpus de la compétence, ajouter des exercices
+  dans la langue sous-représentée, alerter les enseignants.
+- Le taux de fausses alertes du détecteur de décrochage (venant de T5).
+- Un bouton « Exporter le rapport d'équité » (JSON ou CSV).
+ACTIONS
+- Choisir un critère recharge la comparaison.
+- Cliquer sur une compétence en écart affiche les élèves concernés ;
+  un clic sur un élève ouvre T3 (lecture).
+- « Appliquer une mesure corrective » (administrateur) : confirmation,
+  puis la mesure est enregistrée et journalisée.
+- « Retour » mène à A1 (administrateur) ou à T5 (enseignant).
+BACK
+- GET /api/equite/comparer?critere=&competence=.
+- GET /api/equite/alertes?classe= (alimente le bandeau de T5).
+- POST /api/equite/mesure (type, compétence, date, auteur).
+- Fonction comparer_profils(critere) : moyennes par groupe, écart et
+  intervalle d'incertitude.
+- Fonction detecter_biais() : signale les écarts supérieurs à 15 points
+  avec au moins 10 élèves par groupe.
+- Journal d'audit de chaque mesure.
+- Contrôle d'accès : enseignant en lecture seule, administrateur en
+  lecture et écriture.
+- Aucune donnée sensible réelle de mineurs n'est collectée pour cette
+  analyse ; les critères sensibles s'appliquent à des profils simulés,
+  étiquetés comme tels.
+
+---------------------------------------------------------------------
+10. ETATS TRANSVERSAUX (A DESSINER UNE SEULE FOIS)
+---------------------------------------------------------------------
+Ces états apparaissent sur plusieurs écrans. Ils portent la démonstration
+des scénarios critiques du jury (isolement, panne d'IA, défaillances
+simultanées).
+
+- En ligne et à jour (toutes pages) : petit point vert, texte « À jour ».
+- Hors ligne (toutes pages) : bandeau orange discret, « Hors ligne. Tes
+  progrès sont gardés sur cet appareil. ». L'utilisateur continue
+  normalement.
+- Synchronisation en cours : bandeau bleu avec animation légère,
+  « Envoi de tes progrès... ».
+- Synchronisation terminée : bandeau vert qui disparaît seul après 4
+  secondes.
+- Synchronisation interrompue : bandeau jaune, « Envoi interrompu. Rien
+  n'est perdu, on réessaiera. », avec le bouton « Réessayer ».
+- Conflit de données (T4, T3, A1) : fenêtre « Deux versions de cette
+  recommandation existent », avec les deux versions côte à côte. Garder
+  l'une, l'autre, ou fusionner.
+- IA indisponible (E5, T4, T6, T8) : mention « Mode sans IA : exercices
+  pré-enregistrés », jamais de page d'erreur.
+- Modèle d'IA remplacé (A1, T4) : petite mention « Modèle : [nom] » à
+  côté de chaque contenu généré.
+- Délai de validation dépassé (E3, T4) : badge orange « Délai dépassé »
+  côté enseignant ; côté élève, message « Le parcours standard est
+  appliqué en attendant la validation de ton professeur ».
+- Alerte équité (T5) : bandeau conditionnel avec « Voir l'analyse » et
+  « Ignorer pour cette session ».
+- Session partagée (PC2, E7) : bouton « Ce n'est pas moi », fermeture
+  automatique après 10 minutes d'inactivité.
+- Chargement (toutes pages) : squelette de page gris, jamais un écran
+  blanc.
+- Liste vide (T2, T4, T5) : phrase positive et action suggérée.
+- Erreur inattendue (toutes pages) : « Un problème est survenu, tes
+  données sont en sécurité » et bouton « Réessayer ».
+
+Règles communes : ne jamais bloquer l'élève à cause d'un état technique ;
+ne jamais utiliser le rouge pour une simple absence de connexion ; chaque
+bandeau doit tenir sur une ligne à 360 px de large.
+
+---------------------------------------------------------------------
+11. LANGUES, ACCESSIBILITE, COMPOSANTS
+---------------------------------------------------------------------
+LANGUES
+- Un sélecteur de langue visible sur tous les écrans élève, qui garde la
+  position de l'élève dans l'exercice.
+- Les termes scientifiques clés s'affichent dans les deux langues côte à
+  côte (glossaire de E5), pour préserver le sens quand la traduction est
+  ambiguë.
+- Prévoir les maquettes avec des textes plus longs que le français et
+  des caractères spéciaux de la langue africaine choisie (accents,
+  lettres spécifiques) : vérifier que la police les affiche.
+
+ACCESSIBILITE
+- Contraste de texte conforme au niveau AA (4,5 pour 1 au minimum) et
+  option « contraste élevé ».
+- Texte de base de 16 px minimum, trois tailles au choix de l'élève.
+- Ne jamais coder une information par la couleur seule : toujours un
+  symbole ou un mot en plus (carte de chaleur, états de maîtrise).
+- Zones cliquables d'au moins 44 x 44 px.
+- Bouton audio sur les questions et les explications ; mode « texte
+  simplifié » pour les élèves qui lisent difficilement.
+- Navigation possible au clavier sur l'espace enseignant.
+- Impression en noir et blanc lisible (fiches de T6).
+
+COMPOSANTS A DESSINER UNE SEULE FOIS
+- Bandeau d'état (en ligne, hors ligne, synchronisation) : 4 variantes,
+  une ligne de haut.
+- Jauge de maîtrise à 3 niveaux : couleur, symbole et mot.
+- Indicateur de confiance (faible, moyenne, élevée) : mot et jauge,
+  jamais un pourcentage seul.
+- Carte de recommandation : titre, raison, confiance, trois boutons.
+- Trio de boutons Valider / Modifier / Refuser : même poids visuel,
+  couleurs distinctes mais pas de rouge agressif.
+- Étiquettes d'origine : « Généré par IA », « Banque validée »,
+  « Rédigé par un enseignant ». Toujours présentes sur un contenu.
+- Étiquettes de provenance des chiffres : « Simulé » (orange) et
+  « Mesuré en démo » (vert). Visibles, jamais masquables.
+- Fenêtre du graphe de compétences (T10) : graphe, panneau latéral et
+  alternative en liste.
+- Badge « Délai dépassé » et bandeau « Alerte équité ».
+- Bouton discret « Ce résultat ne me semble pas juste » et sa fenêtre de
+  motifs (E3, E4).
+- Carte élève : nom, série, dernière activité, niveau de risque.
+- Bouton audio : icône haut-parleur avec état de lecture.
+- Sélecteur de langue : deux boutons, langue active mise en évidence.
+- Sélecteur de matière : tuiles ou onglets.
+
+---------------------------------------------------------------------
+12. POUR L'EQUIPE BACK : DONNEES, FONCTIONS, HORS LIGNE
+---------------------------------------------------------------------
+MODELES DE DONNEES A PREVOIR
+Utilisateur (rôle, langue, préférences), Classe (avec sa série),
+Matière, Compétence (rattachée à un pack, donc à une série),
+Prérequis, Exercice, Contenu (version, origine, statut, sources),
+Réponse, Maîtrise (par élève et par compétence, avec confiance),
+Recommandation (statut, version), Décision (motif, auteur), Signal, Note,
+Groupe, Activité, Pack (matière, série, niveau, complétude),
+JournalDeSynchro, Sauvegarde.
+
+ORGANISATION DES PACKS DE CONTENU
+Chaque série a ses propres cours : un pack indépendant par matière et
+par série, sans socle partagé.
+
+packs/
+  serie_A/
+    mathematiques/
+    francais/
+    histoire_geographie/
+    ...
+  serie_C/
+    mathematiques/
+    physique_chimie/
+    ...
+  serie_D/
+    mathematiques/
+    svt/
+    ...
+
+Fichiers de chaque pack :
+- meta.json : matière, série, niveau (seconde), version, langues, état
+  de complétude (complet, réduit, squelette).
+- competences.json : compétences et prérequis (le graphe).
+- questions.json : questions du test de départ et exercices, avec la
+  compétence visée et la difficulté.
+- explications.json : explications courtes en français et dans la
+  langue africaine.
+- glossaire.json : termes de la matière dans les deux langues.
+Règles :
+- Noms de dossiers sans accents ni espaces.
+- Une seule structure de fichiers pour tous les packs.
+- Chaque question porte le nom de la personne qui l'a relue et la date
+  de validation ; sans cela elle reste « brouillon » et n'est pas
+  montrée aux élèves.
+- Un pack « squelette » s'affiche « En préparation » et n'est pas
+  ouvrable par l'élève.
+- Les matières sont celles de chaque série ; les listes exactes sont à
+  compléter par l'équipe.
+
+FONCTIONS DU MOTEUR (module Python séparé des vues Django)
+choisir_question, maj_maitrise, trouver_lacune,
+choisir_exercice_suivant, detecter_signaux, grouper_eleves,
+verifier_sources, simuler_cohorte, test_biais, calcul_couts,
+comparer_profils, detecter_biais, simuler_budget,
+appliquer_parcours_standard_si_delai (tâche planifiée horaire).
+Le module du moteur doit pouvoir être testé seul, sans Django, et
+tourner dans l'expérience simulée.
+
+ARCHITECTURE SUGGEREE
+- Django + SQLite : comptes, compétences, élèves, réponses,
+  recommandations, décisions.
+- Pages Django (templates HTML/CSS) avec un peu de JavaScript.
+- Hors ligne : service worker pour garder les pages en cache, stockage
+  local (IndexedDB) pour les réponses de l'élève, et une version du
+  calcul de maîtrise en JavaScript pour que l'élève continue de
+  travailler sans serveur.
+- Variante de secours : lancer Django en local sur un ordinateur de
+  l'école, avec les autres postes connectés par le réseau local.
+- Un module ia/ avec l'interface FournisseurIA (service externe, modèle
+  local, mode sans IA).
+
+HORS LIGNE ET SYNCHRONISATION
+- Chaque écriture est enregistrée localement avec un identifiant unique
+  et un horodatage, puis envoyée en lot.
+- Chaque objet modifiable (recommandation, contenu, note) a un numéro de
+  version. Si deux versions existent, le serveur répond « conflit » et
+  l'interface propose la fenêtre de conflit.
+- La synchronisation doit pouvoir être interrompue et reprise sans perte
+  ni doublon.
+
+REGLE A TENIR PARTOUT
+Un contenu généré par l'IA doit toujours porter son modèle, ses sources
+et son statut de validation.
+
+SECURITE ET DONNEES
+- Aucune clé d'API secrète dans le code d'un site public : appeler le
+  service d'IA externe depuis le serveur, jamais depuis le navigateur.
+- Données de mineurs : utiliser uniquement des données simulées sauf
+  autorisation en bonne et due forme. Identifier clairement les données
+  synthétiques.
+- Formats ouverts (CSV, JSON) pour l'export et les packs.
+
+---------------------------------------------------------------------
+13. PRIORITES ET LIVRABLES DU DESIGN
+---------------------------------------------------------------------
+PRIORITE 1 (parcours de démo)
+PC1, PC2, E1, E2, E3, E6, T1, T2, T4, bandeaux d'état hors ligne et
+synchronisation.
+
+PRIORITE 2 (points au jury)
+PC3, E5, T3, T5, T6, T8, T10, A1, A3, R1, R2.
+
+PRIORITE 3 (sommaires ou décrits dans le dossier)
+E4, E7, E8, T7, T9, A2.
+
+CE QUE LES DESIGNERS DOIVENT RENDRE
+1. Un fichier de maquettes avec une page par acteur : Commun, Élève,
+   Enseignant, Administration et résultats, États et composants.
+2. Pour chaque écran de priorité 1 et 2 : version téléphone (360 px)
+   pour l'élève, version ordinateur (1366 x 768 px) pour l'enseignant,
+   avec les états vide, chargement, hors ligne et erreur.
+3. Un prototype cliquable qui enchaîne les 10 étapes du scénario fil
+   rouge.
+4. Un kit d'interface : couleurs et leur usage, typographie, espacements,
+   composants de la section 11.
+5. Les textes d'interface en français, numérotés, prêts à traduire.
+6. Une version imprimable en noir et blanc de la fiche d'activité de T6.
+
+---------------------------------------------------------------------
+14. DECISIONS A CONFIRMER AVANT DE MAQUETTER
+---------------------------------------------------------------------
+[ ] Quelle langue africaine ? (elle détermine la police, la longueur des
+    textes et le glossaire)
+[ ] Liste des matières de seconde pour chaque série (A, C, D), et niveau
+    de complétude visé pour chacune pour la démo (complet, réduit,
+    squelette). Quels chapitres pour les packs complets ?
+[ ] L'activation de compte (PC3) par code remis par l'enseignant ou
+    l'administrateur, plutôt qu'une inscription libre. Proposition
+    retenue, car les élèves sont mineurs et les comptes viennent de la
+    liste de classe.
+[ ] La recommandation est-elle envoyée à l'élève avant ou après
+    validation de l'enseignant ? Hypothèse retenue : l'élève fait
+    d'abord des exercices de révision standard, et la recommandation
+    personnalisée part après validation.
+[ ] Connexion de l'élève par code personnel ou par simple choix de son
+    nom ? (un code protège mieux, un choix de nom est plus rapide sur un
+    ordinateur partagé)
+[ ] Délai de validation par défaut (24 h proposé) et durée sans
+    reproposition après un refus (7 jours proposé).
+[ ] Critères d'équité retenus pour la démo (série, langue, niveau de
+    lecture) et seuil d'alerte (15 points avec au moins 10 élèves par
+    groupe, proposé).
+[ ] Hypothèses du modèle de coûts (hébergement, IA, connectivité,
+    formation, maintenance) : aucune valeur ne doit être affichée sans
+    hypothèse écrite.
+[x] Niveau visé : seconde, séries A, C et D (pas de série B). Décision
+    prise par l'équipe.
+[ ] Répartition des packs entre les membres de l'équipe, avec une
+    personne responsable de la validation de chaque pack.
+[ ] Pays et monnaie d'affichage des coûts (FCFA proposé).
+[ ] Déclaration, dans le dossier, de tous les outils d'IA et composants
+    préexistants utilisés (Claude, DeepSeek, bibliothèques, modèles),
+    comme l'exige la section 10 du cahier. Chaque membre doit pouvoir
+    expliquer le code qu'il présente.
+[ ] Nom et identité visuelle de l'application.
+
+---------------------------------------------------------------------
+15. LIMITES
+---------------------------------------------------------------------
+- C'est un prototype de hackathon. A1, A3 et R1 sont des écrans de
+  démonstration, pas des produits finis.
+- Toutes les données de la démo sont simulées. Ne jamais présenter une
+  simulation comme un résultat réel (risque de disqualification).
+- Seules les matières réellement implémentées doivent être présentées
+  comme fonctionnelles. Les autres sont des perspectives, décrites dans
+  le dossier.
+- En lettres, philosophie et histoire, beaucoup de réponses sont des
+  textes libres, plus difficiles à évaluer automatiquement. Pour le
+  diagnostic, privilégier les QCM et les réponses courtes, et laisser
+  l'enseignant corriger les rédactions.
+- Les signaux de décrochage sont des indices, pas des certitudes : un
+  élève absent peut simplement ne pas avoir accès à un ordinateur.
+- Les chiffres pédagogiques de R1 sont simulés : les statistiques
+  (écart-type, intervalle d'incertitude) servent à vérifier la
+  cohérence du protocole, pas à prouver l'efficacité sur de vrais
+  élèves. Seules les mesures techniques du prototype peuvent être
+  étiquetées « Mesuré en démo ».
+- Les coûts sont des hypothèses écrites, calculées par le modèle de
+  coûts. Aucun chiffre ne doit être affiché sans son hypothèse.
+- Les critères d'équité sensibles (genre, zone) ne sont utilisés que sur
+  des profils simulés ; aucune donnée sensible réelle de mineurs n'est
+  collectée.
+- Couverture pédagogique : le moteur est universel et chaque série a ses
+  packs, mais seuls les packs réellement construits et validés
+  fonctionnent pour la démo. Les packs « squelette » s'affichent « En
+  préparation ». Aucune matière non validée ne doit être présentée
+  comme fonctionnelle.
+- Équité entre séries : sans compétences communes, la comparaison entre
+  séries se fait sur des indicateurs généraux, ce qui limite la finesse
+  de l'analyse de biais.
+- Audio et langue africaine : hors connexion, l'audio repose sur des
+  enregistrements pré-validés et sur le glossaire. Une synthèse vocale
+  libre dans une langue peu dotée numériquement n'est pas garantie sans
+  connexion.
+- Précision du suivi de maîtrise : sur un test court de 8 à 10 questions
+  ou sur un poste partagé, l'estimation est incertaine. L'incertitude
+  est affichée, l'enseignant supervise, et l'élève peut contester
+  (F44).
+- Le système propose, l'enseignant décide.
+
+---------------------------------------------------------------------
+16. CORRESPONDANCE AVEC LE BAREME DU CAHIER DES CHARGES
+---------------------------------------------------------------------
+- Pertinence de la problématique et ancrage africain (10) : sections 1,
+  2, 3 ; E5 (bilingue), E8, scénarios 1 à 3.
+- Innovation scientifique et technologique (15) : F30 (moteur), T10
+  (graphe de compétences), A3 (packs de matière).
+- Adaptation pédagogique et modélisation des connaissances (15) : E2,
+  E3, E6, T2, T4, T5, T10.
+- Fiabilité et contextualisation de l'IA (10) : E5, T4, T8, F32, F33.
+- Architecture logicielle et qualité du prototype (10) : sections 1 et
+  12, A1, A3.
+- Souveraineté numérique et continuité hors ligne (12) : section 10,
+  A1, A3, F31, F33, scénarios 4 et 6.
+- Inclusion et équité algorithmique (10) : R2, T5, E8, section 11,
+  scénario 5.
+- Rigueur scientifique et faisabilité économique (8) : R1 (hypothèse,
+  protocole, coûts, échelle, stratégie à -80 %).
+- Démonstration et défense des choix techniques (10) : section 2
+  (démo et scénarios critiques), sections 13 et 14.

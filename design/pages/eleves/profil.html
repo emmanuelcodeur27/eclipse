@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Profil Élève | SARAH</title>
+  <!-- Repris de codeexple/interface élève/e4-mon-profil-eleve.html -->
+  <link rel="stylesheet" href="../assets/css/eleve.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="profil">
+  <main class="app-shell">
+    <header class="topbar">
+      <a href="acceuil.html" class="icon-btn" aria-label="Retour">&lsaquo;</a>
+      <div class="brand-header">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4" fill="#ffc14d"/>
+            <path d="M4 18c2-4 5-6 8-6s6 2 8 6" stroke="#1fc8ff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12 3v5M3 12h5M16 12h5" stroke="#ff8a1f" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-title">SARAH</span>
+      </div>
+      <span class="status-pill" data-net-status>En ligne</span>
+    </header>
+
+    <section class="card card-glow-orange">
+      <div class="profile-header">
+        <div class="avatar-status-wrap">
+          <div class="avatar" data-student="initials">EL</div>
+          <span class="online-dot"></span>
+        </div>
+        <div>
+          <h2 style="font-size: 1.05rem;" data-student="name">Élève</h2>
+          <p class="muted" id="profMatricule">Matricule</p>
+          <span class="level-tag" data-student="level-badge">Niveau 1 • Débutant</span>
+        </div>
+      </div>
+      <div class="stats-grid-3">
+        <div class="stat-box"><div class="stat-value" style="color: var(--orange);" data-student="mastery">0%</div><div class="stat-label">Maîtrise globale</div></div>
+        <div class="stat-box"><div class="stat-value" style="color: var(--cyan);" data-student="finished-num">0</div><div class="stat-label">Exercices finis</div></div>
+        <div class="stat-box"><div class="stat-value" style="color: var(--cyan);" data-student="todo-num">0</div><div class="stat-label">Sujets à faire</div></div>
+      </div>
+      <div class="profile-actions">
+        <button type="button" class="btn btn-secondary btn-sm" style="width: 100%;" data-profile-action="edit">&#9881;&#65039; <span data-i18n="profil.reglages">Mes réglages</span></button>
+        <button type="button" class="btn btn-secondary btn-sm" style="width: 100%;" data-profile-action="logout" data-i18n="commun.deconnexion">Se déconnecter</button>
+      </div>
+    </section>
+
+    <!-- Ajout (déc. 2026, axe 5) : informations scolaires venant du compte -->
+    <section class="card">
+      <h2 class="card-title" data-i18n="profil.scolarite">Ma scolarité</h2>
+      <div class="info-list" id="profScolarite"></div>
+    </section>
+
+    <!-- Ajout (déc. 2026, axe 5) : résultats enregistrés par le professeur -->
+    <section class="card">
+      <h2 class="card-title" data-i18n="profil.resultats">Mes résultats</h2>
+      <div class="stats-grid-3" style="margin-top:0" id="profResultatsKpi"></div>
+      <div style="margin-top:14px" id="profResultatsCourbe"></div>
+      <div id="profResultatsComp" style="margin-top:12px"></div>
+      <p class="muted" style="margin-top:10px;font-size:.78rem">Résultats des sujets que ton professeur a enregistrés. Seuls toi et ton professeur les voient.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Mes Matières &amp; Niveau <span class="badge badge-info">sur cet appareil</span></h2>
+      <div class="subject-row">
+        <div class="subject-head">
+          <div><div class="list-item-title">Mathématiques</div><div class="muted" id="pctMat_math">0% maîtrise</div></div>
+          <span class="badge badge-simule" id="badgeMat_math">0%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill orange" id="barMat_math"></div></div>
+      </div>
+      <div class="subject-row">
+        <div class="subject-head">
+          <div><div class="list-item-title">Physique-Chimie</div><div class="muted" id="pctMat_physique">0% maîtrise</div></div>
+          <span class="badge badge-info" id="badgeMat_physique">0%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill cyan" id="barMat_physique"></div></div>
+      </div>
+      <div class="subject-row" style="margin-bottom: 0;">
+        <div class="subject-head">
+          <div><div class="list-item-title">Français</div><div class="muted" id="pctMat_francais">0% maîtrise</div></div>
+          <span class="badge badge-simule" id="badgeMat_francais">0%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill orange" id="barMat_francais"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Langue &amp; Accessibilité</h2>
+      <div class="toggle-row">
+        <span>&#127911; Audio bilingue</span>
+        <label class="toggle"><input type="checkbox" id="toggleAudio" /><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span>&#9729;&#65039; Simuler le mode hors-ligne (démo)</span>
+        <label class="toggle toggle-cyan"><input type="checkbox" id="toggleOffline" /><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span>&#128266; Lecture assistée vocale</span>
+        <label class="toggle"><input type="checkbox" id="toggleVoice" /><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span>&#127760; <span data-i18n="lang.titre">Langue de l'interface</span> : <strong data-langue-ui-nom>Français</strong></span>
+        <button type="button" class="btn btn-secondary btn-sm" data-langue-ui data-i18n="commun.modifier">Changer</button>
+      </div>
+      <div class="toggle-row">
+        <span>Aa Taille, contraste, texte simplifié, langue des explications</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-a11y>Ouvrir</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title" data-i18n="profil.referent">Professeur Référent</h2>
+      <div class="teacher-card">
+        <div class="avatar" style="width: 50px; height: 50px; font-size: 1rem;" id="profTeacherInitials">PR</div>
+        <div style="flex: 1;">
+          <div style="font-size: 0.98rem; font-weight: 700;"><span id="profTeacherName">Professeur</span></div>
+          <div class="muted" id="profTeacherMeta"></div>
+          <a href="messages.html" class="btn btn-secondary btn-sm" style="margin-top: 8px; width: 100%;" id="profMsgBtn">&#128172; <span data-i18n="profil.ecrire">Écrire à mon professeur</span> <span class="badge-count" data-msg-nonlus hidden>0</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="icon-btn" data-a11y aria-label="Réglages d'accessibilité" style="position:fixed;right:14px;bottom:84px;z-index:60;font-weight:800;font-size:.85rem">Aa</button>
+  <nav class="bottom-nav">
+    <a href="acceuil.html" class="nav-link"><span>&#127968;</span><span>Accueil</span></a>
+    <a href="exercices.html" class="nav-link"><span>&#9999;&#65039;</span><span>Exercices</span></a>
+    <a href="sujets.html" class="nav-link"><span>&#128229;</span><span>Sujets</span></a>
+    <a href="diagnostic.html" class="nav-link"><span>&#128200;</span><span>Diagnostic</span></a>
+    <a href="profil.html" class="nav-link active"><span>&#128100;</span><span>Profil</span></a>
+  </nav>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/eleve.js"></script>
+</body>
+</html>

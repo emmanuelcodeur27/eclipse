@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarah — Apprends, Comprends, Réussis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          },
+          colors: {
+            navy: {
+              950: '#030718', 900: '#050B2A', 850: '#08124A', 800: '#0B1850',
+              750: '#101F5C', 700: '#16276E', 600: '#1F3484'
+            },
+            amberbrand: { 300: '#FFC07A', 400: '#FFA040', 500: '#FF8A1F', 600: '#E06F08' },
+            tealbrand: { 300: '#7DE8F8', 400: '#38DDF5', 500: '#12D6F5' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { --grad: linear-gradient(90deg, #FF8A1F 0%, #7C5CFF 62%, #12D6F5 100%); }
+    html, body { background: #030718; }
+    body { color: #F8FAFC; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    select option { background: #0a1238; color: #fff; }
+
+    /* Fond commun (connexion + interfaces) */
+    .bg-orbs { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+      background: radial-gradient(120% 80% at 50% 0%, #0a1650 0%, #050b2a 55%, #030718 100%); }
+    .orb { position: absolute; border-radius: 9999px; }
+    .orb-orange { width: 240px; height: 240px; top: -100px; left: -90px;
+      background: radial-gradient(circle at 60% 60%, #FF7A18, #C2410C 55%, transparent 72%); opacity: .85; }
+    .orb-blue { width: 280px; height: 280px; top: -70px; right: -110px;
+      background: radial-gradient(circle at 40% 60%, #2F6BFF, #1B2FA8 55%, transparent 72%); opacity: .8; }
+    .wave { position: absolute; left: -10%; right: -10%; bottom: -70px; height: 150px; border-radius: 50%;
+      border-top: 3px solid rgba(255,138,31,.7); box-shadow: 0 -10px 40px rgba(255,138,31,.35); }
+
+    /* Cartes */
+    .glass-glow { border: 1.5px solid transparent; border-radius: 1.5rem;
+      background: linear-gradient(160deg, #101c52, #0a1238) padding-box,
+                  linear-gradient(135deg, #FF8A1F, #3B5BFF 55%, #12D6F5) border-box;
+      box-shadow: 0 0 30px -6px rgba(70,110,255,.45), 0 0 20px -8px rgba(255,138,31,.4); }
+    .card { border: 1px solid rgba(110,140,255,.22); border-radius: 1.5rem;
+      background: linear-gradient(160deg, rgba(20,32,92,.78), rgba(8,14,46,.9));
+      box-shadow: 0 8px 30px -10px rgba(0,0,0,.6), 0 0 24px -12px rgba(80,120,255,.45); }
+    .card-in { background: rgba(5,10,36,.7); border: 1px solid rgba(110,140,255,.18); border-radius: 1rem; }
+
+    /* Champs & boutons */
+    .field { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border-radius: 9999px;
+      background: rgba(40,55,130,.35); border: 1px solid rgba(130,150,255,.3); }
+    .field input { flex: 1; min-width: 0; background: transparent; outline: none; color: #fff; font-size: .9rem; }
+    .field input::placeholder { color: #9aa6d6; }
+    .field:focus-within { border-color: #FF8A1F; box-shadow: 0 0 0 3px rgba(255,138,31,.15); }
+    .inp { width: 100%; border-radius: .9rem; padding: .65rem .9rem; font-size: .85rem; color: #fff;
+      background: rgba(5,10,36,.7); border: 1px solid rgba(130,150,255,.28); outline: none; }
+    .inp:focus { border-color: #FF8A1F; }
+    .btn-grad { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.25rem;
+      border-radius: 9999px; font-weight: 700; color: #fff; background: var(--grad);
+      box-shadow: 0 10px 28px -10px rgba(255,138,31,.7); transition: transform .15s, filter .15s; }
+    .btn-grad:hover { filter: brightness(1.08); }
+    .btn-grad:active { transform: scale(.98); }
+    .btn-outline { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .8rem 1.25rem;
+      border-radius: 9999px; font-weight: 600; color: #fff; border: 1.5px solid transparent;
+      background: linear-gradient(#070f33, #070f33) padding-box,
+                  linear-gradient(90deg, #FF8A1F, #3B5BFF 60%, #12D6F5) border-box;
+      transition: transform .15s, filter .15s; }
+    .btn-outline:hover { filter: brightness(1.2); }
+    .btn-outline:active { transform: scale(.98); }
+    .sm { padding: .5rem .9rem !important; font-size: .75rem; }
+    .grad-bg { background: var(--grad); }
+    .grad-word { background: linear-gradient(90deg, #FF8A1F, #7C5CFF, #12D6F5); -webkit-background-clip: text;
+      background-clip: text; color: transparent; }
+    .divider { display: flex; align-items: center; gap: .75rem; color: #b6c0ec; font-size: .8rem; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(150,170,255,.25); }
+
+    .role-btn { background: rgba(40,55,130,.35); border: 1px solid rgba(130,150,255,.3); transition: .15s; }
+    .role-btn.active { border-color: #FF8A1F; background: rgba(255,138,31,.12); box-shadow: 0 0 18px -6px rgba(255,138,31,.6); }
+
+    .pill { padding: .5rem .9rem; border-radius: 9999px; font-size: .75rem; font-weight: 600; flex-shrink: 0;
+      color: #cbd5f5; background: rgba(8,18,74,.8); border: 1px solid rgba(130,150,255,.28); transition: .15s; }
+    .pill.active { background: var(--grad); color: #fff; border-color: transparent; font-weight: 700; }
+
+    .switch { width: 3rem; height: 1.75rem; border-radius: 9999px; background: #2a3566; padding: .25rem;
+      display: flex; align-items: center; transition: background .2s; flex-shrink: 0; }
+    .switch span { width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: #fff; transition: transform .2s; }
+    .switch[aria-checked="true"] { background: var(--grad); }
+    .switch[aria-checked="true"] span { transform: translateX(1.25rem); }
+
+    .nav-btn { color: #94a3d8; transition: .15s; }
+    .nav-btn.active { color: #FFA040; background: rgba(255,138,31,.1); }
+
+    .view-panel { animation: fadeSlideUp .24s ease-out; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .progress-bar-fill { transition: width .5s cubic-bezier(.22,1,.36,1); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .subject-card { cursor: pointer; border: 1.5px solid rgba(130,150,255,.25); background: rgba(5,10,36,.6); transition: .15s; }
+    .subject-card.active { border-color: #FF8A1F; background: rgba(255,138,31,.1); }
+  </style>
+</head>
+<body class="selection:bg-amberbrand-500/30">
+  <!-- Fond commun -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-orange"></div><div class="orb orb-blue"></div><div class="wave"></div>
+  </div>
+
+  <!-- Logo (symbole réutilisable) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FF8A1F"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/>
+      </linearGradient>
+    </defs>
+    <symbol id="sarahLogo" viewBox="0 0 200 150">
+      <circle cx="100" cy="62" r="52" fill="none" stroke="url(#gLogo)" stroke-width="2.5" stroke-dasharray="3 4" opacity=".75"/>
+      <path d="M38 28 C28 18 18 22 14 30 C24 28 30 34 40 40 Z" fill="#FFB35C" opacity=".9"/>
+      <path d="M150 34 l12 -6 l10 8 l-4 14 l-10 6 l-8 -10 z" fill="#38BDF8" opacity=".9"/>
+      <g stroke="url(#gLogo)" stroke-width="1.4" fill="none">
+        <path d="M100 30 L80 45 L65 65 L80 82 L100 95 L120 82 L135 65 L120 45 Z"/>
+        <path d="M100 30 L100 62 L100 95 M80 45 L100 62 L120 45 M65 65 L100 62 L135 65 M80 82 L100 62 L120 82"/>
+      </g>
+      <g fill="#FFC27A">
+        <circle cx="100" cy="30" r="3.5"/><circle cx="80" cy="45" r="3.5"/><circle cx="120" cy="45" r="3.5" fill="#5EEAD4"/>
+        <circle cx="65" cy="65" r="3.5"/><circle cx="100" cy="62" r="4.5" fill="#fff"/><circle cx="135" cy="65" r="3.5" fill="#5EEAD4"/>
+        <circle cx="80" cy="82" r="3.5"/><circle cx="120" cy="82" r="3.5" fill="#5EEAD4"/><circle cx="100" cy="95" r="3.5"/>
+      </g>
+      <path d="M30 102 L100 114 L170 102 L162 128 L100 140 L38 128 Z" fill="rgba(20,30,90,.6)" stroke="url(#gLogo)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M100 114 V140" stroke="url(#gLogo)" stroke-width="2.5"/>
+    </symbol>
+  </svg>
+
+  <!-- Toast global -->
+  <div id="toastBanner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[60] w-[92%] max-w-md px-4 py-3 rounded-2xl bg-[#0b1850] border border-amberbrand-500/50 text-slate-100 text-xs sm:text-sm flex items-center justify-between gap-3 shadow-2xl">
+    <div class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amberbrand-400 shrink-0"></span><span id="toastMessage">Action effectuée.</span></div>
+    <button id="toastCloseBtn" type="button" class="text-slate-300 hover:text-white text-xs font-semibold px-2 py-0.5">Fermer</button>
+  </div>
+
+  <!-- ===================== AUTHENTIFICATION ===================== -->
+  <div id="authRoot" class="relative z-10 max-w-md mx-auto min-h-screen px-5 py-8 flex flex-col justify-center">
+    <section id="screen-role" class="auth-screen view-panel text-center space-y-4">
+      <div data-logo></div>
+      <h1 class="text-2xl font-extrabold">Bienvenue sur <span class="text-amberbrand-500">Sarah</span> !</h1>
+      <p class="text-sm text-slate-200 tracking-wide">Apprends &nbsp;•&nbsp; Comprends &nbsp;•&nbsp; Réussis</p>
+      <div class="glass-glow p-4 space-y-3 text-left">
+        <h2 class="text-center text-lg font-bold">Quel est votre statut ?</h2>
+        <button type="button" data-role="student" class="role-btn w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl text-left">
+          <span class="flex items-center gap-3"><span data-icon="cap" data-cls="w-7 h-7"></span>
+            <span><span class="block font-bold">Élève</span><span class="block text-xs text-slate-300">Je suis un apprenant</span></span></span>
+          <span data-icon="chevron" data-cls="w-4 h-4 text-slate-300"></span>
+        </button>
+        <button type="button" data-role="teacher" class="role-btn w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl text-left">
+          <span class="flex items-center gap-3"><span data-icon="board" data-cls="w-7 h-7"></span>
+            <span><span class="block font-bold">Professeur</span><span class="block text-xs text-slate-300">Je suis un enseignant</span></span></span>
+          <span data-icon="chevron" data-cls="w-4 h-4 text-slate-300"></span>
+        </button>
+        <button id="roleContinueBtn" type="button" class="btn-grad w-full"><span data-icon="arrow" data-cls="w-5 h-5"></span>Continuer</button>
+      </div>
+    </section>
+    <div class="flex justify-center gap-10 mt-8 text-indigo-300/60"><span data-icon="book" data-cls="w-10 h-10"></span><span data-icon="cap" data-cls="w-10 h-10"></span></div>
+  </div>
+
+  <!-- ===================== ESPACE ÉLÈVE (provisoire) ===================== -->
+  <div id="studentRoot" class="hidden relative z-10 max-w-md mx-auto min-h-screen px-5 py-8 space-y-4">
+    <div data-logo class="text-center"></div>
+    <div class="glass-glow p-5 space-y-3">
+      <h2 class="text-lg font-extrabold">Bonjour, <span id="stuName" class="grad-word"></span></h2>
+      <p class="text-xs text-slate-300">Matricule : <strong id="stuMatricule" class="text-white"></strong></p>
+      <p id="stuLink" class="text-xs text-slate-300"></p>
+      <div class="card-in p-3 text-xs text-slate-300">L'espace élève complet arrive prochainement. Les sujets envoyés par votre professeur apparaissent ci-dessous.</div>
+      <div id="stuAssignments" class="space-y-2"></div>
+      <button id="stuLogoutBtn" type="button" class="btn-outline w-full"><span data-icon="login" data-cls="w-5 h-5"></span>Se déconnecter</button>
+    </div>
+  </div>
+
+  <!-- ===================== ESPACE PROFESSEUR ===================== -->
+  <div id="appRoot" class="hidden relative z-10 max-w-md md:max-w-3xl lg:max-w-5xl mx-auto min-h-screen flex flex-col pb-24">
+    <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#050b2a]/85 border-b border-indigo-400/15 px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="headerBackBtn" type="button" aria-label="Retour à l'Accueil" class="w-9 h-9 rounded-xl bg-navy-750 hover:bg-navy-600 active:scale-95 border border-indigo-300/25 flex items-center justify-center shrink-0 transition"><span data-icon="back" data-cls="w-4 h-4"></span></button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 id="headerTitle" class="text-base sm:text-lg font-bold tracking-tight truncate">Accueil Enseignant</h1>
+              <span id="offlineBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border shrink-0"></span>
+            </div>
+            <p id="headerSubtitle" class="text-xs text-slate-300 truncate"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="quickSendTopBtn" type="button" class="btn-grad sm hidden sm:flex"><span data-icon="plus" data-cls="w-3.5 h-3.5"></span>Envoyer un sujet</button>
+          <button id="openSuiviQuickBtn" type="button" aria-label="Suivi des envois" class="relative w-9 h-9 rounded-xl bg-navy-750 hover:bg-navy-600 active:scale-95 border border-indigo-300/25 flex items-center justify-center transition text-amberbrand-400">
+            <span data-icon="bell" data-cls="w-4 h-4"></span>
+            <span id="pendingCountDot" class="hidden absolute -top-1 -right-1 min-w-[1rem] h-4 px-1 rounded-full grad-bg text-[10px] font-bold text-white items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-4 sm:px-6 pt-4 space-y-5">
+      <!-- VUE ACCUEIL -->
+      <section id="view-accueil" class="view-panel space-y-5">
+        <div class="glass-glow p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="relative shrink-0">
+                <div id="heroAvatar" class="w-16 h-16 rounded-2xl grad-bg flex items-center justify-center text-xl font-extrabold text-white shadow-md">?</div>
+                <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-[#0a1238]"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 id="heroName" class="text-lg sm:text-xl font-extrabold tracking-tight"></h2>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amberbrand-500/20 text-amberbrand-400 border border-amberbrand-500/40">Professeur</span>
+                </div>
+                <p id="heroSubject" class="text-xs sm:text-sm text-slate-200 font-medium mt-0.5"></p>
+                <p id="heroSchool" class="text-xs text-slate-300 mt-0.5 flex items-center gap-1.5"></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 sm:flex-col sm:items-end">
+              <button id="heroSendSubjectBtn" type="button" class="btn-grad w-full sm:w-auto text-xs sm:text-sm"><span data-icon="send" data-cls="w-4 h-4"></span>Envoyer un sujet</button>
+              <span id="heroSummary" class="hidden sm:inline text-[11px] text-slate-300"></span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-4 pt-4 border-t border-indigo-300/15">
+            <button type="button" data-jump-tab="eleves" class="card-in hover:border-amberbrand-500/40 p-3 text-left transition"><div id="metricClasses" class="text-xl sm:text-2xl font-extrabold">0</div><div class="text-xs text-slate-300 mt-0.5">Classes</div></button>
+            <button type="button" data-jump-tab="eleves" class="card-in hover:border-amberbrand-500/40 p-3 text-left transition"><div id="metricStudents" class="text-xl sm:text-2xl font-extrabold text-amberbrand-400">0</div><div class="text-xs text-slate-300 mt-0.5">Élèves</div></button>
+            <button type="button" data-jump-tab="profil" class="card-in hover:border-tealbrand-500/40 p-3 text-left transition"><div id="metricSubjects" class="text-xl sm:text-2xl font-extrabold text-sky-400">0</div><div class="text-xs text-slate-300 mt-0.5">Sujets validés</div></button>
+            <div class="card-in p-3 text-left"><div id="metricSuccess" class="text-xl sm:text-2xl font-extrabold text-tealbrand-400">0%</div><div class="text-xs text-slate-300 mt-0.5">Taux de réussite</div></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="card p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3.5 gap-2">
+                <div><h3 class="text-sm sm:text-base font-bold">Mes Classes</h3><p class="text-xs text-slate-300">Accès rapide aux listes et diagnostics</p></div>
+                <button id="homeNewClassBtn" type="button" class="btn-grad sm"><span data-icon="plus" data-cls="w-3.5 h-3.5"></span>Nouvelle classe</button>
+              </div>
+              <div id="homeClassesList" class="space-y-2.5"></div>
+            </div>
+            <div class="card p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-amberbrand-400">Diagnostic Élève • Aperçu</span>
+                <button id="openFeaturedBtn" type="button" class="hidden text-xs font-semibold text-tealbrand-400 hover:text-tealbrand-300">Ouvrir fiche complète →</button>
+              </div>
+              <div id="homeDiagPreview"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div class="card p-4 sm:p-5">
+              <h3 class="text-sm sm:text-base font-bold mb-1">Paramètres &amp; Langues</h3>
+              <p class="text-xs text-slate-300 mb-4">Explications bilingues et continuité hors-connexion</p>
+              <div class="space-y-3">
+                <div class="card-in flex items-center justify-between gap-3 p-3">
+                  <div class="flex items-center gap-2.5 min-w-0"><span class="text-base shrink-0">🇨🇮</span>
+                    <div class="min-w-0"><div class="text-xs sm:text-sm font-semibold truncate">Français / Wolof / Dioula</div><div id="langToggleDesc" class="text-[11px] text-slate-300"></div></div></div>
+                  <button id="toggleBilingual" type="button" role="switch" aria-checked="true" class="switch"><span></span></button>
+                </div>
+                <div class="card-in flex items-center justify-between gap-3 p-3">
+                  <div class="flex items-center gap-2.5 min-w-0"><span data-icon="cloud" data-cls="w-4 h-4 text-tealbrand-400 shrink-0"></span>
+                    <div class="min-w-0"><div class="text-xs sm:text-sm font-semibold truncate">Mode Hors-ligne activé</div><div id="offlineToggleDesc" class="text-[11px] text-tealbrand-400"></div></div></div>
+                  <button id="toggleOffline" type="button" role="switch" aria-checked="true" class="switch"><span></span></button>
+                </div>
+                <div class="card-in flex items-center justify-between gap-3 p-3">
+                  <div class="flex items-center gap-2.5 min-w-0"><span data-icon="spark" data-cls="w-4 h-4 text-amberbrand-400 shrink-0"></span>
+                    <div class="min-w-0"><div class="text-xs sm:text-sm font-semibold truncate">IA (Mode de secours)</div><div id="aiToggleDesc" class="text-[11px] text-slate-300"></div></div></div>
+                  <button id="toggleAI" type="button" role="switch" aria-checked="false" class="switch"><span></span></button>
+                </div>
+              </div>
+            </div>
+            <div class="card p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm sm:text-base font-bold">Suivi des envois</h3>
+                <button type="button" data-jump-tab="profil" class="text-xs font-semibold text-amberbrand-400 hover:text-amberbrand-300">Détails suivi →</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 mb-3.5">
+                <div class="card-in p-3"><div class="text-[11px] text-slate-300">Sujets en cours</div><div id="homeActiveSubjectsCount" class="text-xl font-extrabold mt-0.5">0</div></div>
+                <div class="card-in p-3"><div class="text-[11px] text-slate-300">Taux de participation</div><div id="homeParticipationRate" class="text-xl font-extrabold text-tealbrand-400 mt-0.5">0%</div></div>
+              </div>
+              <div id="homeLastAssignment"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VUE ÉLÈVES -->
+      <section id="view-eleves" class="view-panel hidden space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div id="classFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 flex-1"></div>
+          <div class="flex gap-2 shrink-0">
+            <button id="newClassBtn" type="button" class="btn-outline sm">+ Classe</button>
+            <button id="addStudentBtn" type="button" class="btn-grad sm">+ Élève</button>
+          </div>
+        </div>
+        <div id="studentRosterList" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="studentsEmpty" class="hidden card p-6 text-center text-sm text-slate-300"></div>
+        <div id="diagnosticDetailCard" class="hidden card p-4 sm:p-6 space-y-5"></div>
+      </section>
+
+      <!-- VUE SUJETS -->
+      <section id="view-sujets" class="view-panel hidden space-y-5">
+        <div class="card p-4 sm:p-6 space-y-5">
+          <div><h2 class="text-lg font-extrabold">Envoyer un sujet</h2><p class="text-xs text-slate-300">Configurez la classe, les destinataires et les options de remédiation</p></div>
+          <div id="noClassBanner" class="hidden card-in p-4 text-sm text-slate-200 space-y-3">
+            <p>Vous n'avez pas encore de classe. Créez-en une et ajoutez vos élèves pour pouvoir envoyer un sujet.</p>
+            <button id="noClassCreateBtn" type="button" class="btn-grad sm">+ Créer une classe</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div><label for="subjectMatiere" class="block text-xs font-semibold text-slate-200 mb-1.5">Matière</label>
+              <input id="subjectMatiere" type="text" class="inp" placeholder="Ex : Mathématiques" /></div>
+            <div><label for="subjectClasse" class="block text-xs font-semibold text-slate-200 mb-1.5">Classe</label>
+              <select id="subjectClasse" class="inp"></select></div>
+            <div><label for="subjectDestinataires" class="block text-xs font-semibold text-slate-200 mb-1.5">Destinataires</label>
+              <select id="subjectDestinataires" class="inp"></select></div>
+          </div>
+          <div class="space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-200">Type de sujet</div>
+            <div id="subjectTypeCards" class="space-y-3"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="sm:col-span-2"><label for="subjectTitle" class="block text-xs font-semibold text-slate-200 mb-1.5">Titre du sujet</label>
+              <input id="subjectTitle" type="text" class="inp" placeholder="Ex : Calculs et fractions" /></div>
+            <div class="sm:col-span-2"><label for="subjectCompetence" class="block text-xs font-semibold text-slate-200 mb-1.5">Compétence visée</label>
+              <input id="subjectCompetence" type="text" class="inp" placeholder="Ex : Fractions" /></div>
+            <div><label for="subjectExos" class="block text-xs font-semibold text-slate-200 mb-1.5">Nombre d'exercices</label>
+              <input id="subjectExos" type="number" min="1" max="30" value="5" class="inp" /></div>
+            <div><label for="subjectNiveau" class="block text-xs font-semibold text-slate-200 mb-1.5">Niveau</label>
+              <select id="subjectNiveau" class="inp"><option value="1">Niveau 1</option><option value="2">Niveau 2</option><option value="3">Niveau 3</option></select></div>
+          </div>
+          <div class="card-in p-4 space-y-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-200">Options</div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-xs sm:text-sm font-medium">Délai de réponse</span>
+              <div class="flex items-center gap-2">
+                <select id="subjectDelay" class="inp !w-auto !py-1.5"><option value="24">24h</option><option value="48" selected>48h</option><option value="72">72h</option><option value="168">7 jours</option></select>
+                <button id="optDeadlineBtn" type="button" role="switch" aria-checked="true" class="switch"><span></span></button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between"><span class="text-xs sm:text-sm font-medium">Autoriser mode hors-ligne</span>
+              <button id="optOfflineBtn" type="button" role="switch" aria-checked="false" class="switch"><span></span></button></div>
+            <div class="flex items-center justify-between"><span class="text-xs sm:text-sm font-medium">Explications bilingues (audio FR/Wolof/Dioula)</span>
+              <button id="optBilingualBtn" type="button" role="switch" aria-checked="true" class="switch"><span></span></button></div>
+            <div><label for="teacherInstructionInput" class="block text-xs font-semibold text-slate-200 mb-1.5">Consigne de l'enseignant</label>
+              <input id="teacherInstructionInput" type="text" class="inp" placeholder="Ex : Révisez la vidéo explicative avant de faire les exercices" /></div>
+          </div>
+          <button id="confirmSendSubjectBtn" type="button" class="btn-grad w-full text-sm"><span data-icon="send" data-cls="w-4 h-4"></span>Envoyer le sujet aux élèves</button>
+        </div>
+      </section>
+
+      <!-- VUE PROFIL & SUIVI -->
+      <section id="view-profil" class="view-panel hidden space-y-5">
+        <div class="glass-glow p-4 sm:p-5">
+          <div class="flex items-center gap-3.5">
+            <div id="profAvatar" class="w-14 h-14 rounded-2xl grad-bg flex items-center justify-center text-lg font-extrabold shrink-0">?</div>
+            <div class="min-w-0">
+              <h2 id="profName" class="text-base sm:text-lg font-extrabold truncate"></h2>
+              <p id="profEmail" class="text-xs text-slate-300 truncate"></p>
+              <p id="profMeta" class="text-xs text-slate-300 truncate"></p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 mt-4">
+            <button id="editProfileBtn" type="button" class="btn-outline sm"><span data-icon="pencil" data-cls="w-4 h-4"></span>Modifier le profil</button>
+            <button id="logoutBtn" type="button" class="btn-outline sm"><span data-icon="login" data-cls="w-4 h-4"></span>Se déconnecter</button>
+          </div>
+        </div>
+
+        <div class="card p-4 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div><h2 class="text-lg font-extrabold">Suivi des envois</h2><p class="text-xs text-slate-300">Progression des rendus et activités des classes</p></div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-tealbrand-500/15 text-tealbrand-400 border border-tealbrand-500/30">Temps réel</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="card-in p-3.5"><div class="text-xs text-slate-300">Sujets en cours</div><div id="trackingInProgressCount" class="text-2xl font-extrabold mt-0.5">0</div></div>
+            <div class="card-in p-3.5"><div class="text-xs text-slate-300">Taux de participation</div><div id="trackingParticipationPct" class="text-2xl font-extrabold text-tealbrand-400 mt-0.5">0%</div></div>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <button type="button" data-status-filter="ALL" class="status-pill pill active">Tout</button>
+            <button type="button" data-status-filter="EN_COURS" class="status-pill pill">En cours</button>
+            <button type="button" data-status-filter="TERMINE" class="status-pill pill">Terminés</button>
+            <button type="button" data-status-filter="RETARD" class="status-pill pill">En retard</button>
+          </div>
+          <div id="assignmentsFeedList" class="space-y-3"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav aria-label="Navigation principale" class="fixed bottom-0 inset-x-0 z-40 backdrop-blur-xl bg-[#030718]/90 border-t border-indigo-400/15">
+      <div class="max-w-md md:max-w-3xl lg:max-w-5xl mx-auto grid grid-cols-4 px-2 py-1.5">
+        <button type="button" data-nav-tab="accueil" class="nav-btn active flex flex-col items-center justify-center py-2 px-1 rounded-2xl"><span data-icon="home" data-cls="w-5 h-5 mb-0.5"></span><span class="text-[11px] font-bold">Accueil</span></button>
+        <button type="button" data-nav-tab="eleves" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl"><span data-icon="users" data-cls="w-5 h-5 mb-0.5"></span><span class="text-[11px] font-semibold">Élèves</span></button>
+        <button type="button" data-nav-tab="sujets" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl"><span data-icon="send" data-cls="w-5 h-5 mb-0.5"></span><span class="text-[11px] font-semibold">Sujets</span></button>
+        <button type="button" data-nav-tab="profil" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl"><span data-icon="user" data-cls="w-5 h-5 mb-0.5"></span><span class="text-[11px] font-semibold">Profil</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Fenêtre modale générique -->
+  <div id="modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="glass-glow w-full max-w-md p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between"><h3 id="modalTitle" class="text-base font-bold"></h3>
+        <button id="modalClose" type="button" class="text-slate-300 hover:text-white text-sm font-bold px-2 py-1">✕</button></div>
+      <div id="modalBody" class="space-y-3"></div>
+      <p id="modalError" class="hidden text-xs text-rose-300"></p>
+      <div class="flex justify-end gap-2">
+        <button id="modalCancel" type="button" class="btn-outline sm">Annuler</button>
+        <button id="modalConfirm" type="button" class="btn-grad sm">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================= CONSTANTES ========================= */
+    const DB_KEY = 'sarah_db_v1';
+    const SESSION_KEY = 'sarah_session_v1';
+
+    const ICONS = {
+      user: 'M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z',
+      mail: 'M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75',
+      lock: 'M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z',
+      id: 'M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z',
+      eye: 'M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178zM15 12a3 3 0 11-6 0 3 3 0 016 0z',
+      eyeoff: 'M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88',
+      userplus: 'M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM3 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 019.374 21c-2.331 0-4.512-.645-6.374-1.766z',
+      login: 'M8.25 9V5.25A2.25 2.25 0 0110.5 3h6a2.25 2.25 0 012.25 2.25v13.5A2.25 2.25 0 0116.5 21h-6a2.25 2.25 0 01-2.25-2.25V15M12 9l3 3m0 0l-3 3m3-3H2.25',
+      arrow: 'M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3',
+      chevron: 'M8.25 4.5l7.5 7.5-7.5 7.5',
+      back: 'M15.75 19.5L8.25 12l7.5-7.5',
+      plus: 'M12 4.5v15m7.5-7.5h-15',
+      cap: 'M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5',
+      board: 'M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6',
+      book: 'M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25',
+      bell: 'M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0',
+      send: 'M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5',
+      cloud: 'M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z',
+      spark: 'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z',
+      pencil: 'M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z',
+      home: 'M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25',
+      users: 'M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z',
+      pin: 'M15 10.5a3 3 0 11-6 0 3 3 0 016 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z',
+      warn: 'M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z'
+    };
+
+    function icon(name, cls) {
+      return '<svg class="' + (cls || 'w-5 h-5') + '" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="' + (ICONS[name] || '') + '"/></svg>';
+    }
+
+    const AUTH = {
+      'teacher-signup': {
+        role: 'teacher', mode: 'signup',
+        title: 'Créer un <span class="grad-word">compte</span>', sub: 'Espace Professeur',
+        fields: [
+          { name: 'name', type: 'text', label: 'Nom complet', icon: 'user', ac: 'name' },
+          { name: 'email', type: 'email', label: 'Email', icon: 'mail', ac: 'email' },
+          { name: 'password', type: 'password', label: 'Mot de passe', icon: 'lock', ac: 'new-password' },
+          { name: 'confirm', type: 'password', label: 'Confirmer le mot de passe', icon: 'lock', ac: 'new-password' }
+        ],
+        primary: "S'inscrire", primaryIcon: 'userplus', secondary: 'Se connecter', secondaryIcon: 'login', switchTo: 'teacher-login'
+      },
+      'teacher-login': {
+        role: 'teacher', mode: 'login',
+        title: 'Bienvenue sur <span class="text-amberbrand-500">Sarah</span> !', sub: 'Espace Professeur',
+        fields: [
+          { name: 'email', type: 'email', label: 'Email', icon: 'mail', ac: 'email' },
+          { name: 'password', type: 'password', label: 'Mot de passe', icon: 'lock', ac: 'current-password' }
+        ],
+        primary: 'Se connecter', primaryIcon: 'login', secondary: "S'inscrire", secondaryIcon: 'userplus', switchTo: 'teacher-signup'
+      },
+      'student-login': {
+        role: 'student', mode: 'login',
+        title: 'Bienvenue sur <span class="text-amberbrand-500">Sarah</span> !', sub: 'Espace Élève',
+        fields: [
+          { name: 'matricule', type: 'text', label: 'Matricule', icon: 'id', ac: 'username' },
+          { name: 'password', type: 'password', label: 'Mot de passe', icon: 'lock', ac: 'current-password' }
+        ],
+        primary: 'Se connecter', primaryIcon: 'login', secondary: "S'inscrire", secondaryIcon: 'userplus', switchTo: 'student-signup'
+      },
+      'student-signup': {
+        role: 'student', mode: 'signup',
+        title: 'Créer un <span class="grad-word">compte</span> !', sub: 'Espace Élève',
+        fields: [
+          { name: 'name', type: 'text', label: 'Nom complet', icon: 'user', ac: 'name' },
+          { name: 'matricule', type: 'text', label: 'Matricule', icon: 'id', ac: 'username' },
+          { name: 'password', type: 'password', label: 'Mot de passe', icon: 'lock', ac: 'new-password' },
+          { name: 'confirm', type: 'password', label: 'Confirmer le mot de passe', icon: 'lock', ac: 'new-password' }
+        ],
+        primary: "S'inscrire", primaryIcon: 'userplus', secondary: 'Se connecter', secondaryIcon: 'login', switchTo: 'student-login'
+      }
+    };
+
+    const TYPES = {
+      remediation: { label: 'Sujet de remédiation', niveau: '1', exos: 5, hint: 'Explications bilingues audio FR/Wolof/Dioula' },
+      evaluation: { label: "Devoir d'évaluation", niveau: '2', exos: 4, hint: 'Évaluation notée sur 20' },
+      consolidation: { label: 'Sujet de consolidation', niveau: '1', exos: 3, hint: 'Exercices simples pour fixer les acquis' }
+    };
+
+    const TONES = [
+      'bg-orange-500/15 border-orange-500/30 text-orange-400',
+      'bg-cyan-500/15 border-cyan-500/30 text-cyan-300',
+      'bg-indigo-500/20 border-indigo-400/30 text-indigo-300',
+      'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
+    ];
+
+    /* ========================= UTILITAIRES ========================= */
+    const $ = (s, r) => (r || document).querySelector(s);
+    const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const uid = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const initials = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join('') || '?';
+    const fmtDate = (ts) => new Date(ts).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+    async function hashPw(pw) {
+      const data = 'sarah::' + pw;
+      try {
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(data));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) { /* repli ci-dessous */ }
+      return 'x' + btoa(unescape(encodeURIComponent(data)));
+    }
+
+    /* ========================= BASE DE DONNÉES LOCALE ========================= */
+    function defaultDB() { return { teachers: [], students: [], classes: [], assignments: [] }; }
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) return Object.assign(defaultDB(), JSON.parse(raw));
+      } catch (e) { /* ignore */ }
+      return defaultDB();
+    }
+    let db = loadDB();
+    function saveDB() {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+      catch (e) { showToast('Stockage local indisponible : les données ne seront pas conservées.'); }
+    }
+    function mutate(fn) { db = loadDB(); const r = fn(db); saveDB(); return r; }
+
+    function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) { return null; } }
+    function setSession(s) { if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); }
+    function me() { const s = getSession(); return s && s.role === 'teacher' ? (db.teachers.find((t) => t.id === s.id) || null) : null; }
+    function meStudent() { const s = getSession(); return s && s.role === 'student' ? (db.students.find((x) => x.id === s.id) || null) : null; }
+
+    const myClasses = () => { const t = me(); return t ? db.classes.filter((c) => c.teacherId === t.id) : []; };
+    const myStudents = () => { const t = me(); return t ? db.students.filter((s) => s.teacherId === t.id) : []; };
+    const myAssignments = () => { const t = me(); return t ? db.assignments.filter((a) => a.teacherId === t.id) : []; };
+
+    /* ========================= LOGIQUE MÉTIER ========================= */
+    function levelOf(pct) {
+      if (pct < 50) return { status: 'Lacune', badge: 'bg-rose-500/20 text-rose-300 border-rose-500/30', bar: 'bg-rose-500' };
+      if (pct < 75) return { status: 'En cours', badge: 'bg-amber-500/20 text-amber-300 border-amber-500/30', bar: 'bg-amberbrand-500' };
+      return { status: 'Maîtrisé', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', bar: 'bg-emerald-400' };
+    }
+    function weakest(s) {
+      const e = Object.entries(s.competences || {});
+      if (!e.length) return null;
+      return e.sort((a, b) => a[1] - b[1])[0];
+    }
+    function applyResultTo(d, studentId, assignmentId, competence, pct) {
+      const s = d.students.find((x) => x.id === studentId);
+      if (!s) return false;
+      pct = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+      s.competences = s.competences || {};
+      const prev = s.competences[competence];
+      s.competences[competence] = prev == null ? pct : Math.round((prev + pct) / 2);
+      const vals = Object.values(s.competences);
+      s.score = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+      if (s.startScore == null) s.startScore = pct;
+      s.history = (s.history || []).concat(s.score).slice(-12);
+      s.results = (s.results || []).concat({ assignmentId: assignmentId || null, competence: competence, pct: pct, date: Date.now() });
+      if (assignmentId) {
+        const a = d.assignments.find((x) => x.id === assignmentId);
+        if (a) { a.submissions = a.submissions || {}; a.submissions[studentId] = { pct: pct, date: Date.now() }; }
+      }
+      return true;
+    }
+    const submittedCount = (a) => Object.keys(a.submissions || {}).length;
+    function statusOf(a) {
+      const total = a.recipientIds.length, sub = submittedCount(a);
+      if (total > 0 && sub >= total) return 'TERMINE';
+      if (a.deadlineAt && Date.now() > a.deadlineAt) return 'RETARD';
+      return 'EN_COURS';
+    }
+    const progressOf = (a) => (a.recipientIds.length ? Math.round(submittedCount(a) / a.recipientIds.length * 100) : 0);
+    function participationRate(list) {
+      const total = list.reduce((n, a) => n + a.recipientIds.length, 0);
+      const sub = list.reduce((n, a) => n + submittedCount(a), 0);
+      return total ? Math.round(sub / total * 100) : 0;
+    }
+    function successRate(studs) {
+      const res = studs.flatMap((s) => s.results || []);
+      return res.length ? Math.round(res.filter((r) => r.pct >= 50).length / res.length * 100) : 0;
+    }
+    function classAvg(classId) {
+      const l = myStudents().filter((s) => s.classId === classId && (s.results || []).length);
+      return l.length ? Math.round(l.reduce((n, s) => n + s.score, 0) / l.length) : 0;
+    }
+    function classLacune(classId) {
+      const map = {};
+      myStudents().filter((s) => s.classId === classId).forEach((s) => {
+        Object.entries(s.competences || {}).forEach(([k, v]) => { (map[k] = map[k] || []).push(v); });
+      });
+      const e = Object.entries(map).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length]).sort((a, b) => a[1] - b[1]);
+      if (!e.length) return 'Aucune donnée';
+      return e[0][1] < 50 ? 'Lacune prioritaire : ' + e[0][0] : 'Aucune lacune critique';
+    }
+    function resolveRecipients(classId, sel) {
+      const studs = myStudents().filter((s) => s.classId === classId);
+      if (sel === 'all') return studs.map((s) => s.id);
+      if (sel === 'lacune') return studs.filter((s) => { const w = weakest(s); return w && w[1] < 50; }).map((s) => s.id);
+      if (sel && sel.indexOf('stu:') === 0) return studs.filter((s) => s.id === sel.slice(4)).map((s) => s.id);
+      return [];
+    }
+
+    /* API publique pour le futur espace élève */
+    window.SarahAPI = {
+      getDB: () => loadDB(),
+      assignmentsFor: (studentId) => loadDB().assignments.filter((a) => a.recipientIds.indexOf(studentId) !== -1),
+      submitResult: function (o) {
+        // o = { assignmentId, studentId, pct, competence? }
+        return mutate((d) => {
+          const a = d.assignments.find((x) => x.id === o.assignmentId);
+          const comp = o.competence || (a && a.competence) || 'Général';
+          return applyResultTo(d, o.studentId, o.assignmentId, comp, o.pct);
+        });
+      }
+    };
+
+    /* ========================= ÉTAT ========================= */
+    const state = {
+      tab: 'accueil', classFilter: 'ALL', studentId: null, statusFilter: 'ALL',
+      subjectType: 'remediation', authRole: null,
+      toggles: { bilingual: true, offline: true, ai: false }
+    };
+
+    /* ========================= TOAST & MODALE ========================= */
+    function showToast(msg) {
+      const b = $('#toastBanner'); if (!b) return;
+      $('#toastMessage').textContent = msg;
+      b.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => b.classList.add('hidden'), 4000);
+    }
+    let modalHandler = null;
+    function openModal(o) {
+      $('#modalTitle').textContent = o.title;
+      $('#modalBody').innerHTML = o.body;
+      $('#modalConfirm').textContent = o.confirmLabel || 'Enregistrer';
+      $('#modalError').classList.add('hidden');
+      modalHandler = o.onConfirm || null;
+      $('#modal').classList.remove('hidden');
+      const first = $('#modalBody input, #modalBody select, #modalBody textarea');
+      if (first) setTimeout(() => first.focus(), 50);
+    }
+    function closeModal() { $('#modal').classList.add('hidden'); modalHandler = null; }
+    function modalConfirm() {
+      const r = modalHandler ? modalHandler($('#modalBody')) : true;
+      if (typeof r === 'string') {
+        const e = $('#modalError'); e.textContent = r; e.classList.remove('hidden');
+        return;
+      }
+      closeModal();
+    }
+
+    /* ========================= AFFICHAGE DES RACINES ========================= */
+    function showRoot(name) {
+      $('#authRoot').classList.toggle('hidden', name !== 'auth');
+      $('#appRoot').classList.toggle('hidden', name !== 'app');
+      $('#studentRoot').classList.toggle('hidden', name !== 'student');
+      window.scrollTo({ top: 0 });
+    }
+    function showAuth(key) {
+      $$('.auth-screen').forEach((s) => s.classList.toggle('hidden', s.id !== 'screen-' + key));
+      $$('[data-err]').forEach((e) => { e.textContent = ''; e.classList.add('hidden'); });
+      showRoot('auth');
+    }
+
+    /* ========================= ÉCRANS DE CONNEXION ========================= */
+    function logoHTML() {
+      return '<svg viewBox="0 0 200 150" class="w-40 h-32 mx-auto drop-shadow-[0_0_18px_rgba(255,138,31,.45)]"><use href="#sarahLogo"/></svg>' +
+        '<div class="font-serif text-4xl font-extrabold tracking-wide text-white -mt-1">SARAH</div>' +
+        '<div class="h-[3px] w-36 mx-auto rounded-full grad-bg mt-1"></div>';
+    }
+    function renderAuthScreens() {
+      const root = $('#authRoot');
+      const deco = root.querySelector('.flex.justify-center.gap-10');
+      Object.keys(AUTH).forEach((key) => {
+        const cfg = AUTH[key];
+        const fields = cfg.fields.map((f) =>
+          '<label class="field">' + icon(f.icon, 'w-5 h-5 shrink-0 text-white') +
+          '<input name="' + f.name + '" type="' + f.type + '" placeholder="' + f.label + '" autocomplete="' + f.ac + '" />' +
+          (f.type === 'password' ? '<button type="button" data-eye class="text-slate-300 shrink-0" aria-label="Afficher le mot de passe">' + icon('eyeoff', 'w-5 h-5') + '</button>' : '') +
+          '</label>').join('');
+        const sec = document.createElement('section');
+        sec.id = 'screen-' + key;
+        sec.className = 'auth-screen hidden view-panel text-center space-y-4';
+        sec.innerHTML =
+          '<div class="text-left"><button type="button" data-auth-back class="inline-flex items-center gap-1 text-xs text-slate-300 hover:text-white">' + icon('back', 'w-4 h-4') + 'Retour</button></div>' +
+          '<div>' + logoHTML() + '</div>' +
+          '<h1 class="text-2xl font-extrabold">' + cfg.title + '</h1>' +
+          '<p class="text-sm text-slate-200">' + cfg.sub + '</p>' +
+          '<form data-auth="' + key + '" novalidate class="glass-glow p-4 space-y-3 text-left">' + fields +
+          '<p data-err class="hidden text-xs text-rose-300 px-2"></p>' +
+          '<button type="submit" class="btn-grad w-full">' + icon(cfg.primaryIcon, 'w-5 h-5') + cfg.primary + '</button>' +
+          '<div class="divider">ou</div>' +
+          '<button type="button" data-switch="' + cfg.switchTo + '" class="btn-outline w-full">' + icon(cfg.secondaryIcon, 'w-5 h-5') + cfg.secondary + '</button>' +
+          '</form>';
+        root.insertBefore(sec, deco);
+      });
+
+      $$('[data-eye]').forEach((btn) => btn.addEventListener('click', () => {
+        const inp = btn.parentElement.querySelector('input');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.innerHTML = icon(show ? 'eye' : 'eyeoff', 'w-5 h-5');
+      }));
+      $$('[data-switch]').forEach((btn) => btn.addEventListener('click', () => showAuth(btn.dataset.switch)));
+      $$('[data-auth-back]').forEach((btn) => btn.addEventListener('click', () => showAuth('role')));
+      $$('form[data-auth]').forEach((f) => f.addEventListener('submit', (e) => { e.preventDefault(); handleAuth(f.dataset.auth, f); }));
+    }
+
+    function authError(form, msg) {
+      const e = form.querySelector('[data-err]');
+      e.textContent = msg; e.classList.remove('hidden');
+    }
+
+    async function handleAuth(key, form) {
+      const cfg = AUTH[key];
+      const v = (n) => (form.elements[n] ? form.elements[n].value : '');
+      const pw = v('password');
+      if (cfg.role === 'teacher') {
+        const email = v('email').trim().toLowerCase();
+        if (cfg.mode === 'signup') {
+          const name = v('name').trim();
+          if (name.length < 3) return authError(form, 'Entrez votre nom complet (3 caractères minimum).');
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return authError(form, 'Adresse email invalide.');
+          if (pw.length < 6) return authError(form, 'Le mot de passe doit contenir au moins 6 caractères.');
+          if (pw !== v('confirm')) return authError(form, 'Les mots de passe ne correspondent pas.');
+          const h = await hashPw(pw);
+          const res = mutate((d) => {
+            if (d.teachers.some((t) => t.email === email)) return { error: 'Un compte existe déjà avec cet email.' };
+            const t = { id: uid('t_'), name: name, email: email, passHash: h, school: '', subject: '', settings: { bilingual: true, offline: true, ai: false }, createdAt: Date.now() };
+            d.teachers.push(t);
+            return { id: t.id };
+          });
+          if (res.error) return authError(form, res.error);
+          setSession({ role: 'teacher', id: res.id });
+          form.reset();
+          enterApp();
+          showToast('Compte créé. Bienvenue, ' + name + ' !');
+        } else {
+          if (!email || !pw) return authError(form, 'Renseignez votre email et votre mot de passe.');
+          db = loadDB();
+          const t = db.teachers.find((x) => x.email === email);
+          if (!t || t.passHash !== await hashPw(pw)) return authError(form, 'Email ou mot de passe incorrect.');
+          setSession({ role: 'teacher', id: t.id });
+          form.reset();
+          enterApp();
+          showToast('Connexion réussie. Bonjour, ' + t.name + ' !');
+        }
+      } else {
+        const mat = v('matricule').trim().toUpperCase();
+        if (cfg.mode === 'signup') {
+          const name = v('name').trim();
+          if (name.length < 3) return authError(form, 'Entrez votre nom complet (3 caractères minimum).');
+          if (mat.length < 3) return authError(form, 'Entrez un matricule valide.');
+          if (pw.length < 6) return authError(form, 'Le mot de passe doit contenir au moins 6 caractères.');
+          if (pw !== v('confirm')) return authError(form, 'Les mots de passe ne correspondent pas.');
+          const h = await hashPw(pw);
+          const res = mutate((d) => {
+            let s = d.students.find((x) => x.matricule === mat);
+            if (s && s.claimed) return { error: 'Ce matricule est déjà inscrit. Utilisez « Se connecter ».' };
+            if (!s) {
+              s = { id: uid('s_'), matricule: mat, name: name, passHash: h, claimed: true, teacherId: null, classId: null, startScore: null, score: 0, history: [], competences: {}, results: [], notes: [], createdAt: Date.now() };
+              d.students.push(s);
+            } else { s.name = name; s.passHash = h; s.claimed = true; }
+            return { id: s.id };
+          });
+          if (res.error) return authError(form, res.error);
+          setSession({ role: 'student', id: res.id });
+          form.reset();
+          enterStudent();
+          showToast('Compte élève créé.');
+        } else {
+          if (!mat || !pw) return authError(form, 'Renseignez votre matricule et votre mot de passe.');
+          db = loadDB();
+          const s = db.students.find((x) => x.matricule === mat && x.claimed);
+          if (!s || s.passHash !== await hashPw(pw)) return authError(form, 'Matricule ou mot de passe incorrect.');
+          setSession({ role: 'student', id: s.id });
+          form.reset();
+          enterStudent();
+        }
+      }
+    }
+
+    function logout() {
+      setSession(null);
+      state.authRole = null;
+      $$('.role-btn').forEach((b) => b.classList.remove('active'));
+      showAuth('role');
+      showToast('Vous êtes déconnecté.');
+    }
+
+    /* ========================= ESPACE ÉLÈVE (provisoire) ========================= */
+    function enterStudent() {
+      db = loadDB();
+      const s = meStudent();
+      if (!s) { showAuth('role'); return; }
+      $('#stuName').textContent = s.name;
+      $('#stuMatricule').textContent = s.matricule;
+      const t = s.teacherId ? db.teachers.find((x) => x.id === s.teacherId) : null;
+      const c = s.classId ? db.classes.find((x) => x.id === s.classId) : null;
+      $('#stuLink').textContent = t ? 'Rattaché à ' + t.name + (c ? ' • ' + c.name : '') : "Pas encore rattaché à un professeur. Donnez votre matricule à votre professeur.";
+      const list = db.assignments.filter((a) => a.recipientIds.indexOf(s.id) !== -1);
+      $('#stuAssignments').innerHTML = list.length ? list.map((a) =>
+        '<div class="card-in p-3 text-xs"><div class="font-bold text-white">' + esc(a.title) + '</div><div class="text-slate-300 mt-0.5">' +
+        esc(a.competence) + ' • ' + (a.submissions && a.submissions[s.id] ? 'Rendu (' + a.submissions[s.id].pct + '%)' : 'À faire') + '</div></div>').join('')
+        : '<div class="text-xs text-slate-300">Aucun sujet reçu pour le moment.</div>';
+      showRoot('student');
+    }
+
+    /* ========================= ESPACE PROFESSEUR ========================= */
+    function enterApp() {
+      db = loadDB();
+      const t = me();
+      if (!t) { showAuth('role'); return; }
+      state.toggles = Object.assign({ bilingual: true, offline: true, ai: false }, t.settings || {});
+      state.tab = 'accueil'; state.classFilter = 'ALL'; state.studentId = null; state.statusFilter = 'ALL';
+      showRoot('app');
+      applyToggleUI();
+      setActiveTab('accueil');
+    }
+
+    function renderAll() {
+      if (!me()) return;
+      renderHome(); renderStudents(); renderSubjects(); renderTracking(); renderProfile(); updateBell();
+    }
+
+    function updateBell() {
+      const n = myAssignments().filter((a) => statusOf(a) !== 'TERMINE').length;
+      const dot = $('#pendingCountDot');
+      dot.textContent = String(n);
+      dot.classList.toggle('hidden', n === 0);
+      dot.classList.toggle('flex', n > 0);
+    }
+
+    function headerMeta(tab) {
+      const t = me();
+      const sub = (t.school || 'Établissement non renseigné') + ' • ' + (t.subject || 'Matière non renseignée');
+      return {
+        accueil: { title: 'Accueil Enseignant', sub: sub },
+        eleves: { title: 'Diagnostic & Évolution Élève', sub: 'Analyse des lacunes et compétences par élève' },
+        sujets: { title: 'Envoi de Sujets & Exercices', sub: 'Remédiation, évaluation et consolidation ciblée' },
+        profil: { title: 'Profil & Suivi des Envois', sub: 'Statut des devoirs et participation des classes' }
+      }[tab];
+    }
+
+    function setActiveTab(tab) {
+      if (!me()) return;
+      state.tab = tab;
+      ['accueil', 'eleves', 'sujets', 'profil'].forEach((k) => $('#view-' + k).classList.toggle('hidden', k !== tab));
+      $$('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.navTab === tab));
+      const m = headerMeta(tab);
+      $('#headerTitle').textContent = m.title;
+      $('#headerSubtitle').textContent = m.sub;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------- Accueil ---------- */
+    function renderHome() {
+      const t = me();
+      const classes = myClasses(), studs = myStudents(), asg = myAssignments();
+      $('#heroAvatar').textContent = initials(t.name);
+      $('#heroName').textContent = t.name;
+      $('#heroSubject').textContent = 'Professeur' + (t.subject ? ' de ' + t.subject : '') + (classes.length ? ' • ' + classes.map((c) => c.name).join(', ') : '');
+      $('#heroSchool').innerHTML = icon('pin', 'w-3.5 h-3.5 text-tealbrand-400 shrink-0') + esc(t.school || 'Établissement non renseigné');
+      $('#metricClasses').textContent = classes.length;
+      $('#metricStudents').textContent = studs.length;
+      $('#metricSubjects').textContent = asg.length;
+      $('#metricSuccess').textContent = successRate(studs) + '%';
+      const active = asg.filter((a) => statusOf(a) !== 'TERMINE').length;
+      const part = participationRate(asg);
+      $('#heroSummary').textContent = active + ' envoi' + (active > 1 ? 's' : '') + ' actif' + (active > 1 ? 's' : '') + ' • ' + part + '% participation';
+      $('#homeActiveSubjectsCount').textContent = active;
+      $('#homeParticipationRate').textContent = part + '%';
+
+      // Classes
+      const list = $('#homeClassesList');
+      if (!classes.length) {
+        list.innerHTML = '<div class="card-in p-4 text-center text-xs text-slate-300">Aucune classe pour le moment. Créez votre première classe pour commencer.</div>';
+      } else {
+        list.innerHTML = '';
+        classes.forEach((c, i) => {
+          const n = studs.filter((s) => s.classId === c.id).length;
+          const tone = TONES[i % TONES.length];
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'w-full flex items-center justify-between p-3.5 rounded-2xl card-in hover:border-amberbrand-500/40 active:scale-[0.99] transition text-left group';
+          b.innerHTML =
+            '<div class="flex items-center gap-3 min-w-0"><div class="w-11 h-11 rounded-xl border flex items-center justify-center font-bold text-xs shrink-0 ' + tone + '">' + esc(c.name.length <= 4 ? c.name : initials(c.name)) + '</div>' +
+            '<div class="min-w-0"><div class="text-sm font-bold truncate">' + esc(c.name) + '</div><div class="text-xs text-slate-300 truncate">' + n + ' élève' + (n > 1 ? 's' : '') + ' • ' + esc(classLacune(c.id)) + '</div></div></div>' +
+            '<div class="flex items-center gap-2 shrink-0"><span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold ' + tone + ' border">' + classAvg(c.id) + '% moy.</span>' + icon('chevron', 'w-4 h-4 text-slate-300') + '</div>';
+          b.addEventListener('click', () => { state.classFilter = c.id; state.studentId = null; setActiveTab('eleves'); showToast('Classe ' + c.name + ' sélectionnée.'); });
+          list.appendChild(b);
+        });
+      }
+
+      // Diagnostic aperçu
+      const feat = featuredStudent(studs);
+      const box = $('#homeDiagPreview');
+      $('#openFeaturedBtn').classList.toggle('hidden', !feat);
+      if (!feat) {
+        box.innerHTML = '<div class="card-in p-4 text-center text-xs text-slate-300">Aucun élève pour le moment. Ajoutez des élèves dans l\'onglet Élèves.</div>';
+      } else {
+        const w = weakest(feat);
+        const c = db.classes.find((x) => x.id === feat.classId);
+        box.innerHTML =
+          '<div class="card-in flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3.5">' +
+          '<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-xl grad-bg flex items-center justify-center font-bold shrink-0">' + esc(initials(feat.name)) + '</div>' +
+          '<div><div class="text-sm font-bold">' + esc(feat.name) + '</div><div class="text-xs text-slate-300">' + esc(c ? c.name : 'Sans classe') + ' • Score global : <span class="text-tealbrand-400 font-semibold">' + feat.score + '%</span></div></div></div>' +
+          '<div class="flex items-center gap-2"><span class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-amberbrand-500/15 text-amberbrand-400 border border-amberbrand-500/30">' + (w ? (w[1] < 50 ? 'Lacune : ' : 'Point faible : ') + esc(w[0]) : 'Pas encore de résultats') + '</span>' +
+          '<button id="quickRemediateBtn" type="button" class="btn-grad sm">Remédier</button></div></div>';
+        $('#quickRemediateBtn').addEventListener('click', () => {
+          const wk = weakest(feat);
+          openSubjects({ classId: feat.classId, recipient: 'stu:' + feat.id, type: 'remediation', competence: wk ? wk[0] : '' });
+          showToast('Sujet de remédiation prêt pour ' + feat.name + '.');
+        });
+      }
+
+      // Dernier envoi
+      const last = asg[0];
+      const lb = $('#homeLastAssignment');
+      if (!last) {
+        lb.innerHTML = '<div class="card-in p-3.5 text-center text-xs text-slate-300">Aucun envoi pour le moment.</div>';
+      } else {
+        const p = progressOf(last);
+        lb.innerHTML = '<div class="card-in p-3.5 space-y-2"><div class="flex items-center justify-between text-xs font-semibold"><span class="truncate">Sujet #' + last.num + ' : ' + esc(last.title) + '</span><span class="text-amberbrand-400 shrink-0 ml-2">' + p + '%</span></div>' +
+          '<div class="text-[11px] text-slate-300">' + esc(last.recipientLabel) + ' • ' + submittedCount(last) + '/' + last.recipientIds.length + ' rendus</div>' +
+          '<div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full grad-bg progress-bar-fill" style="width:' + p + '%"></div></div></div>';
+      }
+      $('#langToggleDesc').textContent = state.toggles.bilingual ? 'Audio & indices bilingues activés' : 'Français uniquement (indices désactivés)';
+      $('#aiToggleDesc').textContent = state.toggles.ai ? 'Assistance IA de secours activée' : 'Désactivé (correction manuelle active)';
+    }
+
+    function featuredStudent(studs) {
+      if (!studs.length) return null;
+      const withRes = studs.filter((s) => (s.results || []).length);
+      if (withRes.length) return withRes.sort((a, b) => b.results[b.results.length - 1].date - a.results[a.results.length - 1].date)[0];
+      return studs[0];
+    }
+
+    /* ---------- Élèves ---------- */
+    function chartSVG(history) {
+      const n = history.length;
+      const base = '<line x1="20" y1="72" x2="225" y2="72" stroke="#26336e" stroke-width="1.5"/><line x1="20" y1="45" x2="225" y2="45" stroke="#26336e" stroke-dasharray="3 3"/><line x1="20" y1="18" x2="225" y2="18" stroke="#26336e" stroke-dasharray="3 3"/>';
+      if (!n) return '<svg viewBox="0 0 240 90" class="w-full h-24">' + base + '<text x="120" y="50" text-anchor="middle" fill="#94A3B8" font-size="10">En attente des premiers résultats</text></svg>';
+      const pts = history.map((v, i) => ({ x: n === 1 ? 115 : 25 + i * (180 / (n - 1)), y: 72 - v * 0.54 }));
+      const poly = n > 1 ? '<polyline fill="none" stroke="#FF8A1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' + pts.map((p) => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ') + '"/>' : '';
+      const dots = pts.map((p, i) => '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (i === n - 1 ? 5 : 4) + '" fill="' + (i === n - 1 ? '#FF8A1F' : '#22D3EE') + '"/>').join('');
+      const labels = pts.map((p, i) => '<text x="' + p.x.toFixed(1) + '" y="86" text-anchor="middle" fill="' + (i === n - 1 ? '#FF8A1F' : '#94A3B8') + '" font-size="9">S' + String(i + 1).padStart(2, '0') + '</text>').join('');
+      return '<svg viewBox="0 0 240 90" class="w-full h-24 overflow-visible">' + base + poly + dots + labels + '</svg>';
+    }
+
+    function renderStudents() {
+      const classes = myClasses(), studs = myStudents();
+      if (state.classFilter !== 'ALL' && !classes.some((c) => c.id === state.classFilter)) state.classFilter = 'ALL';
+      const pill = (id, label) => '<button type="button" data-class-filter="' + id + '" class="pill ' + (state.classFilter === id ? 'active' : '') + '">' + label + '</button>';
+      const bar = $('#classFilterBar');
+      bar.innerHTML = pill('ALL', 'Toutes les classes (' + studs.length + ')') + classes.map((c) => pill(c.id, esc(c.name) + ' (' + studs.filter((s) => s.classId === c.id).length + ')')).join('');
+      $$('[data-class-filter]', bar).forEach((b) => b.addEventListener('click', () => { state.classFilter = b.dataset.classFilter; state.studentId = null; renderStudents(); }));
+
+      const list = state.classFilter === 'ALL' ? studs : studs.filter((s) => s.classId === state.classFilter);
+      const roster = $('#studentRosterList'), empty = $('#studentsEmpty'), detail = $('#diagnosticDetailCard');
+      roster.innerHTML = '';
+      if (!list.length) {
+        empty.classList.remove('hidden'); detail.classList.add('hidden');
+        empty.innerHTML = !classes.length ? 'Créez d\'abord une classe, puis ajoutez vos élèves avec leur matricule.' : 'Aucun élève ici pour le moment. Utilisez « + Élève » pour en ajouter.';
+        return;
+      }
+      empty.classList.add('hidden');
+      if (!list.some((s) => s.id === state.studentId)) state.studentId = list[0].id;
+      list.forEach((s) => {
+        const c = classes.find((x) => x.id === s.classId);
+        const sel = s.id === state.studentId;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'p-3 rounded-2xl border text-left transition flex items-center gap-3 ' + (sel ? 'bg-navy-750 border-amberbrand-500' : 'card-in hover:border-indigo-300/50');
+        card.innerHTML = '<div class="w-10 h-10 rounded-xl grad-bg flex items-center justify-center text-sm font-bold shrink-0">' + esc(initials(s.name)) + '</div>' +
+          '<div class="min-w-0"><div class="text-xs sm:text-sm font-bold truncate">' + esc(s.name) + '</div><div class="text-[11px] text-slate-300">' + esc(c ? c.name : 'Sans classe') + ' • <span class="text-tealbrand-400 font-semibold">' + s.score + '%</span>' + (s.claimed ? '' : ' • <span class="text-amber-300">en attente</span>') + '</div></div>';
+        card.addEventListener('click', () => { state.studentId = s.id; renderStudents(); });
+        roster.appendChild(card);
+      });
+      renderDiagnostic(studs.find((s) => s.id === state.studentId));
+    }
+
+    function renderDiagnostic(s) {
+      const detail = $('#diagnosticDetailCard');
+      if (!s) { detail.classList.add('hidden'); return; }
+      detail.classList.remove('hidden');
+      const c = db.classes.find((x) => x.id === s.classId);
+      const hasRes = (s.results || []).length > 0;
+      const w = weakest(s);
+      const gain = hasRes ? (s.score - s.startScore >= 0 ? '+' : '') + (s.score - s.startScore) + '% depuis le début' : 'Aucun résultat pour le moment';
+      let lac;
+      if (!w) lac = { t: 'Aucune lacune identifiée', d: "Les lacunes apparaîtront dès les premiers résultats de l'élève." };
+      else if (w[1] < 50) lac = { t: w[0], d: 'Maîtrise actuelle : ' + w[1] + '% • à renforcer avec un sujet de remédiation.' };
+      else lac = { t: 'Aucune lacune critique', d: 'Point à surveiller : ' + w[0] + ' (' + w[1] + '%).' };
+      const comps = Object.entries(s.competences || {}).sort((a, b) => a[1] - b[1]).map(([name, pct]) => {
+        const l = levelOf(pct);
+        return '<div class="space-y-1"><div class="flex items-center justify-between text-xs"><span class="font-semibold">' + esc(name) + ' : <strong>' + pct + '%</strong></span>' +
+          '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ' + l.badge + '">' + l.status + '</span></div>' +
+          '<div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full ' + l.bar + '" style="width:' + pct + '%"></div></div></div>';
+      }).join('') || '<div class="text-xs text-slate-300">Aucune compétence évaluée pour le moment.</div>';
+      const notes = (s.notes || []).slice(-3).reverse().map((n) => '<div class="p-2.5 rounded-xl bg-tealbrand-500/10 border border-tealbrand-500/30 text-xs text-cyan-100">“' + esc(n.text) + '” <span class="text-slate-400">• ' + fmtDate(n.date) + '</span></div>').join('');
+      detail.innerHTML =
+        '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-300/15 pb-4"><div class="flex items-center gap-3.5">' +
+        '<div class="w-14 h-14 rounded-2xl grad-bg flex items-center justify-center text-lg font-extrabold shrink-0">' + esc(initials(s.name)) + '</div><div>' +
+        '<div class="text-xs font-semibold text-tealbrand-400 uppercase tracking-wider">Fiche Élève • ' + esc(c ? c.name : 'Sans classe') + ' • ' + esc(s.matricule) + '</div>' +
+        '<h2 class="text-lg sm:text-xl font-extrabold">' + esc(s.name) + '</h2>' +
+        '<p class="text-xs text-slate-200">Score global : <strong>' + s.score + '%</strong> <span class="text-tealbrand-400 font-semibold">(' + gain + ')</span></p></div></div>' +
+        '<span class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-amberbrand-500/20 text-amberbrand-400 border border-amberbrand-500/40">' + (hasRes ? 'Diagnostic actif' : 'En attente de résultats') + '</span></div>' +
+        '<div class="rounded-2xl bg-amberbrand-500/10 border border-amberbrand-500/35 p-3.5"><div class="flex items-start gap-3"><div class="w-8 h-8 rounded-xl bg-amberbrand-500/20 flex items-center justify-center text-amberbrand-400 shrink-0">' + icon('warn', 'w-4 h-4') + '</div><div>' +
+        '<div class="text-xs sm:text-sm font-bold text-amberbrand-300">' + (w && w[1] < 50 ? 'Lacune identifiée : ' : '') + esc(lac.t) + '</div><p class="text-xs text-slate-200 mt-0.5">' + esc(lac.d) + '</p></div></div></div>' +
+        '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+        '<div class="card-in p-4"><div class="text-xs font-bold text-slate-200 mb-3">Progression globale</div><div class="flex items-center gap-4">' +
+        '<div class="w-20 h-20 rounded-full flex items-center justify-center shrink-0" style="background:conic-gradient(#FF8A1F 0% ' + s.score + '%, #1E2A5E ' + s.score + '% 100%)"><div class="w-[60px] h-[60px] rounded-full bg-[#050b2a] flex flex-col items-center justify-center"><span class="text-sm font-extrabold">' + s.score + '%</span><span class="text-[9px] text-slate-400">Maîtrise</span></div></div>' +
+        '<div class="space-y-1.5 text-xs"><div class="text-slate-300">Diagnostic de départ : <strong class="text-slate-100">' + (s.startScore == null ? '—' : s.startScore + '%') + '</strong></div>' +
+        '<div class="text-slate-300">Score actuel : <strong class="text-tealbrand-400">' + s.score + '%</strong></div><div class="text-[11px] text-amberbrand-400 font-medium">Objectif palier : 85%</div></div></div></div>' +
+        '<div class="card-in p-4"><div class="flex items-center justify-between mb-2"><span class="text-xs font-bold text-slate-200">Évolution de maîtrise</span><span class="text-[11px] text-tealbrand-400 font-semibold">' + (s.history || []).length + ' mesure' + ((s.history || []).length > 1 ? 's' : '') + '</span></div>' + chartSVG(s.history || []) + '</div></div>' +
+        '<div class="card-in p-4 space-y-3"><h3 class="text-xs font-bold uppercase tracking-wider">Compétences détail</h3><div class="space-y-2.5">' + comps + '</div>' + (notes ? '<div class="space-y-2 pt-2">' + notes + '</div>' : '') + '</div>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button id="recordNoteBtn" type="button" class="btn-outline text-xs sm:text-sm">' + icon('pencil', 'w-4 h-4 text-tealbrand-400') + 'Enregistrer une note</button>' +
+        '<button id="sendAdaptedSubjectBtn" type="button" class="btn-grad text-xs sm:text-sm">Envoyer un sujet adapté →</button></div>';
+
+      $('#recordNoteBtn').addEventListener('click', () => {
+        openModal({
+          title: 'Enregistrer une note pédagogique',
+          body: '<p class="text-xs text-slate-300">Élève : ' + esc(s.name) + '</p><textarea id="noteText" rows="3" class="inp" placeholder="Ex : bon progrès sur la mise au même dénominateur…"></textarea>',
+          onConfirm: (body) => {
+            const text = $('#noteText', body).value.trim();
+            if (!text) return 'Veuillez saisir une note.';
+            mutate((d) => { const x = d.students.find((y) => y.id === s.id); x.notes = (x.notes || []).concat({ text: text, date: Date.now() }); });
+            renderAll(); showToast('Note ajoutée pour ' + s.name + '.');
+          }
+        });
+      });
+      $('#sendAdaptedSubjectBtn').addEventListener('click', () => {
+        openSubjects({ classId: s.classId, recipient: 'stu:' + s.id, type: 'remediation', competence: w ? w[0] : '' });
+        showToast('Sujet adapté préparé pour ' + s.name + '.');
+      });
+    }
+
+    /* ---------- Créer classe / ajouter élève ---------- */
+    function newClassModal() {
+      openModal({
+        title: 'Nouvelle classe',
+        body: '<label class="block text-xs font-semibold text-slate-200">Nom de la classe</label><input id="className" class="inp" placeholder="Ex : Seconde C" maxlength="40" />',
+        confirmLabel: 'Créer',
+        onConfirm: (body) => {
+          const name = $('#className', body).value.trim();
+          if (!name) return 'Entrez un nom de classe.';
+          const t = me();
+          const err = mutate((d) => {
+            if (d.classes.some((c) => c.teacherId === t.id && c.name.toLowerCase() === name.toLowerCase())) return 'Cette classe existe déjà.';
+            d.classes.push({ id: uid('c_'), teacherId: t.id, name: name, createdAt: Date.now() });
+          });
+          if (err) return err;
+          renderAll(); showToast('Classe ' + name + ' créée.');
+        }
+      });
+    }
+    function addStudentModal() {
+      const classes = myClasses();
+      if (!classes.length) { showToast("Créez d'abord une classe."); newClassModal(); return; }
+      const cur = state.classFilter !== 'ALL' ? state.classFilter : classes[0].id;
+      openModal({
+        title: 'Ajouter un élève',
+        body: '<label class="block text-xs font-semibold text-slate-200">Nom complet</label><input id="stName" class="inp" placeholder="Ex : Koffi N\'Guessan" />' +
+          '<label class="block text-xs font-semibold text-slate-200">Matricule</label><input id="stMat" class="inp" placeholder="Ex : 21A0345" />' +
+          '<label class="block text-xs font-semibold text-slate-200">Classe</label><select id="stClass" class="inp">' + classes.map((c) => '<option value="' + c.id + '"' + (c.id === cur ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + '</select>' +
+          '<p class="text-[11px] text-slate-400">Si l\'élève s\'est déjà inscrit avec ce matricule, il sera simplement rattaché à votre classe.</p>',
+        confirmLabel: 'Ajouter',
+        onConfirm: (body) => {
+          const name = $('#stName', body).value.trim();
+          const mat = $('#stMat', body).value.trim().toUpperCase();
+          const classId = $('#stClass', body).value;
+          if (mat.length < 3) return 'Entrez un matricule valide.';
+          const t = me();
+          const err = mutate((d) => {
+            let s = d.students.find((x) => x.matricule === mat);
+            if (s) {
+              if (s.teacherId && s.teacherId !== t.id) return 'Cet élève est déjà rattaché à un autre professeur.';
+              s.teacherId = t.id; s.classId = classId;
+              if (!s.name && name) s.name = name;
+            } else {
+              if (name.length < 3) return "Entrez le nom complet de l'élève.";
+              d.students.push({ id: uid('s_'), matricule: mat, name: name, passHash: null, claimed: false, teacherId: t.id, classId: classId, startScore: null, score: 0, history: [], competences: {}, results: [], notes: [], createdAt: Date.now() });
+            }
+          });
+          if (err) return err;
+          state.classFilter = classId; state.studentId = null;
+          renderAll(); showToast('Élève ajouté à la classe.');
+        }
+      });
+    }
+
+    /* ---------- Sujets ---------- */
+    function renderTypeCards() {
+      const box = $('#subjectTypeCards');
+      box.innerHTML = Object.entries(TYPES).map(([k, ty]) =>
+        '<div data-type="' + k + '" class="subject-card rounded-2xl p-4 ' + (state.subjectType === k ? 'active' : '') + '"><div class="flex items-start justify-between gap-2"><div>' +
+        '<div class="text-sm font-bold">' + ty.label + '</div><div class="text-xs text-slate-300 mt-1">• Niveau ' + ty.niveau + ' • ' + ty.exos + ' exercices</div>' +
+        '<div class="text-xs text-tealbrand-300 mt-0.5">• ' + ty.hint + '</div></div>' +
+        '<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 ' + (state.subjectType === k ? 'grad-bg text-white' : 'bg-slate-800 text-slate-300') + '">' + (state.subjectType === k ? 'Sélectionné' : 'Choisir') + '</span></div></div>').join('');
+      $$('.subject-card', box).forEach((c) => c.addEventListener('click', () => {
+        state.subjectType = c.dataset.type;
+        const ty = TYPES[state.subjectType];
+        $('#subjectExos').value = ty.exos; $('#subjectNiveau').value = ty.niveau;
+        renderTypeCards();
+      }));
+    }
+
+    function refreshRecipientOptions(keep) {
+      const classId = $('#subjectClasse').value;
+      const sel = $('#subjectDestinataires');
+      const studs = myStudents().filter((s) => s.classId === classId);
+      const lac = resolveRecipients(classId, 'lacune').length;
+      sel.innerHTML = '<option value="all">Classe entière (' + studs.length + ' élève' + (studs.length > 1 ? 's' : '') + ')</option>' +
+        '<option value="lacune">Groupe Lacune (' + lac + ' élève' + (lac > 1 ? 's' : '') + ')</option>' +
+        studs.map((s) => '<option value="stu:' + s.id + '">' + esc(s.name) + '</option>').join('');
+      if (keep && Array.from(sel.options).some((o) => o.value === keep)) sel.value = keep;
+    }
+
+    function renderSubjects() {
+      const t = me(); if (!t) return;
+      const classes = myClasses();
+      $('#noClassBanner').classList.toggle('hidden', classes.length > 0);
+      const cs = $('#subjectClasse');
+      const keepClass = cs.value;
+      cs.innerHTML = classes.map((c) => '<option value="' + c.id + '">' + esc(c.name) + '</option>').join('');
+      if (classes.some((c) => c.id === keepClass)) cs.value = keepClass;
+      refreshRecipientOptions($('#subjectDestinataires').value);
+      if (!$('#subjectMatiere').value) $('#subjectMatiere').value = t.subject || '';
+      renderTypeCards();
+    }
+
+    function openSubjects(pre) {
+      setActiveTab('sujets');
+      if (!pre) return;
+      if (pre.classId && Array.from($('#subjectClasse').options).some((o) => o.value === pre.classId)) $('#subjectClasse').value = pre.classId;
+      refreshRecipientOptions(pre.recipient);
+      if (pre.type) {
+        state.subjectType = pre.type;
+        $('#subjectExos').value = TYPES[pre.type].exos; $('#subjectNiveau').value = TYPES[pre.type].niveau;
+        renderTypeCards();
+      }
+      if (pre.competence) {
+        $('#subjectCompetence').value = pre.competence;
+        if (!$('#subjectTitle').value) $('#subjectTitle').value = TYPES[state.subjectType].label + ' : ' + pre.competence;
+      }
+    }
+
+    function switchOn(id) { return $(id).getAttribute('aria-checked') === 'true'; }
+    function sendSubject() {
+      const t = me();
+      const classId = $('#subjectClasse').value;
+      if (!classId) { showToast("Créez d'abord une classe."); return; }
+      const title = $('#subjectTitle').value.trim();
+      const comp = $('#subjectCompetence').value.trim();
+      if (!title) { showToast('Donnez un titre au sujet.'); $('#subjectTitle').focus(); return; }
+      if (!comp) { showToast('Indiquez la compétence visée.'); $('#subjectCompetence').focus(); return; }
+      const selVal = $('#subjectDestinataires').value;
+      const ids = resolveRecipients(classId, selVal);
+      if (!ids.length) { showToast('Aucun élève dans cette sélection. Ajoutez des élèves à la classe.'); return; }
+      const cls = db.classes.find((c) => c.id === classId);
+      const label = (cls ? cls.name + ' • ' : '') + $('#subjectDestinataires').selectedOptions[0].textContent;
+      const hours = switchOn('#optDeadlineBtn') ? Number($('#subjectDelay').value) : 0;
+      const exos = Math.max(1, Math.min(30, Number($('#subjectExos').value) || 1));
+      const matiere = $('#subjectMatiere').value.trim();
+      mutate((d) => {
+        const num = d.assignments.filter((a) => a.teacherId === t.id).length + 1;
+        d.assignments.unshift({
+          id: uid('a_'), num: num, teacherId: t.id, title: title, type: state.subjectType, matiere: matiere, competence: comp,
+          classId: classId, recipientIds: ids, recipientLabel: label, exos: exos, niveau: $('#subjectNiveau').value,
+          createdAt: Date.now(), deadlineAt: hours ? Date.now() + hours * 3600000 : null,
+          offline: switchOn('#optOfflineBtn'), bilingual: switchOn('#optBilingualBtn'),
+          instruction: $('#teacherInstructionInput').value.trim(), relances: 0, submissions: {}
+        });
+        if (matiere) { const tt = d.teachers.find((x) => x.id === t.id); if (tt && !tt.subject) tt.subject = matiere; }
+      });
+      $('#subjectTitle').value = ''; $('#subjectCompetence').value = ''; $('#teacherInstructionInput').value = '';
+      state.statusFilter = 'ALL';
+      setActiveTab('profil');
+      showToast('Sujet envoyé à ' + ids.length + ' élève' + (ids.length > 1 ? 's' : '') + ' !');
+    }
+
+    /* ---------- Suivi & Profil ---------- */
+    function renderTracking() {
+      const asg = myAssignments();
+      const active = asg.filter((a) => statusOf(a) !== 'TERMINE').length;
+      $('#trackingInProgressCount').textContent = active;
+      $('#trackingParticipationPct').textContent = participationRate(asg) + '%';
+      $$('.status-pill').forEach((p) => p.classList.toggle('active', p.dataset.statusFilter === state.statusFilter));
+      const items = state.statusFilter === 'ALL' ? asg : asg.filter((a) => statusOf(a) === state.statusFilter);
+      const feed = $('#assignmentsFeedList');
+      if (!items.length) {
+        feed.innerHTML = '<div class="card-in p-4 text-xs text-slate-300 text-center">' + (asg.length ? 'Aucun sujet dans cette catégorie.' : 'Aucun sujet envoyé pour le moment.') + '</div>';
+        return;
+      }
+      feed.innerHTML = '';
+      const badge = { EN_COURS: ['En cours', 'bg-amber-500/20 text-amber-300 border-amber-500/30', 'grad-bg'], TERMINE: ['Terminé', 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', 'bg-emerald-400'], RETARD: ['En retard', 'bg-rose-500/20 text-rose-300 border-rose-500/30', 'bg-rose-500'] };
+      items.forEach((a) => {
+        const st = statusOf(a), p = progressOf(a), b = badge[st];
+        const remaining = a.recipientIds.filter((id) => !(a.submissions || {})[id]);
+        const div = document.createElement('div');
+        div.className = 'card-in p-4 space-y-2';
+        div.innerHTML =
+          '<div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-bold">Sujet #' + a.num + ' : ' + esc(a.title) + '</div><span class="text-xs font-extrabold text-amberbrand-400 shrink-0">' + p + '%</span></div>' +
+          '<div class="text-xs text-slate-300">' + esc(a.recipientLabel) + ' • ' + submittedCount(a) + '/' + a.recipientIds.length + ' rendus • ' + (a.deadlineAt ? 'Échéance ' + fmtDate(a.deadlineAt) : 'Sans délai') + (a.relances ? ' • ' + a.relances + ' relance' + (a.relances > 1 ? 's' : '') : '') + '</div>' +
+          '<div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ' + b[1] + '">' + b[0] + '</span><span class="text-[11px] text-slate-400">Compétence : ' + esc(a.competence) + '</span></div>' +
+          '<div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full ' + b[2] + ' progress-bar-fill" style="width:' + p + '%"></div></div>' +
+          '<div class="flex flex-wrap gap-2 pt-1">' +
+          (remaining.length ? '<button type="button" data-act="rendu" class="btn-grad sm">Saisir un rendu</button>' : '') +
+          (st !== 'TERMINE' ? '<button type="button" data-act="relance" class="btn-outline sm">Relancer</button>' : '') +
+          '<button type="button" data-act="suppr" class="btn-outline sm !text-rose-300">Supprimer</button></div>';
+        const q = (act) => div.querySelector('[data-act="' + act + '"]');
+        if (q('rendu')) q('rendu').addEventListener('click', () => recordSubmissionModal(a.id));
+        if (q('relance')) q('relance').addEventListener('click', () => {
+          mutate((d) => { const x = d.assignments.find((y) => y.id === a.id); x.relances = (x.relances || 0) + 1; });
+          renderAll(); showToast('Relance envoyée à ' + remaining.length + ' élève' + (remaining.length > 1 ? 's' : '') + '.');
+        });
+        q('suppr').addEventListener('click', () => openModal({
+          title: 'Supprimer ce sujet ?',
+          body: '<p class="text-sm text-slate-200">Le sujet #' + a.num + ' « ' + esc(a.title) + ' » sera retiré du suivi. Les résultats déjà enregistrés pour les élèves sont conservés.</p>',
+          confirmLabel: 'Supprimer',
+          onConfirm: () => { mutate((d) => { d.assignments = d.assignments.filter((y) => y.id !== a.id); }); renderAll(); showToast('Sujet supprimé.'); }
+        }));
+        feed.appendChild(div);
+      });
+    }
+
+    function recordSubmissionModal(assignmentId) {
+      const a = db.assignments.find((x) => x.id === assignmentId); if (!a) return;
+      const rem = a.recipientIds.map((id) => db.students.find((s) => s.id === id)).filter((s) => s && !(a.submissions || {})[s.id]);
+      openModal({
+        title: 'Saisir un rendu',
+        body: '<p class="text-xs text-slate-300">Sujet #' + a.num + ' • compétence : ' + esc(a.competence) + '</p>' +
+          '<label class="block text-xs font-semibold text-slate-200">Élève</label><select id="rdStudent" class="inp">' + rem.map((s) => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('') + '</select>' +
+          '<label class="block text-xs font-semibold text-slate-200">Note sur 20</label><input id="rdScore" type="number" min="0" max="20" step="0.5" class="inp" placeholder="Ex : 14" />',
+        confirmLabel: 'Valider le rendu',
+        onConfirm: (body) => {
+          const sid = $('#rdStudent', body).value;
+          const raw = $('#rdScore', body).value;
+          const sc = Number(raw);
+          if (raw === '' || isNaN(sc) || sc < 0 || sc > 20) return 'Entrez une note valide entre 0 et 20.';
+          mutate((d) => { applyResultTo(d, sid, a.id, a.competence, sc / 20 * 100); });
+          renderAll(); showToast('Rendu enregistré (' + Math.round(sc / 20 * 100) + '%).');
+        }
+      });
+    }
+
+    function renderProfile() {
+      const t = me(); if (!t) return;
+      $('#profAvatar').textContent = initials(t.name);
+      $('#profName').textContent = t.name;
+      $('#profEmail').textContent = t.email;
+      $('#profMeta').textContent = (t.school || 'Établissement non renseigné') + ' • ' + (t.subject || 'Matière non renseignée');
+    }
+    function editProfileModal() {
+      const t = me();
+      openModal({
+        title: 'Modifier le profil',
+        body: '<label class="block text-xs font-semibold text-slate-200">Nom complet</label><input id="pfName" class="inp" value="' + esc(t.name) + '" />' +
+          '<label class="block text-xs font-semibold text-slate-200">Établissement</label><input id="pfSchool" class="inp" value="' + esc(t.school) + '" placeholder="Ex : Lycée Moderne d\'Abidjan" />' +
+          '<label class="block text-xs font-semibold text-slate-200">Matière enseignée</label><input id="pfSubject" class="inp" value="' + esc(t.subject) + '" placeholder="Ex : Mathématiques" />',
+        onConfirm: (body) => {
+          const name = $('#pfName', body).value.trim();
+          if (name.length < 3) return 'Le nom doit contenir au moins 3 caractères.';
+          mutate((d) => { const x = d.teachers.find((y) => y.id === t.id); x.name = name; x.school = $('#pfSchool', body).value.trim(); x.subject = $('#pfSubject', body).value.trim(); });
+          $('#subjectMatiere').value = '';
+          const m = headerMeta(state.tab); $('#headerTitle').textContent = m.title; $('#headerSubtitle').textContent = m.sub;
+          renderAll(); showToast('Profil mis à jour.');
+        }
+      });
+    }
+
+    /* ========================= PARAMÈTRES (interrupteurs) ========================= */
+    function saveToggles() {
+      const t = me(); if (!t) return;
+      mutate((d) => { const x = d.teachers.find((y) => y.id === t.id); if (x) x.settings = Object.assign({}, state.toggles); });
+    }
+    function applyOfflineUI() {
+      const badge = $('#offlineBadge');
+      const on = state.toggles.offline;
+      badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 ' +
+        (on ? 'bg-tealbrand-500/15 text-tealbrand-400 border-tealbrand-500/30' : 'bg-slate-700/60 text-slate-300 border-slate-500/40');
+      badge.innerHTML = on ? '<span class="w-1.5 h-1.5 rounded-full bg-tealbrand-400 animate-pulse"></span>Hors-ligne actif' : '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>En ligne';
+      $('#offlineToggleDesc').textContent = on ? 'Synchronisation locale prête' : 'Connexion réseau requise';
+      $('#toggleOffline').setAttribute('aria-checked', String(on));
+    }
+    function applyToggleUI() {
+      $('#toggleBilingual').setAttribute('aria-checked', String(state.toggles.bilingual));
+      $('#toggleAI').setAttribute('aria-checked', String(state.toggles.ai));
+      $('#optBilingualBtn').setAttribute('aria-checked', String(state.toggles.bilingual));
+      $('#langToggleDesc').textContent = state.toggles.bilingual ? 'Audio & indices bilingues activés' : 'Français uniquement (indices désactivés)';
+      $('#aiToggleDesc').textContent = state.toggles.ai ? 'Assistance IA de secours activée' : 'Désactivé (correction manuelle active)';
+      applyOfflineUI();
+    }
+
+    /* ========================= INITIALISATION ========================= */
+    function init() {
+      $$('[data-logo]').forEach((el) => { el.innerHTML = logoHTML(); });
+      renderAuthScreens();
+      $$('[data-icon]').forEach((el) => { el.innerHTML = icon(el.dataset.icon, el.dataset.cls || 'w-5 h-5'); });
+
+      // Choix du statut
+      $$('.role-btn').forEach((b) => b.addEventListener('click', () => {
+        state.authRole = b.dataset.role;
+        $$('.role-btn').forEach((x) => x.classList.toggle('active', x === b));
+      }));
+      $('#roleContinueBtn').addEventListener('click', () => {
+        if (!state.authRole) { showToast('Veuillez choisir votre statut pour continuer.'); return; }
+        showAuth(state.authRole === 'teacher' ? 'teacher-signup' : 'student-login');
+      });
+      $('#stuLogoutBtn').addEventListener('click', logout);
+
+      // Toast & modale
+      $('#toastCloseBtn').addEventListener('click', () => $('#toastBanner').classList.add('hidden'));
+      $('#modalClose').addEventListener('click', closeModal);
+      $('#modalCancel').addEventListener('click', closeModal);
+      $('#modalConfirm').addEventListener('click', modalConfirm);
+      $('#modal').addEventListener('click', (e) => { if (e.target === $('#modal')) closeModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'Enter' && !$('#modal').classList.contains('hidden') && e.target.tagName === 'INPUT') { e.preventDefault(); modalConfirm(); }
+      });
+
+      // Navigation
+      $$('.nav-btn').forEach((b) => b.addEventListener('click', () => setActiveTab(b.dataset.navTab)));
+      $$('[data-jump-tab]').forEach((b) => b.addEventListener('click', () => setActiveTab(b.dataset.jumpTab)));
+      $('#headerBackBtn').addEventListener('click', () => {
+        if (state.tab !== 'accueil') setActiveTab('accueil'); else showToast('Vous êtes déjà sur l\'écran Accueil.');
+      });
+      $('#quickSendTopBtn').addEventListener('click', () => openSubjects());
+      $('#heroSendSubjectBtn').addEventListener('click', () => openSubjects());
+      $('#openSuiviQuickBtn').addEventListener('click', () => setActiveTab('profil'));
+      $('#homeNewClassBtn').addEventListener('click', newClassModal);
+      $('#newClassBtn').addEventListener('click', newClassModal);
+      $('#noClassCreateBtn').addEventListener('click', newClassModal);
+      $('#addStudentBtn').addEventListener('click', addStudentModal);
+      $('#openFeaturedBtn').addEventListener('click', () => {
+        const f = featuredStudent(myStudents());
+        if (f) { state.classFilter = 'ALL'; state.studentId = f.id; setActiveTab('eleves'); }
+      });
+
+      // Interrupteurs d'accueil
+      $('#toggleBilingual').addEventListener('click', () => {
+        state.toggles.bilingual = !state.toggles.bilingual; saveToggles(); applyToggleUI();
+        showToast(state.toggles.bilingual ? 'Langues bilingues (Français / Wolof / Dioula) activées.' : 'Mode Français uniquement activé.');
+      });
+      $('#toggleAI').addEventListener('click', () => {
+        state.toggles.ai = !state.toggles.ai; saveToggles(); applyToggleUI();
+        showToast(state.toggles.ai ? 'IA (Mode de secours) activée.' : 'IA (Mode de secours) désactivée.');
+      });
+      $('#toggleOffline').addEventListener('click', toggleOfflineMode);
+
+      // Options du formulaire sujet
+      ['#optDeadlineBtn', '#optOfflineBtn', '#optBilingualBtn'].forEach((id) => $(id).addEventListener('click', () => {
+        $(id).setAttribute('aria-checked', String(!switchOn(id)));
+      }));
+      $('#subjectClasse').addEventListener('change', () => refreshRecipientOptions());
+      $('#confirmSendSubjectBtn').addEventListener('click', sendSubject);
+
+      // Suivi
+      $$('.status-pill').forEach((p) => p.addEventListener('click', () => { state.statusFilter = p.dataset.statusFilter; renderTracking(); }));
+
+      // Profil
+      $('#editProfileBtn').addEventListener('click', editProfileModal);
+      $('#logoutBtn').addEventListener('click', logout);
+
+      // Synchronisation avec l'espace élève (autre onglet / autre appareil sur le même navigateur)
+      window.addEventListener('storage', (e) => {
+        if (e.key !== DB_KEY) return;
+        db = loadDB();
+        if (me()) renderAll();
+        else if (meStudent()) enterStudent();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') { db = loadDB(); if (me()) renderAll(); }
+      });
+
+      // Reprise de session
+      const s = getSession();
+      if (s && s.role === 'teacher' && me()) enterApp();
+      else if (s && s.role === 'student' && meStudent()) enterStudent();
+      else { setSession(null); showAuth('role'); }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+
+    function toggleOfflineMode() {
+      state.toggles.offline = !state.toggles.offline;
+      saveToggles();
+      applyOfflineUI();
+      showToast(
+        state.toggles.offline
+          ? 'Mode hors-ligne activé'
+          : 'Mode en ligne activé'
+      );
+    }
+  </script>
+</body>
+</html>

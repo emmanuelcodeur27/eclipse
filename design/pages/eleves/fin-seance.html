@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E7 - Fin de séance | SARAH</title>
+  <!-- PAGE AJOUTÉE (spec E7). Résumé encourageant + synchronisation + déconnexion
+       (important sur un ordinateur partagé). -->
+  <link rel="stylesheet" href="../assets/css/eleve.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-page="fin-seance">
+  <main class="app-shell">
+    <header class="topbar">
+      <a href="acceuil.html" class="icon-btn" aria-label="Accueil">&lsaquo;</a>
+      <div class="brand-header"><span class="brand-title">SARAH</span></div>
+      <span class="status-pill" data-net-status>En ligne</span>
+    </header>
+    <section class="card card-glow-orange" style="text-align:center">
+      <div style="font-size:2.2rem">&#127881;</div>
+      <h1 style="font-size:1.15rem">Séance terminée !</h1>
+      <p id="finResume" style="margin-top:6px"></p>
+      <p class="muted" id="finMessage" style="margin-top:4px"></p>
+    </section>
+    <section class="card">
+      <h2 class="card-title">Ce que tu as travaillé</h2>
+      <p id="finComp" style="font-weight:700"></p>
+      <div style="display:flex;justify-content:space-around;margin-top:10px;text-align:center">
+        <div><div class="muted">Au départ</div><div class="stat-value" id="finAvant">0%</div></div>
+        <div style="font-size:1.4rem;align-self:center">&rarr;</div>
+        <div><div class="muted">Maintenant</div><div class="stat-value" style="color:var(--orange)" id="finApres">0%</div></div>
+      </div>
+    </section>
+    <section class="card" id="finLocal" style="display:none">
+      <p style="font-size:.85rem">Tu es hors ligne : tes progrès sont gardés sur cet appareil et seront envoyés dès que la connexion revient.</p>
+    </section>
+    <a href="parcours.html" class="btn btn-secondary" style="margin-bottom:10px">Continuer mon parcours</a>
+    <button type="button" class="btn btn-primary" id="btnTerminer">Terminer et me déconnecter</button>
+  </main>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/demo-data.js"></script>
+  <script src="../assets/js/eleve.js"></script>
+</body>
+</html>

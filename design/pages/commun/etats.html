@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>États transversaux | SARAH</title>
+  <!-- PAGE AJOUTÉE : vitrine des états communs à toutes les pages (spec section 10)
+       et des composants partagés (section 11). Pratique pour la soutenance. -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+  <link rel="stylesheet" href="../assets/css/staff.css" />
+  <link rel="stylesheet" href="../assets/css/commun.css" />
+</head>
+<body data-ia-banner>
+  <div class="bg-orbs" aria-hidden="true"><div class="orb orb-orange"></div><div class="orb orb-blue"></div></div>
+  <div class="relative z-10 max-w-3xl mx-auto min-h-screen px-5 py-8 space-y-5">
+    <a href="../index.html" class="inline-flex items-center gap-1 text-sm text-slate-300 hover:text-white"><span data-icon="back" data-cls="w-4 h-4"></span>Retour</a>
+    <h1 class="text-2xl font-extrabold">États transversaux</h1>
+
+    <section class="card p-5 space-y-3">
+      <h2 class="font-bold">1. Bandeau de connexion</h2>
+      <p class="text-xs text-slate-300">Jamais en rouge : être hors ligne est normal, rien n'est perdu.</p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="btn-outline sm" data-net="online">En ligne</button>
+        <button type="button" class="btn-outline sm" data-net="offline">Hors ligne</button>
+        <button type="button" class="btn-outline sm" data-net="sync">Synchro en cours</button>
+        <button type="button" class="btn-outline sm" data-net="ok">Synchro terminée</button>
+        <button type="button" class="btn-outline sm" data-net="interrupted">Synchro interrompue</button>
+      </div>
+    </section>
+
+    <section class="card p-5 space-y-3">
+      <h2 class="font-bold">2. Mode sans IA</h2>
+      <p class="text-xs text-slate-300">Choisi par l'administrateur (A1). Le bandeau apparaît sur E5, T4, T6, T8.</p>
+      <button type="button" class="btn-outline sm" id="btnIA"></button>
+    </section>
+
+    <section class="card p-5 space-y-3">
+      <h2 class="font-bold">3. Conflit de versions (réponse 409)</h2>
+      <button type="button" class="btn-grad sm" id="btnConflit">Ouvrir la fenêtre de conflit</button>
+    </section>
+
+    <section class="card p-5 space-y-3">
+      <h2 class="font-bold">4. Étiquettes</h2>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag tag-simule">Simulé</span><span class="tag tag-mesure">Mesuré en démo</span>
+        <span class="tag tag-ia">Généré par IA</span><span class="tag tag-banque">Banque validée</span><span class="tag tag-prof">Rédigé par un enseignant</span>
+        <span class="tag tag-retard">Délai dépassé</span><span class="tag tag-contest">Contestée</span>
+      </div>
+    </section>
+
+    <section class="card p-5 space-y-3">
+      <h2 class="font-bold">5. Maîtrise et confiance</h2>
+      <p class="text-xs text-slate-300">Toujours couleur + symbole + mot (lisible sans les couleurs). La confiance est un mot et une jauge, jamais un pourcentage seul.</p>
+      <div class="flex flex-wrap gap-2"><span class="m-level m-revoir">À revoir</span><span class="m-level m-encours">En cours</span><span class="m-level m-maitrise">Maîtrisé</span></div>
+      <div class="flex flex-wrap gap-3">
+        <span class="conf" data-level="1">Confiance : Faible <span class="conf-bar"><span></span><span></span><span></span></span></span>
+        <span class="conf" data-level="2">Confiance : Moyenne <span class="conf-bar"><span></span><span></span><span></span></span></span>
+        <span class="conf" data-level="3">Confiance : Élevée <span class="conf-bar"><span></span><span></span><span></span></span></span>
+      </div>
+    </section>
+
+    <section class="card p-5 space-y-3">
+      <h2 class="font-bold">6. Chargement</h2>
+      <p class="text-xs text-slate-300">Jamais d'écran blanc : un squelette s'affiche pendant le calcul.</p>
+      <div class="skeleton" style="height:14px"></div><div class="skeleton" style="height:14px;width:70%"></div>
+    </section>
+  </div>
+  <script src="../assets/js/commun.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script>
+    const TEXTES = { online: 'À jour', offline: 'Hors ligne. Vos modifications sont gardées sur cet appareil.', sync: 'Envoi des progrès...', ok: 'Synchronisation terminée.', interrupted: 'Envoi interrompu. Rien n\'est perdu, on réessaiera.' };
+    $$('[data-net]').forEach((b) => b.addEventListener('click', () => setNetBanner(b.dataset.net, TEXTES[b.dataset.net])));
+    function majIA() { $('#btnIA').textContent = iaMode() === 'aucun' ? 'Réactiver l\'IA (modèle local)' : 'Passer en mode sans IA'; refreshIABanner(); }
+    $('#btnIA').addEventListener('click', () => { localStorage.setItem(IA_MODE_KEY, iaMode() === 'aucun' ? 'local' : 'aucun'); majIA(); });
+    majIA();
+    $('#btnConflit').addEventListener('click', () => openConflict({
+      objet: 'la recommandation de Élève simulé 03',
+      mine: { label: 'Ma version', lignes: ['Statut : validée', '5 exercices'] },
+      theirs: { label: 'Version d\'un collègue', lignes: ['Statut : modifiée', '4 exercices'] },
+      onChoice: (c) => showToast('Choix : ' + c)
+    }));
+  </script>
+</body>
+</html>
