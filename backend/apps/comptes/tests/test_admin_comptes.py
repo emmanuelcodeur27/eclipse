@@ -184,3 +184,24 @@ def test_eleve_cree_et_date_entree(admin, classe):
     admin.post("/api/admin/comptes/", {"role": "eleve", "identifiant": "26C0101", "nom_affichage": "Awa",
                                        "classe_id": str(classe.id)}, format="json")
     assert Inscription.objects.get(eleve__identifiant="26C0101").date_entree == date.today()
+
+
+def test_liste_des_classes_pour_l_admin(admin, classe):
+    admin.post("/api/admin/comptes/", {"role": "eleve", "identifiant": "26C0101", "nom_affichage": "Awa",
+                                       "classe_id": str(classe.id)}, format="json")
+    assert admin.get("/api/admin/classes/").json() == [
+        {"id": str(classe.id), "nom": "Seconde C1", "serie": "C", "annee_scolaire": "2026-2027", "effectif": 1}
+    ]
+    prof = Utilisateur.objects.create_user("p@e.ci", "secret12", role="enseignant", nom_affichage="Prof")
+    c = APIClient()
+    c.force_authenticate(prof)
+    assert c.get("/api/admin/classes/").status_code == 403
+
+
+def test_moi_donne_la_classe_de_l_eleve(admin, classe):
+    admin.post("/api/admin/comptes/", {"role": "eleve", "identifiant": "26C0101", "nom_affichage": "Awa",
+                                       "classe_id": str(classe.id)}, format="json")
+    e = Utilisateur.objects.get(identifiant="26C0101")
+    c = APIClient()
+    c.force_authenticate(e)
+    assert c.get("/api/moi/").json()["classe"] == {"nom": "Seconde C1", "serie": "C"}

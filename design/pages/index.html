@@ -42,27 +42,17 @@
         <a href="commun/activation.html" class="block text-center text-xs font-semibold text-tealbrand-400" data-i18n="index.activer">Première fois ? Activer mon compte avec un code</a>
       </div>
       <a href="commun/etats.html" class="block text-[11px] text-slate-400 underline">Démo : voir les états (hors ligne, synchro, sans IA, conflit)</a>
-      <button id="btnComptesDemo" type="button" class="block mx-auto text-[11px] text-slate-400 underline">Démo : créer les comptes de test</button>
     </section>
   </div>
   <script src="assets/js/commun.js"></script>
   <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/demo-comptes.js"></script>
   <script>
-    $('#btnComptesDemo').addEventListener('click', async () => {
-      await creerComptesDemo();
-      const D = DEMO_COMPTES;
-      openModal({
-        title: 'Comptes de démo créés', hideCancel: true, confirmLabel: 'OK',
-        body: '<div class="text-sm space-y-2">' +
-          '<p><strong>Professeur</strong> : ' + D.prof.email + ' / ' + D.prof.password + '</p>' +
-          '<p><strong>Élève 1</strong> : matricule ' + D.eleves[0].matricule + ' / eleve123</p>' +
-          '<p><strong>Élève 2</strong> : matricule ' + D.eleves[1].matricule + ' / eleve123</p>' +
-          '<p><strong>Élève 3</strong> (à activer) : code ' + D.eleves[2].activationCode + '</p>' +
-          '<p><strong>Administrateur</strong> : ' + D.admin.identifiant + ' / ' + D.admin.password + '</p>' +
-          '<p class="text-xs text-slate-400">Classe ' + D.classe.name + ', série ' + D.classe.serie + '.</p></div>'
-      });
-    });
+    /* Retour de la page d'activation : le compte est prêt, il reste à se connecter. */
+    if (param('active')) {
+      const qui = { student: 'Élève', teacher: 'Professeur', admin: 'Administrateur' }[param('active')] || '';
+      setTimeout(() => showToast('Compte activé ✓ Choisissez « ' + qui + ' » puis connectez-vous avec le mot de passe que vous venez de choisir.', 9000), 300);
+      history.replaceState(null, '', location.pathname);
+    }
     /* Choix du rôle (repris de sarah.html), puis page de connexion du dossier de l'acteur */
     let role = null;
     $$('[data-role]').forEach((b) => b.addEventListener('click', () => {

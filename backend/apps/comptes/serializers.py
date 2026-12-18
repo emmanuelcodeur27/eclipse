@@ -22,10 +22,21 @@ class ConnexionStaffSerializer(serializers.Serializer):
 
 
 class UtilisateurSerializer(serializers.ModelSerializer):
+    """Profil renvoyé par la connexion, l'activation et /api/moi/.
+    classe : classe en cours de l'élève ({nom, serie}), None pour les autres."""
+
+    classe = serializers.SerializerMethodField()
+
     class Meta:
         model = Utilisateur
-        fields = ["id", "identifiant", "role", "nom_affichage", "langue_ui", "niveau_lecture"]
+        fields = ["id", "identifiant", "role", "nom_affichage", "langue_ui", "niveau_lecture", "classe"]
         read_only_fields = fields
+
+    def get_classe(self, u):
+        if u.role != Utilisateur.Role.ELEVE:
+            return None
+        i = u.inscriptions.filter(date_sortie__isnull=True).select_related("classe").first()
+        return {"nom": i.classe.nom, "serie": i.classe.serie} if i else None
 
 
 class ClasseProfSerializer(serializers.Serializer):

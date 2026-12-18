@@ -6,7 +6,7 @@
    ===================================================================== */
 const DEMO_COMPTES = {
   admin: { identifiant: 'admin', password: 'admin1234' },
-  prof: { name: 'Prof Démo', email: 'prof@sarah.demo', password: 'prof123', school: 'Lycée de démonstration', subject: 'Mathématiques' },
+  prof: { name: 'Prof Démo', email: 'prof@dave.demo', password: 'prof123', school: 'Lycée de démonstration', subject: 'Mathématiques' },
   classe: { name: 'Seconde C1', serie: 'C' },
   eleves: [
     { name: 'Élève Démo Un', matricule: '26C0001', password: 'eleve123' },

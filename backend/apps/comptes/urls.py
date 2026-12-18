@@ -25,6 +25,7 @@ urlpatterns = [
     path("moi/", views.moi, name="moi"),
     path("classes/", views.mes_classes, name="mes_classes"),
     # Administration des comptes (A2)
+    path("admin/classes/", views_admin.classes, name="admin_classes"),
     path("admin/comptes/", views_admin.comptes, name="admin_comptes"),
     path("admin/comptes/import/", views_admin.importer_classe, name="admin_import"),
     path("admin/comptes/<uuid:pk>/code/", views_admin.reinitialiser_code, name="admin_code"),

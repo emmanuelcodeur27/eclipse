@@ -45,19 +45,23 @@
           <ul id="sauvListe" class="text-xs space-y-1"></ul>
           <div class="flex flex-wrap gap-2">
             <button id="btnSauver" type="button" class="btn-grad sm">Sauvegarder maintenant</button>
-            <label class="btn-outline sm cursor-pointer">Restaurer…<input id="fichierRestaurer" type="file" accept="application/json" class="sr-only" /></label>
+            <a id="btnExportJson" href="/api/admin/export/?format=json" class="btn-outline sm">Exporter (JSON)</a>
+            <a id="btnExportCsv" href="/api/admin/export/?format=csv" class="btn-outline sm">Exporter les comptes (CSV)</a>
           </div>
+          <p class="text-[11px] text-slate-400">Sauvegarde au format JSON (format ouvert), enregistrée sur le serveur puis relue pour vérification. Restauration : prévue après le MVP.</p>
         </section>
 
         <section class="card p-4 sm:p-5 space-y-3">
           <h2 class="font-bold">Paramètres</h2>
           <label class="block text-xs font-semibold">Délai avant « Délai dépassé » sur une recommandation
             <select id="paramDelai" class="inp mt-1"><option value="12">12 heures</option><option value="24">24 heures</option><option value="48">48 heures</option></select></label>
-          <label class="block text-xs font-semibold">Conservation des réponses sur l'appareil après synchro
+          <label class="block text-xs font-semibold">Durée sans reproposition après un refus
             <select id="paramConservation" class="inp mt-1"><option value="1">1 jour</option><option value="7">7 jours</option><option value="30">30 jours</option></select></label>
           <label class="block text-xs font-semibold">Données affichées
             <select id="paramDonnees" class="inp mt-1"><option value="simulees">Simulées (démo)</option><option value="reelles">Mesurées (établissement)</option></select></label>
+          <p id="paramErreur" class="hidden text-xs text-rose-300"></p>
           <button id="btnParams" type="button" class="btn-grad sm">Enregistrer</button>
+          <p class="text-[11px] text-slate-400">Délai et durée sont enregistrés sur le serveur et notés dans le journal d'audit.</p>
         </section>
       </div>
     </main>

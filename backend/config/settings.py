@@ -128,6 +128,12 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Les pages du design (design/pages) sont servies telles quelles à la racine :
+# http://127.0.0.1:8000/ ouvre index.html. Pages et API ont la même adresse,
+# donc le cookie de session et le jeton CSRF marchent sans réglage CORS.
+WHITENOISE_ROOT = BASE_DIR.parent / "design" / "pages"
+WHITENOISE_INDEX_FILE = True
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # ---------------------------------------------------------------------------

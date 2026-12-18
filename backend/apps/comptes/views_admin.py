@@ -18,7 +18,7 @@ from apps.communs.permissions import EstAdmin
 from apps.systeme.journal import journaliser
 
 from .activation import generer_code_activation
-from .models import Inscription, Utilisateur
+from .models import Classe, Inscription, Utilisateur
 from .serializers import CompteCreationSerializer, ImportClasseSerializer
 
 IMPORT_MAX = 80
@@ -197,3 +197,15 @@ def valider_identifiant(role, identifiant):
     return ident
 
 
+
+
+@api_view(["GET"])
+@permission_classes([EstAdmin])
+def classes(request):
+    """GET /api/admin/classes/ : toutes les classes (choix de la classe à la création
+    d'un élève ou à l'import), avec leur effectif en cours."""
+    return Response([
+        {"id": str(c.id), "nom": c.nom, "serie": c.serie, "annee_scolaire": c.annee_scolaire,
+         "effectif": c.inscriptions.filter(date_sortie__isnull=True).count()}
+        for c in Classe.objects.order_by("serie", "nom")
+    ])

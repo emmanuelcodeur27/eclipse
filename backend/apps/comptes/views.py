@@ -119,8 +119,10 @@ def activer(request):
     """POST /api/auth/activer/ {code, password, confirm, langue} (page PC3).
 
     Code inconnu, expiré ou déjà utilisé : un seul message. Sinon le mot de
-    passe est enregistré, le code effacé (usage unique), la langue retenue,
-    la personne connectée et l'activation journalisée.
+    passe est enregistré, le code effacé (usage unique), la langue retenue et
+    l'activation journalisée. Aucune session n'est ouverte : la personne revient
+    à l'accueil puis se connecte (PC2) avec le mot de passe qu'elle vient de
+    choisir (décision d'équipe du 18/12, écart volontaire avec la spec PC3).
     """
     s = ActivationSerializer(data=request.data)
     s.is_valid(raise_exception=True)
@@ -132,6 +134,5 @@ def activer(request):
     u.code_expire_le = None
     u.langue_ui = s.validated_data["langue"]
     u.save(update_fields=["password", "code_activation_hash", "code_expire_le", "langue_ui"])
-    login(request, u, backend="django.contrib.auth.backends.ModelBackend")
     journaliser(u, "activation_compte", u, {"langue": u.langue_ui})
     return Response(UtilisateurSerializer(u).data)

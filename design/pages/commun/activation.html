@@ -17,11 +17,11 @@
       <div class="logo-line"></div>
     </div>
     <h1 style="font-size:1.4rem">Activer mon <span style="color:var(--orange)">compte</span></h1>
-    <p class="muted" style="font-size:.88rem">Entre le code donné par ton professeur, puis choisis ton mot de passe.</p>
+    <p class="muted" style="font-size:.88rem">Entre le code qui t'a été remis (par ton professeur ou l'administrateur), puis choisis ton mot de passe.</p>
 
     <form data-auth="activation" novalidate class="auth-card">
       <label class="field"><span data-icon="id"></span>
-        <input name="code" type="text" placeholder="Code d'activation (ex : K7P2QX)" autocomplete="one-time-code" style="text-transform:uppercase" /></label>
+        <input name="code" type="text" placeholder="Code d'activation (ex : K7Q2-PX)" autocomplete="one-time-code" style="text-transform:uppercase" /></label>
       <label class="field"><span data-icon="lock"></span>
         <input name="password" type="password" placeholder="Nouveau mot de passe" autocomplete="new-password" />
         <button type="button" data-eye aria-label="Afficher le mot de passe"></button></label>
@@ -31,7 +31,9 @@
       <div style="text-align:left">
         <div class="muted" style="margin-bottom:6px">Langue préférée pour les explications</div>
         <label class="radio-row"><input type="radio" name="langue" value="fr" checked> Français</label>
-        <label class="radio-row" style="margin-top:6px"><input type="radio" name="langue" value="af"> Langue africaine (à choisir)</label>
+        <label class="radio-row" style="margin-top:6px"><input type="radio" name="langue" value="dyu"> Dioula <span class="muted">(traduction non validée)</span></label>
+        <label class="radio-row" style="margin-top:6px"><input type="radio" name="langue" value="sw"> Kiswahili <span class="muted">(traduction non validée)</span></label>
+        <label class="radio-row" style="margin-top:6px"><input type="radio" name="langue" value="wo"> Wolof <span class="muted">(traduction non validée)</span></label>
       </div>
       <p data-err class="auth-err"></p>
       <button type="submit" class="btn-grad"><span data-icon="check"></span>Activer</button>

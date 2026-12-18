@@ -39,14 +39,14 @@ def test_compte_en_attente_ne_peut_pas_se_connecter(eleve_a_activer):
     assert r.status_code == 400
 
 
-def test_activation_reussie_puis_connexion(eleve_a_activer):
+def test_activation_reussie_puis_connexion_par_pc2(eleve_a_activer):
     u, code = eleve_a_activer
     api = APIClient()
     r = _activer(api, code.lower().replace("-", " "))  # saisie approximative acceptée
     assert r.status_code == 200
     assert r.json()["identifiant"] == "26C0003"
     assert r.json()["langue_ui"] == "dyu"
-    assert api.get("/api/moi/").status_code == 200  # connecté directement
+    assert api.get("/api/moi/").status_code == 403  # pas de session : il faut passer par la connexion (PC2)
     u.refresh_from_db()
     assert u.code_activation_hash is None
     r2 = APIClient().post("/api/auth/eleve/", {"matricule": "26C0003", "password": "monmdp1"}, format="json")

@@ -15,25 +15,16 @@
       <div class="logo-big">SARAH</div>
       <div class="logo-line"></div>
     </div>
-    <h1 style="font-size:1.5rem">Créer un <span style="color:var(--orange)">compte</span> !</h1>
+    <h1 style="font-size:1.5rem">Pas encore de <span style="color:var(--orange)">compte</span> ?</h1>
     <p class="muted" style="font-size:.9rem">Espace Élève</p>
 
-    <form data-auth="student-signup" novalidate class="auth-card">
-      <label class="field"><span data-icon="user"></span>
-        <input name="name" type="text" placeholder="Nom complet" autocomplete="name" /></label>
-      <label class="field"><span data-icon="id"></span>
-        <input name="matricule" type="text" placeholder="Matricule" autocomplete="username" /></label>
-      <label class="field"><span data-icon="lock"></span>
-        <input name="password" type="password" placeholder="Mot de passe" autocomplete="new-password" />
-        <button type="button" data-eye aria-label="Afficher le mot de passe"></button></label>
-      <label class="field"><span data-icon="lock"></span>
-        <input name="confirm" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password" />
-        <button type="button" data-eye aria-label="Afficher le mot de passe"></button></label>
-      <p data-err class="auth-err"></p>
-      <button type="submit" class="btn-grad"><span data-icon="userplus"></span>S'inscrire</button>
-      <div class="divider">ou</div>
-      <a href="connexion.html" class="btn-outline"><span data-icon="login"></span>Se connecter</a>
-    </form>
+    <div class="auth-card">
+      <!-- Pas d'inscription libre (spec A2) : l'administrateur crée le compte, le professeur remet le code. -->
+      <p class="muted" style="text-align:left">Ton compte est créé par l'établissement. Ton professeur te donne un <strong>code d'activation</strong> : tu choisis alors ton mot de passe.</p>
+      <a href="../commun/activation.html" class="btn-grad"><span data-icon="check"></span><span data-i18n="auth.code">J'ai un code d'activation (première fois)</span></a>
+      <div class="divider" data-i18n="auth.ou">ou</div>
+      <a href="connexion.html" class="btn-outline"><span data-icon="login"></span><span data-i18n="auth.connexion">Se connecter</span></a>
+    </div>
   </main>
   <script src="../assets/js/commun.js"></script>
   <script src="../assets/js/i18n.js"></script>
