@@ -6,6 +6,7 @@ une seule fois pour l'impression (voir activation.py). Aucune donnée
 pédagogique n'apparaît ici. Chaque action est notée dans le journal d'audit.
 """
 import re
+import secrets
 from datetime import date
 
 from django.db import transaction
@@ -18,7 +19,7 @@ from apps.communs.permissions import EstAdmin
 from apps.systeme.journal import journaliser
 
 from .activation import generer_code_activation
-from .models import Classe, Inscription, Utilisateur
+from .models import Affectation, Classe, Inscription, Utilisateur
 from .serializers import CompteCreationSerializer, ImportClasseSerializer
 
 IMPORT_MAX = 80
@@ -40,7 +41,11 @@ def _classe_en_cours(u):
 
 
 def _fiche(u, code=None):
-    classe = _classe_en_cours(u) if u.role == Utilisateur.Role.ELEVE else None
+    if u.role == Utilisateur.Role.ELEVE:
+        classe = _classe_en_cours(u)
+    else:  # prof : la classe qu'il a en charge (affectation en cours)
+        aff = Affectation.objects.filter(enseignant=u, date_fin__isnull=True).select_related("classe").first()
+        classe = aff.classe if aff else None
     fiche = {
         "id": str(u.id),
         "identifiant": u.identifiant,
@@ -81,9 +86,29 @@ def comptes(request):
         u = Utilisateur.objects.create_user(d["identifiant"], None, role=d["role"], nom_affichage=d["nom_affichage"])
         if d["role"] == Utilisateur.Role.ELEVE:
             _inscrire(u, d["classe"])
+        if d["nouvelle_classe"]:
+            erreur = _confier_nouvelle_classe(request.user, u, d["nouvelle_classe"])
+            if erreur:
+                transaction.set_rollback(True)
+                return Response({"erreur": "pack_absent", "message": erreur}, status=status.HTTP_400_BAD_REQUEST)
         code = generer_code_activation(u)
         journaliser(request.user, "compte_cree", u, {"role": u.role})
     return Response(_fiche(u, code), status=status.HTTP_201_CREATED)
+
+
+def _confier_nouvelle_classe(admin, prof, nom):
+    """Crée la classe (série C, seule série du prototype) et y affecte le prof pour le pack
+    de mathématiques le plus récent. Renvoie un message d'erreur, ou None."""
+    from apps.contenus.models import Pack
+    pack = Pack.objects.filter(matiere="Mathématiques", serie="C").order_by("-version").first()
+    if pack is None:
+        return "Aucun pack de mathématiques série C sur le serveur : importez-le d'abord."
+    annee = Classe.objects.order_by("-annee_scolaire").values_list("annee_scolaire", flat=True).first() or "2026-2027"
+    classe = Classe.objects.create(nom=nom, serie="C", annee_scolaire=annee,
+                                   code_activation="CL-" + secrets.token_hex(4).upper())
+    Affectation.objects.create(classe=classe, pack=pack, enseignant=prof, date_debut=date.today())
+    journaliser(admin, "classe_creee", classe, {"nom": nom, "enseignant": prof.identifiant})
+    return None
 
 
 def _analyser_csv(texte):

@@ -14,7 +14,7 @@ from django.utils import timezone
 from apps.systeme.journal import journaliser
 
 from .fournisseurs.aucun import SansIA
-from .fournisseurs.base import IAIndisponible
+from .fournisseurs.base import IAIndisponible, ReponseInvalide
 from .fournisseurs.externe import Externe
 from .fournisseurs.local_ollama import Ollama
 from .models import FournisseurIA
@@ -64,6 +64,9 @@ def appeler(methode, *args, delai=None):
     moteur = instance(f, delai)
     try:
         resultat = getattr(moteur, methode)(*args)
+    except ReponseInvalide:
+        _noter_etat(f, FournisseurIA.Etat.OK)   # l'IA a répondu : pas une panne, on refuse juste ce texte
+        raise
     except IAIndisponible as e:
         _noter_etat(f, FournisseurIA.Etat.HORS_SERVICE, str(e))
         raise

@@ -230,8 +230,19 @@ def test_reformuler_sans_ia_503(demo):
 
 def test_reformulation_avec_du_chinois_refusee(ollama):
     """Vu en vrai le 18/12 : qwen2.5 a écrit « tu en扣减去 la de A »."""
-    ollama["reponses"].append("tu prends x de B et tu en扣减去 la de A.")
+    ollama["reponses"] += ["tu prends x de B et tu en扣减去 la de A."] * 3
     with pytest.raises(IAIndisponible, match="alphabet latin"):
         Ollama().reformuler("AB = B − A", "fr", [])
-    ollama["reponses"].append("Tu fais « arrivée − départ » : AB = (xB − xA ; yB − yA), ça marche à 100 %.")
+    # une seule réponse en chinois : on redemande, et la deuxième est la bonne
+    ollama["reponses"] += ["tu en扣减去 la de A.", "Tu fais « arrivée − départ » : AB = (xB − xA ; yB − yA), ça marche à 100 %."]
     assert Ollama().reformuler("AB = B − A", "fr", []).startswith("Tu fais")
+
+
+def test_texte_refuse_ne_met_pas_l_ia_hors_service(demo, ollama):
+    """Répétition du 19/12 : un texte en chinois avait mis toute l'IA « hors service »."""
+
+    _activer(demo)
+    ollama["reponses"] += ["你好"] * 3
+    r = _api(demo["eleve"]).post("/api/explication/VE4/reformuler/", {}, format="json")
+    assert r.status_code == 503
+    assert FournisseurIA.objects.get(type="local").etat == "ok"

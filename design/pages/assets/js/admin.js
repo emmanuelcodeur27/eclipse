@@ -234,9 +234,11 @@ ADMIN_PAGES.comptes = function () {
   $('#btnCreerProf').addEventListener('click', () => openModal({
     title: 'Créer un compte professeur',
     body: '<input id="cpNom" class="inp" placeholder="Nom complet" /><input id="cpEmail" class="inp" placeholder="Email" />' +
+      '<input id="cpClasse" class="inp" placeholder="Nouvelle classe à lui confier (ex : Seconde C3), facultatif" />' +
+      '<p class="text-[11px] text-slate-400">La classe est créée en série C, avec le pack de mathématiques. Ensuite, créez ses élèves dans cette classe (+ Élève).</p>' +
       '<p class="text-[11px] text-slate-400">Un code d\'activation est créé. Le professeur choisit son mot de passe à la première connexion (spec PC3).</p>',
     confirmLabel: 'Créer',
-    onConfirm: (b) => creer({ role: 'enseignant', nom_affichage: $('#cpNom', b).value.trim(), identifiant: $('#cpEmail', b).value.trim() }, b, 'profs')
+    onConfirm: (b) => creer({ role: 'enseignant', nom_affichage: $('#cpNom', b).value.trim(), identifiant: $('#cpEmail', b).value.trim(), nouvelle_classe: $('#cpClasse', b).value.trim() }, b, 'profs')
   }));
   $('#btnCreerEleve').addEventListener('click', () => {
     if (!classes.length) return showToast('Aucune classe sur le serveur : créez d\'abord une classe.');

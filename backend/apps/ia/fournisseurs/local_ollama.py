@@ -13,7 +13,9 @@ import json
 import httpx
 from django.conf import settings
 
-from .base import Fournisseur, IAIndisponible
+from .base import Fournisseur, IAIndisponible, ReponseInvalide
+
+ESSAIS_REFORMULATION = 3  # un texte refusé (ex. chinois) : on redemande, au plus 3 fois en tout
 
 MODELE_PAR_DEFAUT = "qwen2.5:3b"
 CATEGORIES = ["menace", "insulte", "coordonnees", "argent", "personnel", "rendezvous", "horssujet", "aide"]
@@ -40,13 +42,13 @@ class Ollama(Fournisseur):
         except (httpx.HTTPError, ValueError) as e:
             raise IAIndisponible(f"Ollama injoignable ou en erreur : {e}") from e
         if not texte:
-            raise IAIndisponible("Réponse vide du modèle.")
+            raise ReponseInvalide("Réponse vide du modèle.")
         if not json_attendu:
             return texte
         try:
             return json.loads(texte)
         except ValueError as e:
-            raise IAIndisponible("Réponse mal formée (JSON attendu).") from e
+            raise ReponseInvalide("Réponse mal formée (JSON attendu).") from e
 
     # ------------------------------------------------------------------ interface
     def tester(self):
@@ -70,7 +72,12 @@ class Ollama(Fournisseur):
             "contenu mathématique. Pas de LaTeX, pas de liste.\n\n"
             f"Explication validée par un enseignant :\n{texte_source}\n\nReformulation :"
         )
-        return verifier_francais(self._generer(prompt))
+        for essai in range(ESSAIS_REFORMULATION):
+            try:
+                return verifier_francais(self._generer(prompt))
+            except ReponseInvalide:
+                if essai == ESSAIS_REFORMULATION - 1:
+                    raise
 
     def classer_message(self, texte):
         prompt = (
@@ -94,7 +101,7 @@ class Ollama(Fournisseur):
         if cat in ("null", "", "aucune", "normal"):
             cat = None
         if cat is not None and cat not in CATEGORIES:
-            raise IAIndisponible(f"Catégorie inconnue renvoyée par le modèle : {cat}")
+            raise ReponseInvalide(f"Catégorie inconnue renvoyée par le modèle : {cat}")
         try:
             confiance = max(0.0, min(1.0, float(d.get("confiance", 0.5))))
         except (TypeError, ValueError):
@@ -124,27 +131,27 @@ def verifier_francais(texte):
     """Les petits modèles glissent parfois du chinois (vu le 18/12 : « 扣减去 ») :
     un texte qui n'est pas en écriture latine n'est jamais montré à un élève."""
     if any(not (c.isascii() or "\u00c0" <= c <= "\u024f" or c in "«»’…–−—°×÷≤≥≠·\u00a0" or not c.isalpha()) for c in texte):
-        raise IAIndisponible("Réponse inutilisable : caractères hors de l'alphabet latin.")
+        raise ReponseInvalide("Réponse inutilisable : caractères hors de l'alphabet latin.")
     return texte
 
 
 def valider_exercice(d):
     """Contrôle de forme d'un exercice proposé par l'IA ; IAIndisponible s'il est inutilisable."""
     if not isinstance(d, dict):
-        raise IAIndisponible("Exercice mal formé.")
+        raise ReponseInvalide("Exercice mal formé.")
     question, choix, reponse = d.get("question"), d.get("choix"), d.get("reponse")
     if not isinstance(question, str) or not question.strip():
-        raise IAIndisponible("Exercice sans question.")
+        raise ReponseInvalide("Exercice sans question.")
     if not isinstance(choix, list) or len(choix) != 3 or not all(isinstance(c, str) and c.strip() for c in choix):
-        raise IAIndisponible("L'exercice doit avoir exactement 3 choix.")
+        raise ReponseInvalide("L'exercice doit avoir exactement 3 choix.")
     if len({c.strip() for c in choix}) != 3:
-        raise IAIndisponible("Deux choix identiques.")
+        raise ReponseInvalide("Deux choix identiques.")
     try:
         reponse = int(reponse)
     except (TypeError, ValueError):
-        raise IAIndisponible("Index de la bonne réponse manquant.") from None
+        raise ReponseInvalide("Index de la bonne réponse manquant.") from None
     if reponse not in (0, 1, 2):
-        raise IAIndisponible("Index de la bonne réponse hors des choix.")
+        raise ReponseInvalide("Index de la bonne réponse hors des choix.")
     return {"question": question.strip(), "choix": [c.strip() for c in choix], "reponse": reponse,
             "indice": str(d.get("indice") or "").strip(),
             "explication_erreur": str(d.get("explication_erreur") or "").strip()}

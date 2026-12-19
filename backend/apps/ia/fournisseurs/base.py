@@ -7,6 +7,11 @@ class IAIndisponible(Exception):
     """Délai dépassé ou erreur : l'appelant bascule en mode sans IA (séquence 2)."""
 
 
+class ReponseInvalide(IAIndisponible):
+    """L'IA a RÉPONDU, mais le texte est inutilisable (chinois, JSON cassé…).
+    Ce n'est pas une panne : le fournisseur reste « ok » (vu le 19/12 pendant la répétition)."""
+
+
 class Fournisseur(ABC):
     #: nom du modèle, affiché à côté de chaque contenu généré (règle : un contenu IA porte son modèle)
     modele = ""

@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Utilisateur
+from .models import Classe, Utilisateur
 
 
 class ConnexionEleveSerializer(serializers.Serializer):
@@ -76,6 +76,8 @@ class CompteCreationSerializer(serializers.Serializer):
     identifiant = serializers.CharField(max_length=150)
     nom_affichage = serializers.CharField(max_length=150, min_length=3)
     classe_id = serializers.UUIDField(required=False)
+    # prof : nom d'une NOUVELLE classe (série C) à lui confier, ex. « Seconde C3 » (facultatif)
+    nouvelle_classe = serializers.CharField(max_length=80, required=False, allow_blank=True)
 
     def validate(self, data):
         from .views_admin import valider_identifiant
@@ -88,6 +90,13 @@ class CompteCreationSerializer(serializers.Serializer):
             if not data.get("classe_id"):
                 raise serializers.ValidationError({"classe_id": "Choisissez la classe de l'élève."})
             data["classe"] = _classe(data["classe_id"])
+        nom = (data.get("nouvelle_classe") or "").strip()
+        if data["role"] == "enseignant" and nom:
+            if Classe.objects.filter(nom__iexact=nom).exists():
+                raise serializers.ValidationError({"nouvelle_classe": "Une classe porte déjà ce nom."})
+            data["nouvelle_classe"] = nom
+        else:
+            data["nouvelle_classe"] = ""
         return data
 
 

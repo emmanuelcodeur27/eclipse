@@ -205,3 +205,30 @@ def test_moi_donne_la_classe_de_l_eleve(admin, classe):
     c = APIClient()
     c.force_authenticate(e)
     assert c.get("/api/moi/").json()["classe"] == {"nom": "Seconde C1", "serie": "C"}
+
+
+
+def test_nouveau_prof_avec_nouvelle_classe():
+    """Soutenance : l'admin crée un prof neuf et lui confie une classe neuve (série C) ;
+    un élève neuf y est inscrit ; le prof neuf voit cet élève (règle 4)."""
+    import io
+    from django.core.management import call_command
+    from apps.comptes.models import Affectation
+    call_command("charger_demo", stdout=io.StringIO())
+    a = APIClient(); a.force_authenticate(Utilisateur.objects.get(identifiant="admin"))
+    r = a.post("/api/admin/comptes/", {"role": "enseignant", "identifiant": "neuf@ecole.ci",
+                                       "nom_affichage": "Prof Neuf", "nouvelle_classe": "Seconde C3"}, format="json")
+    assert r.status_code == 201 and r.json()["classe"] == "Seconde C3" and r.json()["code_activation"]
+    c3 = Classe.objects.get(nom="Seconde C3")
+    assert c3.serie == "C" and Affectation.objects.get(classe=c3, date_fin__isnull=True).enseignant.identifiant == "neuf@ecole.ci"
+    assert _activer(r.json()["code_activation"]).status_code == 200
+    r = a.post("/api/admin/comptes/", {"role": "eleve", "identifiant": "26C0901", "nom_affichage": "Élève Neuf",
+                                       "classe_id": str(c3.id)}, format="json")
+    assert r.status_code == 201
+    prof = APIClient(); prof.force_authenticate(Utilisateur.objects.get(identifiant="neuf@ecole.ci"))
+    assert [c["nom"] for c in prof.get("/api/classes/").json()] == ["Seconde C3"]
+    eleves = prof.get(f"/api/classes/{c3.id}/maitrises/").json()["eleves"]
+    assert [e["id"] for e in eleves] == ["26C0901"]
+    r = a.post("/api/admin/comptes/", {"role": "enseignant", "identifiant": "autre@ecole.ci",
+                                       "nom_affichage": "Autre Prof", "nouvelle_classe": "seconde c3"}, format="json")
+    assert r.status_code == 400
